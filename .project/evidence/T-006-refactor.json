@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "8b8e0988fb5cc8c270aca609a9878d15a236b78d",
+  "method": "command",
+  "check": "Reject duplicate JSON keys",
+  "command": "python3 tools/test-schema.py",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "No refactoring needed. All JSON reads already share a single duplicate check. Both negative cases pass.",
+  "output_ref": ".project/evidence/T-006-refactor.log",
+  "recorded_at": "2026-12-21T13:05:58.162136+00:00"
+}
