@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-003",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "15ef6ae586a9ee9e0666c3b1728d6dbbdec62b51",
+  "method": "command",
+  "check": "Restore compatible snapshots through an engine port",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "No refactor needed. Both runtime contracts and setup regressions: Reject mismatches before engine access and propagate engine errors and successful restoration on both targets",
+  "output_ref": ".project/evidence/T-003-verify.log",
+  "recorded_at": "2026-12-21T12:49:48.042229+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "15ef6ae586a9ee9e0666c3b1728d6dbbdec62b51",
+  "method": "command",
+  "check": "Capture an independent engine snapshot",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Repeat setup and existing compatibility tests",
+  "output_ref": ".project/evidence/T-004-baseline.log",
+  "recorded_at": "2026-12-21T12:50:04.087041+00:00"
+}

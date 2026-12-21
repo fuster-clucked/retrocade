@@ -22,6 +22,7 @@ pub extern "C" fn compatible_only() -> bool {
 fn main() {
     assert!(compatible_only());
     assert!(restore_contract());
+    assert!(replay_contract());
 }
 
 use retrocade::{RestoreError, StateEngine};
@@ -59,4 +60,27 @@ pub extern "C" fn restore_contract() -> bool {
         && target.value == 0
         && SaveState::new(id, vec![42]).restore(&mut target) == Ok(())
         && target.value == 42 && target.attempts == 2
+}
+
+use retrocade::StateCapture;
+
+impl StateCapture for Counter {
+    fn save(&self) -> Result<Vec<u8>, Self::Error> {
+        if self.value == 255 { Err("capture failed") } else { Ok(vec![self.value]) }
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn replay_contract() -> bool {
+    let mut engine = Counter { value: 41, attempts: 0 };
+    let Ok(snapshot) = SaveState::capture(&engine) else { return false };
+    engine.value += 1;
+    let expected = engine.value;
+    engine.value = 255;
+    if !matches!(SaveState::capture(&engine), Err("capture failed"))
+        || snapshot.restore(&mut engine).is_err() {
+        return false;
+    }
+    engine.value += 1;
+    engine.value == expected
 }
