@@ -21,6 +21,7 @@ pub extern "C" fn compatible_only() -> bool {
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
     assert!(compatible_only());
+    assert!(identified_only());
     assert!(restore_contract());
     assert!(replay_contract());
 }
@@ -83,4 +84,21 @@ pub extern "C" fn replay_contract() -> bool {
     }
     engine.value += 1;
     engine.value == expected
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn identified_only() -> bool {
+    let valid = Compatibility {
+        game: "game-a",
+        console: "nes",
+        engine: "engine-v1",
+        format: 1,
+    };
+    ["", " \t"].into_iter().all(|blank| {
+        [
+            Compatibility { game: blank, ..valid },
+            Compatibility { console: blank, ..valid },
+            Compatibility { engine: blank, ..valid },
+        ].into_iter().all(|id| SaveState::new(id, vec![1]).payload_for(id).is_none())
+    })
 }

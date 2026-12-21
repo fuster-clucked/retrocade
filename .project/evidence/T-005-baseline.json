@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "0da4e29eb561b39a1c4c95680e3a67cc60609252",
+  "method": "command",
+  "check": "Reject blank save identifiers",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Existing setup, schema and dual target tests pass",
+  "output_ref": ".project/evidence/T-005-baseline.log",
+  "recorded_at": "2026-12-21T12:58:10.481500+00:00"
+}
