@@ -413,11 +413,12 @@
   "active": {
     "task": "T-001",
     "cycle": 1,
-    "phase": "green",
+    "phase": "refactor",
     "baseline_revision": "33affdedfc010085a9873aa9bba7d93ca7810db5",
     "evidence": [
       ".project/evidence/T-001-baseline.json",
-      ".project/evidence/T-001-red.json"
+      ".project/evidence/T-001-red.json",
+      ".project/evidence/T-001-green.json"
     ]
   }
 }
