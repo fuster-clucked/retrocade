@@ -1,0 +1,16 @@
+State and evidence schemas passed
+rustc 1.92.0 (ded5c06cf 2025-12-08)
+cargo 1.92.0 (344c4567c 2025-10-21)
+Native and Wasm compilation passed on setup run 1
+rustc 1.92.0 (ded5c06cf 2025-12-08)
+cargo 1.92.0 (344c4567c 2025-10-21)
+Native and Wasm compilation passed on setup run 2
+error[E0432]: unresolved import `retrocade::StateCapture`
+  --> tools/compatibility.rs:65:5
+   |
+65 | use retrocade::StateCapture;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^ no `StateCapture` in the root
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.

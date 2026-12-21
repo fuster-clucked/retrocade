@@ -478,10 +478,11 @@
   "active": {
     "task": "T-004",
     "cycle": 1,
-    "phase": "red",
+    "phase": "green",
     "baseline_revision": "15ef6ae586a9ee9e0666c3b1728d6dbbdec62b51",
     "evidence": [
-      ".project/evidence/T-004-baseline.json"
+      ".project/evidence/T-004-baseline.json",
+      ".project/evidence/T-004-red.json"
     ]
   }
 }
