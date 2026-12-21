@@ -395,6 +395,26 @@
       }
     }
   },
-  "tasks": {},
-  "active": null
+  "tasks": {
+    "T-001": {
+      "title": "Install pinned local Rust for native and Wasm builds",
+      "criteria": [
+        "GOV-002/AC-001",
+        "AR-002/AC-001"
+      ],
+      "acceptance": [
+        "Run setup twice and compile a native executable and a WebAssembly module with workspace Rust 1.92.0"
+      ],
+      "dependencies": [],
+      "blocker": null,
+      "evidence": []
+    }
+  },
+  "active": {
+    "task": "T-001",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": "33affdedfc010085a9873aa9bba7d93ca7810db5",
+    "evidence": []
+  }
 }
