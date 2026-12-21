@@ -414,7 +414,30 @@
         ".project/evidence/T-001-refactor.json",
         ".project/evidence/T-001-verify.json"
       ]
+    },
+    "T-002": {
+      "title": "Gate save payload access on compatibility metadata",
+      "criteria": [
+        "AR-011/AC-001",
+        "VR-001/AC-001"
+      ],
+      "acceptance": [
+        "Expose saved bytes only for matching game, console, engine and state format on native and Wasm"
+      ],
+      "dependencies": [
+        "T-001"
+      ],
+      "blocker": null,
+      "evidence": []
     }
   },
-  "active": null
+  "active": {
+    "task": "T-002",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "6f45bfd91bf94d57c9c5695503dc847b5c0d1c06",
+    "evidence": [
+      ".project/evidence/T-002-baseline.json"
+    ]
+  }
 }

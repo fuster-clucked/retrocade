@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+sh tools/test-setup
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+compile() {
+    .rust/bin/rustc --edition=2024 -D warnings --target "$target" "$@"
+}
+for target in x86_64-unknown-linux-gnu wasm32-unknown-unknown; do
+    compile --crate-type lib --crate-name retrocade src/lib.rs -o "$tmp/libretrocade.rlib"
+    if test "$target" = wasm32-unknown-unknown; then
+        compile --crate-type cdylib tools/compatibility.rs --extern retrocade="$tmp/libretrocade.rlib" -o "$tmp/test.wasm"
+        node -e '
+            const moduleUnderTest = new WebAssembly.Module(require("fs").readFileSync(process.argv[1]));
+            const instance = new WebAssembly.Instance(moduleUnderTest);
+            require("assert").strictEqual(instance.exports.compatible_only(), 1);
+        ' "$tmp/test.wasm"
+    else
+        compile tools/compatibility.rs --extern retrocade="$tmp/libretrocade.rlib" -o "$tmp/test"
+        "$tmp/test"
+    fi
+    echo "Save compatibility passed on $target"
+done

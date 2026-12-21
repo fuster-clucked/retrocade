@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-002",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "6f45bfd91bf94d57c9c5695503dc847b5c0d1c06",
+  "method": "command",
+  "check": "Initial schema check",
+  "command": "sh tools/test-setup",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Toolchain smoke tests and state schemas before introducing shared logic.",
+  "output_ref": ".project/evidence/T-002-baseline.log",
+  "recorded_at": "2026-12-21T12:39:19.609000+00:00"
+}
