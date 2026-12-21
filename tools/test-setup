@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 python3 tools/schema.py
+python3 tools/test-schema.py
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 for pass in 1 2; do
