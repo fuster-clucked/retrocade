@@ -5,6 +5,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 for pass in 1 2; do
     sh tools/setup
+    for binary in rustc cargo; do
+        test -x ".rust/bin/$binary" || { echo "Setup did not install $binary"; exit 1; }
+    done
     .rust/bin/rustc --version | grep '^rustc 1\.92\.0 '
     .rust/bin/cargo --version | grep '^cargo 1\.92\.0 '
     echo 'fn main() { assert_eq!(2 + 2, 4); }' | .rust/bin/rustc - -o "$tmp/native"
