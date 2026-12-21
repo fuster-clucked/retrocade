@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "82fa5518f263b76a35ac8e751b2dffda8f4be5d1",
+  "method": "command",
+  "check": "Capture an independent engine snapshot",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "No refactor needed. Both runtime contracts and setup regressions: Advance a simulated engine after capture, restore and replay its next output, propagating capture errors",
+  "output_ref": ".project/evidence/T-004-verify.log",
+  "recorded_at": "2026-12-21T12:53:52.715380+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "82fa5518f263b76a35ac8e751b2dffda8f4be5d1",
+  "method": "command",
+  "check": "Capture an independent engine snapshot",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Advance a simulated engine after capture, restore and replay its next output, propagating capture errors",
+  "output_ref": ".project/evidence/T-004-green.log",
+  "recorded_at": "2026-12-21T12:53:46.913688+00:00"
+}
