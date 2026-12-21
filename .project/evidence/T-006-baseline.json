@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "0d6d56dd08ea06e05ace95f845abe03738cfaceb",
+  "method": "command",
+  "check": "Reject duplicate JSON keys",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Existing setup, schema and save contracts pass on both targets.",
+  "output_ref": ".project/evidence/T-006-baseline.log",
+  "recorded_at": "2026-12-21T13:03:46.947332+00:00"
+}

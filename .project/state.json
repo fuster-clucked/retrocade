@@ -500,7 +500,27 @@
         ".project/evidence/T-005-refactor.json",
         ".project/evidence/T-005-verify.json"
       ]
+    },
+    "T-006": {
+      "title": "Reject duplicate JSON keys",
+      "criteria": [
+        "GOV-001/AC-001"
+      ],
+      "acceptance": [
+        "Reject repeated nested keys in state and evidence even with identical values"
+      ],
+      "dependencies": [],
+      "blocker": null,
+      "evidence": []
     }
   },
-  "active": null
+  "active": {
+    "task": "T-006",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "0d6d56dd08ea06e05ace95f845abe03738cfaceb",
+    "evidence": [
+      ".project/evidence/T-006-baseline.json"
+    ]
+  }
 }
