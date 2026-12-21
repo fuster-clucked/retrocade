@@ -14,6 +14,7 @@ for target in x86_64-unknown-linux-gnu wasm32-unknown-unknown; do
             const moduleUnderTest = new WebAssembly.Module(require("fs").readFileSync(process.argv[1]));
             const instance = new WebAssembly.Instance(moduleUnderTest);
             require("assert").strictEqual(instance.exports.compatible_only(), 1);
+            require("assert").strictEqual(instance.exports.restore_contract(), 1);
         ' "$tmp/test.wasm"
     else
         compile tools/compatibility.rs --extern retrocade="$tmp/libretrocade.rlib" -o "$tmp/test"

@@ -21,4 +21,42 @@ pub extern "C" fn compatible_only() -> bool {
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
     assert!(compatible_only());
+    assert!(restore_contract());
+}
+
+use retrocade::{RestoreError, StateEngine};
+
+struct Counter {
+    value: u8,
+    attempts: usize,
+}
+
+impl StateEngine for Counter {
+    type Error = &'static str;
+
+    fn compatibility(&self) -> Compatibility<'_> {
+        Compatibility { game: "counter", console: "test", engine: "v1", format: 1 }
+    }
+
+    fn load(&mut self, bytes: &[u8]) -> Result<(), Self::Error> {
+        self.attempts += 1;
+        let [value] = bytes else { return Err("invalid length") };
+        self.value = *value;
+        Ok(())
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn restore_contract() -> bool {
+    let source = Counter { value: 42, attempts: 0 };
+    let id = source.compatibility();
+    let mut target = Counter { value: 0, attempts: 0 };
+    let wrong = SaveState::new(Compatibility { format: 2, ..id }, vec![9]);
+    wrong.restore(&mut target) == Err(RestoreError::Incompatible)
+        && target.attempts == 0
+        && SaveState::new(id, vec![]).restore(&mut target)
+            == Err(RestoreError::Engine("invalid length"))
+        && target.value == 0
+        && SaveState::new(id, vec![42]).restore(&mut target) == Ok(())
+        && target.value == 42 && target.attempts == 2
 }
