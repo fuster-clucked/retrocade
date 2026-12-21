@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-001",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "99369926cd711cbb071e37af73f963f9ebb15f41",
+  "method": "command",
+  "check": "Install pinned local Rust for native and Wasm builds",
+  "command": "git diff --exit-code HEAD -- tools && sh tools/test-setup",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Both pinned binaries, repeat setup, native execution and Wasm compilation passed. No refactor needed as installation already uses one component function. Only state and evidence changed since the tested revision.",
+  "output_ref": ".project/evidence/T-001-verify.log",
+  "recorded_at": "2026-12-21T12:38:46.469828+00:00"
+}
