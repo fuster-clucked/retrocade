@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "ad179e345883d6012ba23339ee173ab489984b4b",
+  "method": "command",
+  "check": "Reject duplicate JSON keys",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Both duplicate fixtures are rejected and native and Wasm regressions pass.",
+  "output_ref": ".project/evidence/T-006-green.log",
+  "recorded_at": "2026-12-21T13:05:51.772188+00:00"
+}
