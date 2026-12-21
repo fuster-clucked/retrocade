@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "spec_revision": "6ef62ad6c8b5ba89d0087f08268e40829593ea990fe739ff81f3c2bfef8831e1",
+  "governance_revisions": {
+    "AGENTS.md": "a5ab2fc81d2ee86e73d158355fe8224e30f7858e25a694364aca00939c63e981",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "state.schema.json": "a33042c8259168e6f2e638f61f37e86ea368f5c206cd4900ff9057212b33cf68"
+  },
+  "requirements": {
+    "FR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Boot licensed diagnostics and observe expected output on NES, SNES and Genesis",
+          "evidence": []
+        }
+      }
+    },
+    "FR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Fetch permitted URL bytes and reject denied locations",
+          "evidence": []
+        }
+      }
+    },
+    "FR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Resolve equivalent titles through two provider adapters",
+          "evidence": []
+        }
+      }
+    },
+    "FR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Resume a checkpoint and reproduce subsequent frames",
+          "evidence": []
+        }
+      }
+    },
+    "FR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Recover battery data after restarting supported games",
+          "evidence": []
+        }
+      }
+    },
+    "FR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Map USB and Bluetooth controller events to gameplay actions",
+          "evidence": []
+        }
+      }
+    },
+    "FR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Deliver equivalent key and touch presses and releases",
+          "evidence": []
+        }
+      }
+    },
+    "FR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run gameplay and touch controls in mobile browsers",
+          "evidence": []
+        }
+      }
+    },
+    "FR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Launch and play from a native desktop build",
+          "evidence": []
+        }
+      }
+    },
+    "FR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Recover library, preferences and save data on restart",
+          "evidence": []
+        }
+      }
+    },
+    "FR-011": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Round-trip user data between clients and reject invalid imports",
+          "evidence": []
+        }
+      }
+    },
+    "FR-012": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Launch authorized cached games with networking disabled",
+          "evidence": []
+        }
+      }
+    },
+    "FR-013": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Retrieve approved content via an optional relay after CORS denial",
+          "evidence": []
+        }
+      }
+    },
+    "FR-014": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Fetch approved HTTP content on desktop with relay disabled",
+          "evidence": []
+        }
+      }
+    },
+    "FR-015": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Extract selected ROM bytes from a supported archive",
+          "evidence": []
+        }
+      }
+    },
+    "AR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Audit application sources and build the primary Rust implementation",
+          "evidence": []
+        }
+      }
+    },
+    "AR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Execute shared use cases in native and Wasm builds",
+          "evidence": []
+        }
+      }
+    },
+    "AR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Trace use cases through explicit ports to adapters",
+          "evidence": []
+        }
+      }
+    },
+    "AR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Check core dependency graph for platform and framework coupling",
+          "evidence": []
+        }
+      }
+    },
+    "AR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Test provider resolution independently of byte retrieval",
+          "evidence": []
+        }
+      }
+    },
+    "AR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Swap each specified integration via its contract in tests",
+          "evidence": []
+        }
+      }
+    },
+    "AR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Build shared code without host-specific modules",
+          "evidence": []
+        }
+      }
+    },
+    "AR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Negotiate contract versions and enumerate supported operations",
+          "evidence": []
+        }
+      }
+    },
+    "AR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Switch adapters using configuration alone",
+          "evidence": []
+        }
+      }
+    },
+    "AR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Exercise versioned extension interfaces with independently built adapters",
+          "evidence": []
+        }
+      }
+    },
+    "AR-011": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Reject mismatched game, console, engine or format before restoration",
+          "evidence": []
+        }
+      }
+    },
+    "AR-012": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Add sample extensions without editing unrelated use cases",
+          "evidence": []
+        }
+      }
+    },
+    "DR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Serve the browser build from static files",
+          "evidence": []
+        }
+      }
+    },
+    "DR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Exercise retrieval through a serverless handler",
+          "evidence": []
+        }
+      }
+    },
+    "DR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run the relay on independent self-hosted environments",
+          "evidence": []
+        }
+      }
+    },
+    "DR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Play locally without credentials or cloud connectivity",
+          "evidence": []
+        }
+      }
+    },
+    "DR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Demonstrate a personal setup with no recurring service fees",
+          "evidence": []
+        }
+      }
+    },
+    "DR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run packaged artifacts on alternate hosts over standard protocols",
+          "evidence": []
+        }
+      }
+    },
+    "DR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Deny private targets, unapproved requests, open forwarding and excessive usage",
+          "evidence": []
+        }
+      }
+    },
+    "VR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run equivalent shared logic tests natively and in Wasm",
+          "evidence": []
+        }
+      }
+    },
+    "VR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Record license and provenance for every test ROM",
+          "evidence": []
+        }
+      }
+    },
+    "VR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Verify boot, input response, restore and shutdown with diagnostics",
+          "evidence": []
+        }
+      }
+    },
+    "VR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Record gameplay checks on mobile browsers",
+          "evidence": []
+        }
+      }
+    },
+    "VR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Label simulated and physical controller results separately",
+          "evidence": []
+        }
+      }
+    },
+    "VR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run provider and host substitutions with unchanged core sources",
+          "evidence": []
+        }
+      }
+    },
+    "VR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run negative retrieval and archive suites for invalid data and denied access",
+          "evidence": []
+        }
+      }
+    },
+    "GOV-001": {
+      "source": "AGENTS.md#state-semantics-and-validation",
+      "criteria": {
+        "AC-001": {
+          "description": "Validate canonical state and referenced records against schema and semantic invariants",
+          "evidence": []
+        }
+      }
+    },
+    "GOV-002": {
+      "source": "AGENTS.md#tooling-and-automation",
+      "criteria": {
+        "AC-001": {
+          "description": "Reproduce pinned isolated tool setup twice",
+          "evidence": []
+        }
+      }
+    }
+  },
+  "tasks": {},
+  "active": null
+}
