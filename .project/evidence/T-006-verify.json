@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "86c257b159e3c394d44c84cc1b97c3e1d8158f86",
+  "method": "command",
+  "check": "Reject duplicate JSON keys",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "State and evidence duplicate rejection, schema validation, setup and both target regressions pass.",
+  "output_ref": ".project/evidence/T-006-verify.log",
+  "recorded_at": "2026-12-21T13:06:07.347589+00:00"
+}
