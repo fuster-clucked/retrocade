@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-002",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "23373a329163d78f4917814f036ca133c3906ae9",
+  "method": "command",
+  "check": "Gate save payload access on compatibility metadata",
+  "command": "sh tools/test-core",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "E0432: the shared crate lacks the Compatibility and SaveState interfaces required by the contract.",
+  "output_ref": ".project/evidence/T-002-red.log",
+  "recorded_at": "2026-12-21T12:42:04.071477+00:00"
+}
