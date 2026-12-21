@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "d56ba42db14100c2e48de8c6e9b4c9184df21327",
+  "method": "command",
+  "check": "Reject blank save identifiers",
+  "command": "sh tools/test-core",
+  "exit_code": 101,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "Equal blank identifiers expose the payload, failing identified_only",
+  "output_ref": ".project/evidence/T-005-red.log",
+  "recorded_at": "2026-12-21T12:59:38.055141+00:00"
+}

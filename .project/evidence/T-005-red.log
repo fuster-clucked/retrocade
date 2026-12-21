@@ -1,0 +1,11 @@
+State and evidence schemas passed
+rustc 1.92.0 (ded5c06cf 2025-12-08)
+cargo 1.92.0 (344c4567c 2025-10-21)
+Native and Wasm compilation passed on setup run 1
+rustc 1.92.0 (ded5c06cf 2025-12-08)
+cargo 1.92.0 (344c4567c 2025-10-21)
+Native and Wasm compilation passed on setup run 2
+
+thread 'main' (100) panicked at tools/compatibility.rs:24:5:
+assertion failed: identified_only()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

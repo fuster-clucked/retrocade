@@ -31,6 +31,12 @@ impl SaveState {
     }
 
     pub fn payload_for(&self, current: Compatibility<'_>) -> Option<&[u8]> {
+        if [current.game, current.console, current.engine]
+            .iter()
+            .any(|id| id.trim().is_empty())
+        {
+            return None;
+        }
         let saved = Compatibility {
             game: &self.game,
             console: &self.console,
