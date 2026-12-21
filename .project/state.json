@@ -428,17 +428,14 @@
         "T-001"
       ],
       "blocker": null,
-      "evidence": []
+      "evidence": [
+        ".project/evidence/T-002-baseline.json",
+        ".project/evidence/T-002-red.json",
+        ".project/evidence/T-002-green.json",
+        ".project/evidence/T-002-refactor.json",
+        ".project/evidence/T-002-verify.json"
+      ]
     }
   },
-  "active": {
-    "task": "T-002",
-    "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "6f45bfd91bf94d57c9c5695503dc847b5c0d1c06",
-    "evidence": [
-      ".project/evidence/T-002-baseline.json",
-      ".project/evidence/T-002-red.json"
-    ]
-  }
+  "active": null
 }

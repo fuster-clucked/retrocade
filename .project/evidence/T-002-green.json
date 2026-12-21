@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-002",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "9ad69b4052a0f4b8d54592025e3d0b26bbcf80ef",
+  "method": "command",
+  "check": "Gate save payload access on compatibility metadata",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Exercise one matching identity and four individual mismatches on native and Node 24.22.2 WebAssembly.",
+  "output_ref": ".project/evidence/T-002-green.log",
+  "recorded_at": "2026-12-21T12:43:37.150023+00:00"
+}
