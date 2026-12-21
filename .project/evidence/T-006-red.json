@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "ecfc57f8d2275d669b514c0affb17869e29e7b33",
+  "method": "command",
+  "check": "Reject duplicate JSON keys",
+  "command": "python3 tools/test-schema.py",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "The parser silently accepted the second FR-001 entry.",
+  "output_ref": ".project/evidence/T-006-red.log",
+  "recorded_at": "2026-12-21T13:05:05.319069+00:00"
+}

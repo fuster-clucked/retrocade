@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tools/test-schema.py", line 24, in <module>
+    check(".project/state.json", '"FR-001": {', '"FR-001": {}, "FR-001": {', "duplicate key")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/retrocade/tools/test-schema.py", line 22, in check
+    assert result.returncode and message in result.stderr, (path, message, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('.project/state.json', 'duplicate key', '')
