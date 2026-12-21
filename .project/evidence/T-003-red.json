@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-003",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "a45c79aee7f09fca9070951367ed05348efd9a52",
+  "method": "command",
+  "check": "Restore compatible snapshots through an engine port",
+  "command": "sh tools/test-core",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "no `StateEngine` in the root",
+  "output_ref": ".project/evidence/T-003-red.log",
+  "recorded_at": "2026-12-21T12:48:32.403599+00:00"
+}

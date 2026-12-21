@@ -21,3 +21,27 @@ impl<'a> SaveState<'a> {
         (self.compatibility == current).then_some(self.payload.as_slice())
     }
 }
+
+pub trait StateEngine {
+    type Error;
+
+    fn compatibility(&self) -> Compatibility<'_>;
+    fn load(&mut self, bytes: &[u8]) -> Result<(), Self::Error>;
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum RestoreError<E> {
+    Incompatible,
+    Engine(E),
+}
+
+impl SaveState<'_> {
+    pub fn restore<E: StateEngine + ?Sized>(
+        &self,
+        engine: &mut E,
+    ) -> Result<(), RestoreError<E::Error>> {
+        let bytes = self.payload_for(engine.compatibility())
+            .ok_or(RestoreError::Incompatible)?;
+        engine.load(bytes).map_err(RestoreError::Engine)
+    }
+}
