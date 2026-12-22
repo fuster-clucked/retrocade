@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "spec_revision": "b1042a637632f33ed067207a35de0b813841cadb5c602a3493c44c7cd24b7130",
+  "governance_revisions": {
+    "AGENTS.md": "c6d382d42b4272844516ba56b1cd5a6af4e5f12978a8acfbebcc45bc7b58b3ea",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "state.schema.json": "278a02240accc82d8fca0d6d231f3a9c21564e66311f6b136e8078f613577967"
+  },
+  "requirements": {
+    "FR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Each of NES, SNES and Genesis runs a licensed diagnostic to its expected frame and accepts input.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Approved HTTPS URL loads exact fixture bytes and denied URL causes zero requests.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Two independent provider adapters resolve known items and report unknown items.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Matching console, ROM digest, engine and format version pass compatibility checks and any mismatch fails.",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Restoring a snapshot reproduces the next frame. Corruption or incompatibility leaves live execution identical to a control.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Battery RAM survives closing and reopening each supported battery-backed fixture.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Paired controller buttons and axes operate the intended game actions through the browser.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Current desktop Chrome, Firefox and Safari plus Android Chrome and iOS Safari launch and play each console.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Library entries, preferences and saves survive a browser restart without network access.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Export to a fresh profile restores identical library, preferences and saves. Invalid imports preserve originals.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Offline reload plays permitted cached titles and refuses restricted content.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-011": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "A permitted CORS-blocked fixture loads through an authorized service while denied requests transfer no ROM.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-012": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Select and load exact ROM bytes from a multi-entry ZIP without filesystem extraction.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-013": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Opt-in replicates saves automatically to a second device. Disabling stops further transfers.",
+          "evidence": []
+        }
+      }
+    },
+    "FR-014": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Concurrent offline edits retain both versions until explicit resolution.",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Across ten minutes per console sustain at least 99% nominal speed, p95 input to display under 100 ms and zero audio underruns.",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "After warmup a repeated 30-minute workload grows retained memory by at most 10% with no accumulating handles.",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Inject failed writes, imports, restores and sync commits and compare prior data byte for byte.",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Network traces contain no user data outside explicit destination and scope grants including after revocation.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Rust owns application logic and exceeds half of handwritten production source lines.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Identical shared cases return equal outputs on native and wasm32.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Exercise each use case through explicit ports with injected adapters and check inward dependency direction.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Dependency inspection and target builds show no platform, framework or hosting imports in core.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Resolve without network and fetch the result through a separately substituted transport.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run contract suites against two bindings for every provider, transport, engine, console, mapping, input, storage, sync and external port without core edits.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Check platform and host dependencies occur only in adapters or composition roots.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Discover supported versions and features and reject unsupported contracts before invocation.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Switch integration bindings via configuration alone.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Compile an independently packaged adapter using only published contracts.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-011": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Validate required console, ROM identity, engine and format metadata before any restore call and reject missing or malformed values.",
+          "evidence": []
+        }
+      }
+    },
+    "AR-012": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Add sample target, console, provider, engine and controller adapters without unrelated logic diffs.",
+          "evidence": []
+        }
+      }
+    },
+    "DR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Serve release files from a public-compatible static host and launch in a clean browser.",
+          "evidence": []
+        }
+      }
+    },
+    "DR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "With network blocked and no login, load local content, play and restore.",
+          "evidence": []
+        }
+      }
+    },
+    "DR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Document and exercise a personal configuration with zero mandatory recurring charges.",
+          "evidence": []
+        }
+      }
+    },
+    "DR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Serve identical artifacts on two hosts and inspect protocol traces for standards compliance.",
+          "evidence": []
+        }
+      }
+    },
+    "DR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Deny private and rebound addresses, redirect escapes, unauthorized targets, excessive bytes, time and rate before unsafe access.",
+          "evidence": []
+        }
+      }
+    },
+    "DR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Demonstrate direct play with no dedicated backend and isolate optional relay and sync.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Execute the shared suite on native and WebAssembly with matching results.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Record redistribution licenses, provenance and digests for every test ROM.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Each real engine starts, advances to known output, responds to input, restores deterministically and shuts down.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Record launch, controls, audio and restore results on each desktop and mobile browser in the support matrix.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Record device, browser, physical Bluetooth pairing and observed game response separately from simulation.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Swap two hosts and two providers while retaining an identical core revision.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Negative retrieval and archive corpus covers denial, truncation, traversal, bombs and configured bounds without side effects.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Before adopting each candidate record license, redistribution, target, capability and performance checks.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Capture speed, latency, audio and memory measurements for each representative device and engine.",
+          "evidence": []
+        }
+      }
+    },
+    "VR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Resume a synchronized snapshot on a different browser and device and compare next frame to source.",
+          "evidence": []
+        }
+      }
+    }
+  },
+  "tasks": {},
+  "milestones": [
+    {
+      "id": "M-001",
+      "outcome": "Portable Rust core runs shared compatibility checks",
+      "criteria": [
+        "FR-004/AC-001",
+        "AR-001/AC-001",
+        "AR-002/AC-001",
+        "AR-003/AC-001",
+        "AR-004/AC-001",
+        "AR-007/AC-001",
+        "AR-008/AC-001",
+        "AR-011/AC-001",
+        "VR-001/AC-001",
+        "VR-008/AC-001"
+      ]
+    },
+    {
+      "id": "M-002",
+      "outcome": "Local console gameplay resumes from durable saves",
+      "criteria": [
+        "FR-001/AC-001",
+        "FR-004/AC-002",
+        "FR-005/AC-001",
+        "FR-008/AC-001",
+        "FR-009/AC-001",
+        "NFR-003/AC-001",
+        "DR-002/AC-001",
+        "VR-002/AC-001",
+        "VR-003/AC-001"
+      ]
+    },
+    {
+      "id": "M-003",
+      "outcome": "Authorized libraries work across portable web deployments",
+      "criteria": [
+        "FR-002/AC-001",
+        "FR-003/AC-001",
+        "FR-010/AC-001",
+        "FR-011/AC-001",
+        "FR-012/AC-001",
+        "AR-005/AC-001",
+        "AR-006/AC-001",
+        "AR-009/AC-001",
+        "AR-010/AC-001",
+        "AR-012/AC-001",
+        "DR-001/AC-001",
+        "DR-003/AC-001",
+        "DR-004/AC-001",
+        "DR-005/AC-001",
+        "DR-006/AC-001",
+        "VR-006/AC-001",
+        "VR-007/AC-001"
+      ]
+    },
+    {
+      "id": "M-004",
+      "outcome": "Responsive gameplay works on desktop and mobile with physical controllers",
+      "criteria": [
+        "FR-006/AC-001",
+        "FR-007/AC-001",
+        "NFR-001/AC-001",
+        "NFR-002/AC-001",
+        "VR-004/AC-001",
+        "VR-005/AC-001",
+        "VR-009/AC-001"
+      ]
+    },
+    {
+      "id": "M-005",
+      "outcome": "Devices synchronize progress with explicit conflict handling",
+      "criteria": [
+        "FR-013/AC-001",
+        "FR-014/AC-001",
+        "NFR-004/AC-001",
+        "VR-010/AC-001"
+      ]
+    }
+  ],
+  "active": null
+}
