@@ -25,3 +25,15 @@ export function decodeSnapshot(bytes, create) {
     return null
   }
 }
+
+export function encodeSnapshot(engine) {
+  try {
+    let bytes = null
+    readCpuChecked(engine.toJSON(), state => {
+      bytes = new TextEncoder().encode(JSON.stringify(state))
+    })
+    return bytes
+  } catch {
+    return null
+  }
+}

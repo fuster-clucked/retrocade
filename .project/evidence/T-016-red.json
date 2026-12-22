@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-016",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "ce7eedcf30ff2d6da0eef8bfbdccef94e4624278",
+  "method": "command",
+  "check": "Encode CPU-checked JSNES state as independent UTF-8 JSON bytes, returning null on invalid CPU or serialization failure. Verify real replay through decodeSnapshot.",
+  "command": "node tests/jsnes-encode.mjs",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "Missing encodeSnapshot export prevents capturing engine bytes.",
+  "output_ref": ".project/evidence/T-016-red.log",
+  "recorded_at": "2026-12-22T18:13:01.024865+00:00"
+}
