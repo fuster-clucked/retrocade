@@ -15,8 +15,9 @@ pub struct Snapshot<'a> {
 
 impl<'a> SnapshotIdentity<'a> {
     fn is_valid(&self) -> bool {
-        !self.console.trim().is_empty()
-            && !self.engine.trim().is_empty()
+        let valid_name = |name: &str| !name.trim().is_empty() && !name.contains(char::is_control);
+        valid_name(self.console)
+            && valid_name(self.engine)
             && self.format_version != 0
     }
 

@@ -691,10 +691,11 @@
   "active": {
     "task": "T-008",
     "cycle": 1,
-    "phase": "red",
+    "phase": "green",
     "baseline_revision": "c0dab3f0b26a55d7f6ce89900dd0562459084f44",
     "evidence": [
-      ".project/evidence/T-008-baseline.json"
+      ".project/evidence/T-008-baseline.json",
+      ".project/evidence/T-008-red.json"
     ]
   }
 }

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-008",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "6fbb8d5ec59725a4e68092c69795e204cafc2dda",
+  "method": "command",
+  "check": "On native and WASM reject control characters in console and engine names before encoding or restoration, and pass the same shared regression cases.",
+  "command": "sh tools/test-core",
+  "exit_code": 134,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "The encoder panic demonstrates that an embedded NUL passes metadata validation.",
+  "output_ref": ".project/evidence/T-008-red.log",
+  "recorded_at": "2026-12-22T17:37:14.857505+00:00"
+}
