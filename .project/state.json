@@ -476,6 +476,22 @@
         ".project/evidence/T-002-verify.json"
       ],
       "blocker": null
+    },
+    "T-003": {
+      "title": "Gate engine restoration by validated identity",
+      "acceptance": [
+        "Only matching metadata with nonblank identifiers and positive version forwards the exact payload once. Reject malformed and mismatched identities without engine calls."
+      ],
+      "criteria": [
+        "AR-011/AC-001",
+        "AR-003/AC-001",
+        "VR-001/AC-001"
+      ],
+      "dependencies": [
+        "T-002"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "milestones": [
@@ -558,5 +574,13 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-003",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "d2d7b0721e3d3ea5f611258a2d543ef418ca9801",
+    "evidence": [
+      ".project/evidence/T-003-baseline.json"
+    ]
+  }
 }

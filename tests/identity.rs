@@ -24,3 +24,43 @@ pub extern "C" fn check_identity() -> bool {
 fn compares_all_fields() {
     assert!(check_identity());
 }
+
+#[no_mangle]
+pub extern "C" fn check_restore() -> bool {
+    let live = SnapshotIdentity {
+        console: "nes",
+        rom_sha256: [7; 32],
+        engine: "test",
+        format_version: 1,
+    };
+    let mut calls = 0;
+    let mut engine = |bytes: &[u8]| {
+        calls += 1;
+        bytes == [2, 3]
+    };
+    for invalid in [
+        SnapshotIdentity { console: " ", ..live },
+        SnapshotIdentity { engine: "", ..live },
+        SnapshotIdentity { format_version: 0, ..live },
+    ] {
+        if invalid.restore(&invalid, &[2, 3], &mut engine) {
+            return false;
+        }
+    }
+    for other in [
+        SnapshotIdentity { console: "snes", ..live },
+        SnapshotIdentity { engine: "another", ..live },
+        SnapshotIdentity { format_version: 2, ..live },
+        SnapshotIdentity { rom_sha256: [8; 32], ..live },
+    ] {
+        if live.restore(&other, &[2, 3], &mut engine) {
+            return false;
+        }
+    }
+    live.restore(&live, &[2, 3], &mut engine) && calls == 1
+}
+
+#[test]
+fn guards_engine_restore() {
+    assert!(check_restore());
+}

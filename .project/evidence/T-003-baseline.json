@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-003",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "d2d7b0721e3d3ea5f611258a2d543ef418ca9801",
+  "method": "command",
+  "check": "Only matching metadata with nonblank identifiers and positive version forwards the exact payload once. Reject malformed and mismatched identities without engine calls.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Existing comparison suite",
+  "output_ref": ".project/evidence/T-003-baseline.log",
+  "recorded_at": "2026-12-22T14:16:51.163130+00:00"
+}
