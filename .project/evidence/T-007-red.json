@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-007",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "6af960143530e8b49a9d73224184e45dd9a53098",
+  "method": "command",
+  "check": "Two adapters on native and WASM decode only compatible snapshots under enabled contract 1 and replace live state only on successful decode.",
+  "command": "sh tools/test-core",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "Test requires the missing RestoreEngine port.",
+  "output_ref": ".project/evidence/T-007-red.log",
+  "recorded_at": "2026-12-22T17:29:05.713709+00:00"
+}

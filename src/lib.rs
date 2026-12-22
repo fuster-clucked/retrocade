@@ -74,3 +74,24 @@ impl<'a> SnapshotIdentity<'a> {
         self.capture(|| engine.encode())
     }
 }
+
+/// Decode into independent state so a rejected save leaves gameplay intact.
+pub trait RestoreEngine<T> {
+    fn contract_version(&self) -> u32;
+    fn supports_restore(&self) -> bool;
+    fn decode(&self, payload: &[u8]) -> Option<T>;
+}
+
+impl SnapshotIdentity<'_> {
+    pub fn restore_with<T>(
+        &self,
+        live: &mut T,
+        saved: &Snapshot<'_>,
+        engine: &dyn RestoreEngine<T>,
+    ) -> bool {
+        if engine.contract_version() != 1 || !engine.supports_restore() {
+            return false;
+        }
+        self.restore_into(live, &saved.identity, &saved.payload, |bytes| engine.decode(bytes))
+    }
+}

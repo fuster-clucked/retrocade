@@ -665,11 +665,12 @@
   "active": {
     "task": "T-007",
     "cycle": 1,
-    "phase": "red",
+    "phase": "green",
     "baseline_revision": "e352f11351557fae5068db92efce34436e815ddc",
     "evidence": [
       ".project/evidence/T-007-baseline.json",
-      ".project/evidence/T-007-baselinex.json"
+      ".project/evidence/T-007-baselinex.json",
+      ".project/evidence/T-007-red.json"
     ]
   }
 }
