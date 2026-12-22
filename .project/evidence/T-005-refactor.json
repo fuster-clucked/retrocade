@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "a1d9c060628da91269f1575a2913f863702463af",
+  "method": "command",
+  "check": "On native and WASM, capture identity and encoded bytes for restoration, skip invalid metadata and propagate encoding failure.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "No further refactoring needed. Both paths already share one validity predicate and encoding is isolated behind a single callback.",
+  "output_ref": ".project/evidence/T-005-refactor.log",
+  "recorded_at": "2026-12-22T14:27:36.417200+00:00"
+}

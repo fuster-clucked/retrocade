@@ -534,7 +534,13 @@
       "dependencies": [
         "T-004"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-005-baseline.json",
+        ".project/evidence/T-005-red.json",
+        ".project/evidence/T-005-green.json",
+        ".project/evidence/T-005-refactor.json",
+        ".project/evidence/T-005-verify.json"
+      ],
       "blocker": null
     }
   },
@@ -618,14 +624,5 @@
       ]
     }
   ],
-  "active": {
-    "task": "T-005",
-    "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "611a4831b6738ebe2a28bd33e15f38cc86461cd2",
-    "evidence": [
-      ".project/evidence/T-005-baseline.json",
-      ".project/evidence/T-005-red.json"
-    ]
-  }
+  "active": null
 }
