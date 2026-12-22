@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-015",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "ed1a7ab9545e4f88ffbbd54c1d0092ec9be2eadc",
+  "method": "command",
+  "check": "Return a separately constructed engine after valid UTF-8 JSON and CPU checks. Reject malformed bytes, invalid CPU fields and engine exceptions with null. Compare real replay and uninterrupted execution.",
+  "command": "node tests/jsnes-decode.mjs && node tests/jsnes-cpu.mjs && sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Independent candidate creation, strict decoding and failure cases with core regressions.",
+  "output_ref": ".project/evidence/T-015-green.log",
+  "recorded_at": "2026-12-22T18:04:59.895798+00:00"
+}

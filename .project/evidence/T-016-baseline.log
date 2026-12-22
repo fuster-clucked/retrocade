@@ -1,0 +1,35 @@
+JSNES candidate decoding passed
+JSNES CPU dispatch checks passed
+
+running 6 tests
+test captures_restorable_snapshots ... ok
+test checks_capture_contract_before_encoding ... ok
+test checks_restore_contract_before_decoding ... ok
+test compares_all_fields ... ok
+test guards_engine_restore ... ok
+test replaces_only_after_successful_decode ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+WASM identity cases passed
+  98 src/lib.rs
+  27 src/adapters/jsnes-cpu.mjs
+ 125 total
+bytes 641915
+0 ff4000 49173
+1 ff4000 49176
+2 ff4000 49173
+3 ffab3c 49173
+4 ffab3c 49176
+5 ffab3c 49173
+6 ffab3c 49173
+7 ff4000 49176
+8 ff4000 49173
+9 ff4000 49173
+10 ff4000 49176
+11 ff4000 49173
+s=>delete s.ppu blocked
+s=>delete s.cpu blocked
+s=>delete s.cpu.REG_PC blocked
+s=>s.cpu.REG_PC=-1 blocked
+s=>s.cpu.mem=[] blocked

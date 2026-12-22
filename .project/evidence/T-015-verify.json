@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-015",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "ed1a7ab9545e4f88ffbbd54c1d0092ec9be2eadc",
+  "method": "command",
+  "check": "Return a separately constructed engine after valid UTF-8 JSON and CPU checks. Reject malformed bytes, invalid CPU fields and engine exceptions with null. Compare real replay and uninterrupted execution.",
+  "command": "node tests/jsnes-decode.mjs && node tests/jsnes-cpu.mjs && sh tools/test-core && git diff --check && wc -l src/lib.rs src/adapters/*.mjs || exit 1\nset -e\ntest \"$(openssl dgst -sha512 -binary target/jsnes.tgz | openssl base64 -A)\" = \"BGuJwA8n76NrJMOrPACC/3tJyFoxlPOn8Lw8QzdvsE7+q7IASYwf8GnNBJbbp32XZZl1NKHS/ORE4LFGjwMkTg==\"\ntar xOf target/jsnes.tgz package/dist/jsnes.js >target/probe.cjs\nnode --permission --allow-fs-read=src/adapters/jsnes-cpu.mjs --allow-fs-read=target/probe.cjs --allow-fs-read=tests/fixtures/button.nes <<'JS'\nconst {NES,Controller}=require('./target/probe.cjs'), assert=require('node:assert/strict')\nconst {decodeSnapshot}=require(\"./src/adapters/jsnes-cpu.mjs\")\nconst rom=require('fs').readFileSync('tests/fixtures/button.nes')\nfunction session(save){\n let frame\n const create=()=>{const nes=new NES({onFrame(f){frame=Uint32Array.from(f)}})\n nes.loadROM(rom)\n return nes}\n const nes=save?decodeSnapshot(Buffer.from(save),create):create()\n assert.ok(nes)\n return {nes,step(){frame=null;nes.frame();assert.equal(frame.length,61440);return frame}}\n}\nconst live=session()\nfor(let i=0;i<15;i++) live.step()\nconst save=JSON.stringify(live.nes.toJSON())\nconsole.log('bytes',save.length)\nconst copy=session(save)\nfor(let i=0;i<12;i++){\n for(const {nes} of [live,copy]){\n  if(i===2)nes.buttonDown(1,Controller.BUTTON_A)\n  if(i===7)nes.buttonUp(1,Controller.BUTTON_A)\n }\n const frame=live.step()\n assert.deepEqual(copy.step(),frame)\n assert.equal(copy.nes.cpu.REG_PC,live.nes.cpu.REG_PC)\n console.log(i,frame[10000].toString(16),live.nes.cpu.REG_PC)\n}\nfor(const mutate of [s=>delete s.ppu,s=>delete s.cpu,s=>delete s.cpu.REG_PC,s=>s.cpu.REG_PC=-1,s=>s.cpu.mem=[]]){\n const bad=JSON.parse(save)\n mutate(bad)\n assert.equal(decodeSnapshot(Buffer.from(JSON.stringify(bad)),()=>{const nes=new NES();nes.loadROM(rom);return nes}),null)\n assert.deepEqual(live.step(),copy.step())\n console.log(String(mutate),'blocked')\n}\nJS",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Check real JSNES replay and live continuity after malformed CPU and missing PPU. Only scoped coverage of FR-004 and VR-003.",
+  "output_ref": ".project/evidence/T-015-verify.log",
+  "recorded_at": "2026-12-22T18:05:12.599757+00:00"
+}
