@@ -34,6 +34,7 @@ pub extern "C" fn check_restore() -> bool {
         format_version: 1,
     };
     let mut calls = 0;
+    let mut encodes = 0;
     let mut engine = |bytes: &[u8]| {
         calls += 1;
         bytes == [2, 3]
@@ -45,7 +46,11 @@ pub extern "C" fn check_restore() -> bool {
         SnapshotIdentity { engine: "", ..live },
         SnapshotIdentity { format_version: 0, ..live },
     ] {
-        if invalid.capture(|| panic!("encoded invalid metadata")).is_some()
+        let captured = invalid.capture(|| {
+            encodes += 1;
+            Some(vec![2, 3])
+        });
+        if captured.is_some() || encodes != 0
             || invalid.restore(&invalid, &[2, 3], &mut engine) {
             return false;
         }
