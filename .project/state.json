@@ -520,6 +520,22 @@
         ".project/evidence/T-004-verify.json"
       ],
       "blocker": null
+    },
+    "T-005": {
+      "title": "Capture validated engine snapshots",
+      "acceptance": [
+        "On native and WASM, capture identity and encoded bytes for restoration, skip invalid metadata and propagate encoding failure."
+      ],
+      "criteria": [
+        "FR-004/AC-002",
+        "AR-011/AC-001",
+        "VR-001/AC-001"
+      ],
+      "dependencies": [
+        "T-004"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "milestones": [
@@ -602,5 +618,13 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-005",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "611a4831b6738ebe2a28bd33e15f38cc86461cd2",
+    "evidence": [
+      ".project/evidence/T-005-baseline.json"
+    ]
+  }
 }

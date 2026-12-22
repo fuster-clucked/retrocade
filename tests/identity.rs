@@ -93,3 +93,35 @@ pub extern "C" fn check_session() -> bool {
 fn replaces_only_after_successful_decode() {
     assert!(check_session());
 }
+
+#[no_mangle]
+pub extern "C" fn check_capture() -> bool {
+    let identity = SnapshotIdentity {
+        console: "nes",
+        rom_sha256: [7; 32],
+        engine: "test",
+        format_version: 1,
+    };
+    let invalid = SnapshotIdentity { format_version: 0, ..identity };
+    let mut calls = 0;
+    if invalid.capture(|| {
+        calls += 1;
+        Some(vec![1])
+    }).is_some() || calls != 0 || identity.capture(|| None).is_some() {
+        return false;
+    }
+
+    let mut live = 513u16;
+    let Some(saved) = identity.capture(|| Some(live.to_le_bytes().to_vec())) else {
+        return false;
+    };
+    live = 42;
+    identity.restore_into(&mut live, &saved.identity, &saved.payload, |bytes| {
+        Some(u16::from_le_bytes(bytes.try_into().ok()?))
+    }) && live == 513
+}
+
+#[test]
+fn captures_restorable_snapshots() {
+    assert!(check_capture());
+}
