@@ -23,4 +23,21 @@ impl SnapshotIdentity<'_> {
             && saved.format_version != 0
             && apply(payload)
     }
+
+    /// Decode into independent execution state before replacing the live value.
+    pub fn restore_into<T>(
+        &self,
+        live: &mut T,
+        saved: &SnapshotIdentity<'_>,
+        payload: &[u8],
+        decode: impl FnOnce(&[u8]) -> Option<T>,
+    ) -> bool {
+        self.restore(saved, payload, |bytes| {
+            let Some(candidate) = decode(bytes) else {
+                return false;
+            };
+            *live = candidate;
+            true
+        })
+    }
 }

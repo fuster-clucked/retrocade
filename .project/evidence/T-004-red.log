@@ -1,0 +1,69 @@
+error[E0599]: no method named `restore_into` found for struct `SnapshotIdentity` in the current scope
+  --> tests/identity.rs:83:15
+   |
+83 |     !identity.restore_into(&mut live, &other, &[1, 2], &mut decode)
+   |               ^^^^^^^^^^^^
+   |
+  ::: tests/../src/lib.rs:4:1
+   |
+4  | pub struct SnapshotIdentity<'a> {
+   | ------------------------------- method `restore_into` not found for this struct
+   |
+help: there is a method `restore` with a similar name, but with different arguments
+  --> tests/../src/lib.rs:14:5
+   |
+14 | /     pub fn restore(
+15 | |         &self,
+16 | |         saved: &SnapshotIdentity<'_>,
+17 | |         payload: &[u8],
+18 | |         apply: impl FnOnce(&[u8]) -> bool,
+19 | |     ) -> bool {
+   | |_____________^
+
+error[E0599]: no method named `restore_into` found for struct `SnapshotIdentity` in the current scope
+  --> tests/identity.rs:85:22
+   |
+85 |         && !identity.restore_into(&mut live, &identity, &[1], &mut decode)
+   |                      ^^^^^^^^^^^^
+   |
+  ::: tests/../src/lib.rs:4:1
+   |
+4  | pub struct SnapshotIdentity<'a> {
+   | ------------------------------- method `restore_into` not found for this struct
+   |
+help: there is a method `restore` with a similar name, but with different arguments
+  --> tests/../src/lib.rs:14:5
+   |
+14 | /     pub fn restore(
+15 | |         &self,
+16 | |         saved: &SnapshotIdentity<'_>,
+17 | |         payload: &[u8],
+18 | |         apply: impl FnOnce(&[u8]) -> bool,
+19 | |     ) -> bool {
+   | |_____________^
+
+error[E0599]: no method named `restore_into` found for struct `SnapshotIdentity` in the current scope
+  --> tests/identity.rs:87:21
+   |
+87 |         && identity.restore_into(&mut live, &identity, &[1, 2], &mut decode)
+   |                     ^^^^^^^^^^^^
+   |
+  ::: tests/../src/lib.rs:4:1
+   |
+4  | pub struct SnapshotIdentity<'a> {
+   | ------------------------------- method `restore_into` not found for this struct
+   |
+help: there is a method `restore` with a similar name, but with different arguments
+  --> tests/../src/lib.rs:14:5
+   |
+14 | /     pub fn restore(
+15 | |         &self,
+16 | |         saved: &SnapshotIdentity<'_>,
+17 | |         payload: &[u8],
+18 | |         apply: impl FnOnce(&[u8]) -> bool,
+19 | |     ) -> bool {
+   | |_____________^
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0599`.

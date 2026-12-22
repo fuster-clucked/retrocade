@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "f70a5188f699461c65146653efc86386fc0b54d5",
+  "method": "command",
+  "check": "Reject incompatible metadata before decode, retain live state on decode failure and install successful output on native and WASM.",
+  "command": "sh tools/test-core",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "The test requires the missing restore_into interface.",
+  "output_ref": ".project/evidence/T-004-red.log",
+  "recorded_at": "2026-12-22T14:20:10.513379+00:00"
+}
