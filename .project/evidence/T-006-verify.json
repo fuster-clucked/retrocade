@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "46ad56b95750edcf8a9f60c5f27a93638ff24b8b",
+  "method": "command",
+  "check": "Two adapters on native and WASM encode once for contract 1 with capture support and never encode for unsupported versions or absent capability.",
+  "command": "git diff --exit-code HEAD -- src tools tests && sh tools/test-core && git diff --check && target/rust/bin/rustc --edition 2021 -D warnings --crate-type lib src/lib.rs -o target/libretrocade.rlib",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Both synthetic adapters reject versions 0 and 2 and disabled capture without encoding. Enabled version 1 returns each expected byte once. Five shared cases pass on native and WASM. Other integration contracts remain open.",
+  "output_ref": ".project/evidence/T-006-verify.log",
+  "recorded_at": "2026-12-22T17:23:46.211259+00:00"
+}

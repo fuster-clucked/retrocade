@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "46ad56b95750edcf8a9f60c5f27a93638ff24b8b",
+  "method": "command",
+  "check": "Two adapters on native and WASM encode once for contract 1 with capture support and never encode for unsupported versions or absent capability.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Two synthetic bindings run the same dispatch matrix with independent format version 3.",
+  "output_ref": ".project/evidence/T-006-green.log",
+  "recorded_at": "2026-12-22T17:23:37.574302+00:00"
+}
