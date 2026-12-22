@@ -39,11 +39,14 @@ pub extern "C" fn check_restore() -> bool {
         bytes == [2, 3]
     };
     for invalid in [
+        SnapshotIdentity { console: "ne\0s", ..live },
+        SnapshotIdentity { engine: "te\u{85}st", ..live },
         SnapshotIdentity { console: " ", ..live },
         SnapshotIdentity { engine: "", ..live },
         SnapshotIdentity { format_version: 0, ..live },
     ] {
-        if invalid.restore(&invalid, &[2, 3], &mut engine) {
+        if invalid.capture(|| panic!("encoded invalid metadata")).is_some()
+            || invalid.restore(&invalid, &[2, 3], &mut engine) {
             return false;
         }
     }
