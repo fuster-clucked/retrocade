@@ -58,3 +58,19 @@ impl<'a> SnapshotIdentity<'a> {
         })
     }
 }
+
+/// Snapshot encoding port. Contract versions are independent of save formats.
+pub trait CaptureEngine {
+    fn contract_version(&self) -> u32;
+    fn supports_capture(&self) -> bool;
+    fn encode(&self) -> Option<Vec<u8>>;
+}
+
+impl<'a> SnapshotIdentity<'a> {
+    pub fn capture_from(&self, engine: &dyn CaptureEngine) -> Option<Snapshot<'a>> {
+        if engine.contract_version() != 1 || !engine.supports_capture() {
+            return None;
+        }
+        self.capture(|| engine.encode())
+    }
+}

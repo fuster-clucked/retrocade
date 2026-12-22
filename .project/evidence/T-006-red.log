@@ -1,0 +1,9 @@
+error[E0432]: unresolved import `core_logic::CaptureEngine`
+   --> tests/identity.rs:129:5
+    |
+129 | use core_logic::CaptureEngine;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^ no `CaptureEngine` in `core_logic`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.

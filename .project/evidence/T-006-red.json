@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "dccaf4c05de75e3e7ea9633a86752fdeb56ecbe0",
+  "method": "command",
+  "check": "Two adapters on native and WASM encode once for contract 1 with capture support and never encode for unsupported versions or absent capability.",
+  "command": "sh tools/test-core",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "The shared contract requires the missing CaptureEngine port.",
+  "output_ref": ".project/evidence/T-006-red.log",
+  "recorded_at": "2026-12-22T17:22:33.351329+00:00"
+}
