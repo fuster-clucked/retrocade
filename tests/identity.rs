@@ -64,3 +64,32 @@ pub extern "C" fn check_restore() -> bool {
 fn guards_engine_restore() {
     assert!(check_restore());
 }
+
+#[no_mangle]
+pub extern "C" fn check_session() -> bool {
+    let identity = SnapshotIdentity {
+        console: "nes",
+        rom_sha256: [7; 32],
+        engine: "test",
+        format_version: 1,
+    };
+    let other = SnapshotIdentity { format_version: 2, ..identity };
+    let mut live = 42u16;
+    let mut calls = 0;
+    let mut decode = |bytes: &[u8]| {
+        calls += 1;
+        Some(u16::from_le_bytes(bytes.try_into().ok()?))
+    };
+    !identity.restore_into(&mut live, &other, &[1, 2], &mut decode)
+        && live == 42
+        && !identity.restore_into(&mut live, &identity, &[1], &mut decode)
+        && live == 42
+        && identity.restore_into(&mut live, &identity, &[1, 2], &mut decode)
+        && live == 513
+        && calls == 2
+}
+
+#[test]
+fn replaces_only_after_successful_decode() {
+    assert!(check_session());
+}

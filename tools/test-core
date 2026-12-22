@@ -9,5 +9,6 @@ const bytes = require("node:fs").readFileSync("target/identity.wasm")
 const instance = new WebAssembly.Instance(new WebAssembly.Module(bytes))
 require("node:assert/strict").equal(instance.exports.check_identity(), 1)
 require("node:assert/strict").equal(instance.exports.check_restore(), 1)
+require("node:assert/strict").equal(instance.exports.check_session(), 1)
 console.log("WASM identity cases passed")
 '

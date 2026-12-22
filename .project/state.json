@@ -498,6 +498,22 @@
         ".project/evidence/T-003-verify.json"
       ],
       "blocker": null
+    },
+    "T-004": {
+      "title": "Stage decoded execution before replacing a live session",
+      "acceptance": [
+        "Reject incompatible metadata before decode, retain live state on decode failure and install successful output on native and WASM."
+      ],
+      "criteria": [
+        "FR-004/AC-002",
+        "AR-003/AC-001",
+        "VR-001/AC-001"
+      ],
+      "dependencies": [
+        "T-003"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "milestones": [
@@ -580,5 +596,13 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-004",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "2f9a8ae41ec371565f48e76b230b59ed147e67ae",
+    "evidence": [
+      ".project/evidence/T-004-baseline.json"
+    ]
+  }
 }

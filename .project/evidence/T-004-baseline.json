@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "2f9a8ae41ec371565f48e76b230b59ed147e67ae",
+  "method": "command",
+  "check": "Reject incompatible metadata before decode, retain live state on decode failure and install successful output on native and WASM.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Existing comparison and restore checks.",
+  "output_ref": ".project/evidence/T-004-baseline.log",
+  "recorded_at": "2026-12-22T14:19:46.923305+00:00"
+}
