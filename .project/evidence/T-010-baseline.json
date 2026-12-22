@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-010",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "ff5b97dc0db5220ad321936894067642254a9769",
+  "method": "command",
+  "check": "Inspect bundled licenses and distribution scope, run both targets and measure test artifact size and execution cost.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Unchanged core baseline",
+  "output_ref": ".project/evidence/T-010-baseline.log",
+  "recorded_at": "2026-12-22T17:45:01.189508+00:00"
+}

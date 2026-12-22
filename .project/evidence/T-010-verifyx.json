@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-010",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "ff5b97dc0db5220ad321936894067642254a9769",
+  "method": "command",
+  "check": "Inspect bundled licenses and distribution scope, run both targets and measure test artifact size and execution cost.",
+  "command": "target/rust/bin/rustc -V && target/rust/bin/cargo -V && node -v && head -30 target/rust/share/doc/rust/COPYRIGHT && cat target/rust/share/doc/rust/LICENSE-MIT target/rust/share/doc/cargo/LICENSE-MIT && head -20 target/rust/share/doc/cargo/LICENSE-THIRD-PARTY && sh tools/test-core && wc -c target/identity.wasm && node -e 'const m=new WebAssembly.Instance(new WebAssembly.Module(require(\"fs\").readFileSync(\"target/identity.wasm\"))); console.time(\"100000 comparisons suites\"); for(let i=0;i<100000;i++) if(m.exports.check_identity()!==1) throw Error(); console.timeEnd(\"100000 comparisons suites\")'",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Retry with POSIX paths after unsupported brace expansion. VR-008 retrospective review only. Rust supports both targets and the injected codec ports. Retain MIT notices and review linked third-party terms before redistribution. Cargo and Node are local tools only. Timing includes WASM call overhead and does not predict gameplay. No new behavior or adoption, so no refactor or RED.",
+  "output_ref": ".project/evidence/T-010-verifyx.log",
+  "recorded_at": "2026-12-22T17:45:19.899654+00:00"
+}

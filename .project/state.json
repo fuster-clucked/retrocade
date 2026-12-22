@@ -646,6 +646,24 @@
         ".project/evidence/T-009-verify.json"
       ],
       "blocker": null
+    },
+    "T-010": {
+      "title": "Review portable core toolchain",
+      "acceptance": [
+        "Inspect bundled licenses and distribution scope, run both targets and measure test artifact size and execution cost."
+      ],
+      "criteria": [
+        "VR-008/AC-001"
+      ],
+      "dependencies": [
+        "T-009"
+      ],
+      "evidence": [
+        ".project/evidence/T-010-baseline.json",
+        ".project/evidence/T-010-verify.json",
+        ".project/evidence/T-010-verifyx.json"
+      ],
+      "blocker": null
     }
   },
   "milestones": [

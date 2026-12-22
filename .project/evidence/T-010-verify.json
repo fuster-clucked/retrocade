@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-010",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "ff5b97dc0db5220ad321936894067642254a9769",
+  "method": "command",
+  "check": "Inspect bundled licenses and distribution scope, run both targets and measure test artifact size and execution cost.",
+  "command": "target/rust/bin/rustc -V && target/rust/bin/cargo -V && node -v && head -30 target/rust/share/doc/rust/COPYRIGHT && cat target/rust/share/doc/{rust,cargo}/LICENSE-MIT && head -20 target/rust/share/doc/cargo/LICENSE-THIRD-PARTY && sh tools/test-core && wc -c target/identity.wasm && node -e 'const m=new WebAssembly.Instance(new WebAssembly.Module(require(\"fs\").readFileSync(\"target/identity.wasm\"))); console.time(\"100000 comparisons suites\"); for(let i=0;i<100000;i++) if(m.exports.check_identity()!==1) throw Error(); console.timeEnd(\"100000 comparisons suites\")'",
+  "exit_code": 1,
+  "expected_result": "pass",
+  "actual_result": "fail",
+  "detail": "Local development inspection only.",
+  "output_ref": ".project/evidence/T-010-verify.log",
+  "recorded_at": "2026-12-22T17:45:10.784522+00:00"
+}
