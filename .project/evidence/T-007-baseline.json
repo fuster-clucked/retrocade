@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-007",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "e352f11351557fae5068db92efce34436e815ddc",
+  "method": "command",
+  "check": "Two adapters on native and WASM decode only compatible snapshots under enabled contract 1 and replace live state only on successful decode.",
+  "command": "tools/test-core",
+  "exit_code": 126,
+  "expected_result": "pass",
+  "actual_result": "fail",
+  "detail": "Existing native and WASM regression suite",
+  "output_ref": ".project/evidence/T-007-baseline.log",
+  "recorded_at": "2026-12-22T17:28:32.169244+00:00"
+}

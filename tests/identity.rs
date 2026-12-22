@@ -176,3 +176,55 @@ pub extern "C" fn check_contract() -> bool {
 fn checks_capture_contract_before_encoding() {
     assert!(check_contract());
 }
+
+impl<const BYTE: u8> core_logic::RestoreEngine<u8> for Adapter<BYTE> {
+    fn contract_version(&self) -> u32 { self.version }
+    fn supports_restore(&self) -> bool { self.enabled }
+    fn decode(&self, bytes: &[u8]) -> Option<u8> {
+        self.calls.set(self.calls.get() + 1);
+        (bytes == [BYTE]).then_some(BYTE)
+    }
+}
+
+fn restore_contract<const BYTE: u8>() -> bool {
+    let identity = SnapshotIdentity {
+        console: "nes",
+        rom_sha256: [7; 32],
+        engine: "test",
+        format_version: 3,
+    };
+    for (version, enabled) in [(0, true), (2, true), (1, false), (1, true)] {
+        let adapter = Adapter::<BYTE> { version, enabled, calls: Cell::new(0) };
+        let mut live = 42;
+        let mut saved = identity.capture(|| Some(vec![BYTE])).unwrap();
+        saved.identity.format_version += 1;
+        if identity.restore_with(&mut live, &saved, &adapter)
+            || live != 42 || adapter.calls.get() != 0 {
+            return false;
+        }
+        saved.identity = identity.clone();
+        let supported = version == 1 && enabled;
+        if identity.restore_with(&mut live, &saved, &adapter) != supported
+            || live != (if supported { BYTE } else { 42 })
+            || adapter.calls.get() != u32::from(supported) {
+            return false;
+        }
+        saved.payload.clear();
+        live = 42;
+        if identity.restore_with(&mut live, &saved, &adapter)
+            || live != 42 || adapter.calls.get() != 2 * u32::from(supported) {
+            return false;
+        }
+    }
+    true
+}
+
+#[no_mangle]
+pub extern "C" fn check_restore_contract() -> bool {
+    restore_contract::<1>() && restore_contract::<2>()
+}
+
+#[test]
+fn checks_restore_contract_before_decoding() {
+    assert!(check_restore_contract());
+}

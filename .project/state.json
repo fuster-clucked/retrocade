@@ -564,6 +564,22 @@
         ".project/evidence/T-006-verify.json"
       ],
       "blocker": null
+    },
+    "T-007": {
+      "title": "Check restoration support before decoding",
+      "acceptance": [
+        "Two adapters on native and WASM decode only compatible snapshots under enabled contract 1 and replace live state only on successful decode."
+      ],
+      "criteria": [
+        "AR-008/AC-001",
+        "FR-004/AC-001"
+      ],
+      "dependencies": [
+        "T-004",
+        "T-006"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "milestones": [
@@ -646,5 +662,14 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-007",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "e352f11351557fae5068db92efce34436e815ddc",
+    "evidence": [
+      ".project/evidence/T-007-baseline.json",
+      ".project/evidence/T-007-baselinex.json"
+    ]
+  }
 }

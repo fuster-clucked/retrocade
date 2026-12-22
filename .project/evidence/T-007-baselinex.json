@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-007",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "e352f11351557fae5068db92efce34436e815ddc",
+  "method": "command",
+  "check": "Two adapters on native and WASM decode only compatible snapshots under enabled contract 1 and replace live state only on successful decode.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Script lacks executable mode. Invoke through sh as in prior cycles.",
+  "output_ref": ".project/evidence/T-007-baselinex.log",
+  "recorded_at": "2026-12-22T17:28:37.204372+00:00"
+}

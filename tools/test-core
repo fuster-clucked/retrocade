@@ -12,5 +12,6 @@ require("node:assert/strict").equal(instance.exports.check_restore(), 1)
 require("node:assert/strict").equal(instance.exports.check_session(), 1)
 require("node:assert/strict").equal(instance.exports.check_capture(), 1)
 require("node:assert/strict").equal(instance.exports.check_contract(), 1)
+require("node:assert/strict").equal(instance.exports.check_restore_contract(), 1)
 console.log("WASM identity cases passed")
 '
