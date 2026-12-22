@@ -1,0 +1,13 @@
+
+running 6 tests
+test captures_restorable_snapshots ... ok
+test checks_capture_contract_before_encoding ... ok
+test checks_restore_contract_before_decoding ... ok
+test compares_all_fields ... ok
+test guards_engine_restore ... ok
+test replaces_only_after_successful_decode ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+WASM identity cases passed
+76b14b48dc1957cf10a315784518fef017097c458a25375113cdfcfc19cbbff5  tests/fixtures/button.nes

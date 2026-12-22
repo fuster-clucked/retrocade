@@ -703,6 +703,25 @@
         ".project/evidence/T-012-verifyx.json"
       ],
       "blocker": null
+    },
+    "T-013": {
+      "title": "Assess independent JSNES restore and payload rejection",
+      "acceptance": [
+        "Compare fresh-instance replay to uninterrupted output across controller transitions and probe invalid snapshots on disposable instances."
+      ],
+      "criteria": [
+        "VR-003/AC-001",
+        "VR-008/AC-001",
+        "FR-004/AC-002"
+      ],
+      "dependencies": [
+        "T-012"
+      ],
+      "evidence": [
+        ".project/evidence/T-013-baseline.json",
+        ".project/evidence/T-013-verify.json"
+      ],
+      "blocker": null
     }
   },
   "milestones": [

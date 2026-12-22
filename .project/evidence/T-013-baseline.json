@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-013",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "020239bd485091ac46a17fa22229a7a3ea4ad61b",
+  "method": "command",
+  "check": "Compare fresh-instance replay to uninterrupted output across controller transitions and probe invalid snapshots on disposable instances.",
+  "command": "sh tools/test-core && sha256sum tests/fixtures/button.nes",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Existing shared suite and diagnostic baseline.",
+  "output_ref": ".project/evidence/T-013-baseline.log",
+  "recorded_at": "2026-12-22T17:52:37.146339+00:00"
+}
