@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-009",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "1f32f993d9185341f490af4e968330a568ff6d37",
+  "method": "command",
+  "check": "Review all production sources and run both snapshot ports with injected adapters on both targets.",
+  "command": "git ls-files src && cat src/lib.rs tests/identity.rs tools/test-core && sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "AR-001 all production code is Rust. AR-003 capture and restore depend on injected CaptureEngine and RestoreEngine traits or callbacks. Tests implement both ports outside core. AR-004 and AR-007 no platform imports or external crates in the only production source. Node and shell confined to test harness. Inspection only, no behavior change requiring RED.",
+  "output_ref": ".project/evidence/T-009-verify.log",
+  "recorded_at": "2026-12-22T17:40:16.137095+00:00"
+}

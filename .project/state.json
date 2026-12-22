@@ -180,7 +180,9 @@
       "criteria": {
         "AC-001": {
           "description": "Rust owns application logic and exceeds half of handwritten production source lines.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-009-verify.json"
+          ]
         }
       }
     },
@@ -189,7 +191,9 @@
       "criteria": {
         "AC-001": {
           "description": "Identical shared cases return equal outputs on native and wasm32.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-008-verify.json"
+          ]
         }
       }
     },
@@ -198,7 +202,9 @@
       "criteria": {
         "AC-001": {
           "description": "Exercise each use case through explicit ports with injected adapters and check inward dependency direction.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-009-verify.json"
+          ]
         }
       }
     },
@@ -207,7 +213,9 @@
       "criteria": {
         "AC-001": {
           "description": "Dependency inspection and target builds show no platform, framework or hosting imports in core.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-009-verify.json"
+          ]
         }
       }
     },
@@ -234,7 +242,9 @@
       "criteria": {
         "AC-001": {
           "description": "Check platform and host dependencies occur only in adapters or composition roots.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-009-verify.json"
+          ]
         }
       }
     },
@@ -272,7 +282,9 @@
       "criteria": {
         "AC-001": {
           "description": "Validate required console, ROM identity, engine and format metadata before any restore call and reject missing or malformed values.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-008-verify.json"
+          ]
         }
       }
     },
@@ -344,7 +356,9 @@
       "criteria": {
         "AC-001": {
           "description": "Execute the shared suite on native and WebAssembly with matching results.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-008-verify.json"
+          ]
         }
       }
     },
@@ -604,7 +618,33 @@
         "T-005",
         "T-007"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-008-baseline.json",
+        ".project/evidence/T-008-red.json",
+        ".project/evidence/T-008-green.json",
+        ".project/evidence/T-008-refactor.json",
+        ".project/evidence/T-008-verify.json"
+      ],
+      "blocker": null
+    },
+    "T-009": {
+      "title": "Inspect current core dependency direction",
+      "acceptance": [
+        "Review all production sources and run both snapshot ports with injected adapters on both targets."
+      ],
+      "criteria": [
+        "AR-001/AC-001",
+        "AR-003/AC-001",
+        "AR-004/AC-001",
+        "AR-007/AC-001"
+      ],
+      "dependencies": [
+        "T-008"
+      ],
+      "evidence": [
+        ".project/evidence/T-009-baseline.json",
+        ".project/evidence/T-009-verify.json"
+      ],
       "blocker": null
     }
   },
@@ -688,15 +728,5 @@
       ]
     }
   ],
-  "active": {
-    "task": "T-008",
-    "cycle": 1,
-    "phase": "refactor",
-    "baseline_revision": "c0dab3f0b26a55d7f6ce89900dd0562459084f44",
-    "evidence": [
-      ".project/evidence/T-008-baseline.json",
-      ".project/evidence/T-008-red.json",
-      ".project/evidence/T-008-green.json"
-    ]
-  }
+  "active": null
 }

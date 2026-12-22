@@ -1,0 +1,12 @@
+
+running 6 tests
+test checks_capture_contract_before_encoding ... ok
+test checks_restore_contract_before_decoding ... ok
+test captures_restorable_snapshots ... ok
+test compares_all_fields ... ok
+test guards_engine_restore ... ok
+test replaces_only_after_successful_decode ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+WASM identity cases passed

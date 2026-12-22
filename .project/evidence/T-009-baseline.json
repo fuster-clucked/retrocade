@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-009",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "1f32f993d9185341f490af4e968330a568ff6d37",
+  "method": "command",
+  "check": "Review all production sources and run both snapshot ports with injected adapters on both targets.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Baseline for inspection only. No production or tooling changes.",
+  "output_ref": ".project/evidence/T-009-baseline.log",
+  "recorded_at": "2026-12-22T17:40:12.025912+00:00"
+}
