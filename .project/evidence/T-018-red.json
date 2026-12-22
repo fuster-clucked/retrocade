@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-018",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "e171490e85c98f0e9d61e1f369e750eb4abf76cb",
+  "method": "command",
+  "check": "Reject missing or non-byte accumulator, X, Y and stack pointer before CPU dispatch. Accept both byte boundaries and preserve real replay.",
+  "command": "node tests/jsnes-cpu.mjs",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "Missing accumulator incorrectly reaches CPU dispatch.",
+  "output_ref": ".project/evidence/T-018-red.log",
+  "recorded_at": "2026-12-22T18:19:53.453520+00:00"
+}
