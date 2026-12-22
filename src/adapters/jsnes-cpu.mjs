@@ -15,6 +15,7 @@ export function readCpuChecked(state, read) {
 export function decodeSnapshot(bytes, create) {
   try {
     const state = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+    if (state?.version !== 2) return null
     let candidate = null
     readCpuChecked(state, value => {
       candidate = create()
