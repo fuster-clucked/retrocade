@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-003",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "0985a27177fe7d132e4fb1cfe460110d7c08fd91",
+  "method": "command",
+  "check": "Only matching metadata with nonblank identifiers and positive version forwards the exact payload once. Reject malformed and mismatched identities without engine calls.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Both targets exercise identity and dispatch.",
+  "output_ref": ".project/evidence/T-003-green.log",
+  "recorded_at": "2026-12-22T14:17:32.187370+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-003",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "0985a27177fe7d132e4fb1cfe460110d7c08fd91",
+  "method": "command",
+  "check": "Only matching metadata with nonblank identifiers and positive version forwards the exact payload once. Reject malformed and mismatched identities without engine calls.",
+  "command": "git diff --exit-code HEAD -- src tools tests && sh tools/test-core && git diff --check",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "AR-011 typed fields require a 32-byte digest and all identifiers. Matching invalid identifiers and zero version are rejected, as are four mismatches. One matching call delivers the expected bytes on both targets. No serialized parser or live engine is covered.",
+  "output_ref": ".project/evidence/T-003-verify.log",
+  "recorded_at": "2026-12-22T14:17:40.151188+00:00"
+}
