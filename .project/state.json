@@ -424,9 +424,31 @@
           "evidence": []
         }
       }
+    },
+    "GOV-001": {
+      "source": "AGENTS.md#tooling-and-automation",
+      "criteria": {
+        "AC-001": {
+          "description": "A clean local prefix compiles native and wasm32 Rust with pinned verified downloads and repeatable setup.",
+          "evidence": []
+        }
+      }
     }
   },
-  "tasks": {},
+  "tasks": {
+    "T-001": {
+      "title": "Provision portable Rust compiler",
+      "acceptance": [
+        "A clean local prefix compiles native and wasm32 Rust with pinned verified downloads and repeatable setup."
+      ],
+      "criteria": [
+        "GOV-001/AC-001"
+      ],
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null
+    }
+  },
   "milestones": [
     {
       "id": "M-001",
@@ -441,7 +463,8 @@
         "AR-008/AC-001",
         "AR-011/AC-001",
         "VR-001/AC-001",
-        "VR-008/AC-001"
+        "VR-008/AC-001",
+        "GOV-001/AC-001"
       ]
     },
     {
@@ -506,5 +529,13 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-001",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "ebc576ce8913ebb66e74dd2036911df7845cf96b",
+    "evidence": [
+      ".project/evidence/T-001-baseline.json"
+    ]
+  }
 }

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-001",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "ebc576ce8913ebb66e74dd2036911df7845cf96b",
+  "method": "command",
+  "check": "A clean local prefix compiles native and wasm32 Rust with pinned verified downloads and repeatable setup.",
+  "command": "command -v curl tar xz gcc sha256sum && uname -sm",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Host prerequisites for minimal shell test",
+  "output_ref": ".project/evidence/T-001-baseline.log",
+  "recorded_at": "2026-12-22T14:03:23.344790+00:00"
+}
