@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { decodeSnapshot } from '../src/adapters/jsnes-cpu.mjs'
 
 const encode = value => new TextEncoder().encode(JSON.stringify(value))
-const state = { version: 2, cpu: { REG_PC: 1, mem: Array(65536).fill(0) } }
+const state = { version: 2, cpu: {
+  REG_ACC: 0, REG_X: 1, REG_Y: 2, REG_SP: 255, REG_PC: 1, mem: Array(65536).fill(0)
+} }
 const bytes = encode(state)
 const malformed = encode({ label: 'x', ...state })
 malformed[malformed.indexOf(120)] = 255

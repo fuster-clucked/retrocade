@@ -799,6 +799,28 @@
       "dependencies": [
         "T-016"
       ],
+      "evidence": [
+        ".project/evidence/T-017-baseline.json",
+        ".project/evidence/T-017-red.json",
+        ".project/evidence/T-017-redx.json",
+        ".project/evidence/T-017-green.json",
+        ".project/evidence/T-017-refactor.json",
+        ".project/evidence/T-017-verify.json"
+      ],
+      "blocker": null
+    },
+    "T-018": {
+      "title": "Validate JSNES byte registers",
+      "acceptance": [
+        "Reject missing or non-byte accumulator, X, Y and stack pointer before CPU dispatch. Accept both byte boundaries and preserve real replay."
+      ],
+      "criteria": [
+        "FR-004/AC-002",
+        "VR-003/AC-001"
+      ],
+      "dependencies": [
+        "T-017"
+      ],
       "evidence": [],
       "blocker": null
     }
@@ -884,14 +906,12 @@
     }
   ],
   "active": {
-    "task": "T-017",
+    "task": "T-018",
     "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "f981c7c1951dd79ca56867733115a7cd4b5a6567",
+    "phase": "red",
+    "baseline_revision": "6a8d098f0633bad3fa03dcaa4db99875c0b890a5",
     "evidence": [
-      ".project/evidence/T-017-baseline.json",
-      ".project/evidence/T-017-red.json",
-      ".project/evidence/T-017-redx.json"
+      ".project/evidence/T-018-baseline.json"
     ]
   }
 }
