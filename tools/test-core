@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+compiler=target/rust/bin/rustc
+"$compiler" --edition 2021 -D warnings --test tests/identity.rs -o target/identity
+target/identity
+"$compiler" --edition 2021 -D warnings --crate-type cdylib --target wasm32-unknown-unknown tests/identity.rs -o target/identity.wasm
+node -e '
+const bytes = require("node:fs").readFileSync("target/identity.wasm")
+const instance = new WebAssembly.Instance(new WebAssembly.Module(bytes))
+require("node:assert/strict").equal(instance.exports.check_identity(), 1)
+console.log("WASM identity cases passed")
+'

@@ -430,7 +430,9 @@
       "criteria": {
         "AC-001": {
           "description": "A clean local prefix compiles native and wasm32 Rust with pinned verified downloads and repeatable setup.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-001-verify.json"
+          ]
         }
       }
     }
@@ -443,6 +445,25 @@
       ],
       "criteria": [
         "GOV-001/AC-001"
+      ],
+      "dependencies": [],
+      "evidence": [
+        ".project/evidence/T-001-baseline.json",
+        ".project/evidence/T-001-red.json",
+        ".project/evidence/T-001-green.json",
+        ".project/evidence/T-001-refactor.json",
+        ".project/evidence/T-001-verify.json"
+      ],
+      "blocker": null
+    },
+    "T-002": {
+      "title": "Compare snapshot identity with current session",
+      "acceptance": [
+        "Accept equal metadata and reject each single-field difference on native and WebAssembly."
+      ],
+      "criteria": [
+        "FR-004/AC-001",
+        "VR-001/AC-001"
       ],
       "dependencies": [],
       "evidence": [],
@@ -530,13 +551,12 @@
     }
   ],
   "active": {
-    "task": "T-001",
+    "task": "T-002",
     "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "ebc576ce8913ebb66e74dd2036911df7845cf96b",
+    "phase": "red",
+    "baseline_revision": "156ddb24def014ebb2256b27028058bc8b239e05",
     "evidence": [
-      ".project/evidence/T-001-baseline.json",
-      ".project/evidence/T-001-red.json"
+      ".project/evidence/T-002-baseline.json"
     ]
   }
 }

@@ -1,0 +1,54 @@
+target/downloads/rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz: OK
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'rustc'
+
+    rustc installed.
+
+target/downloads/rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz: OK
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'rust-std-x86_64-unknown-linux-gnu'
+
+    rust std installed.
+
+target/downloads/cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz: OK
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'cargo'
+
+    cargo installed.
+
+target/downloads/rust-std-1.85.1-wasm32-unknown-unknown.tar.xz: OK
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'rust-std-wasm32-unknown-unknown'
+
+    rust std installed.
+
+rustc 1.85.1 (4eb161250 2025-03-15)
+target/downloads/rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz: OK
+install: uninstalling component 'rustc'
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'rustc'
+
+    rustc installed.
+
+target/downloads/rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz: OK
+install: uninstalling component 'rust-std-x86_64-unknown-linux-gnu'
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'rust-std-x86_64-unknown-linux-gnu'
+
+    rust std installed.
+
+target/downloads/cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz: OK
+install: uninstalling component 'cargo'
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'cargo'
+
+    cargo installed.
+
+target/downloads/rust-std-1.85.1-wasm32-unknown-unknown.tar.xz: OK
+install: uninstalling component 'rust-std-wasm32-unknown-unknown'
+install: creating uninstall script at /tmp/tmp.m9LhmOIur7/target/rust/lib/rustlib/uninstall.sh
+install: installing component 'rust-std-wasm32-unknown-unknown'
+
+    rust std installed.
+
+rustc 1.85.1 (4eb161250 2025-03-15)

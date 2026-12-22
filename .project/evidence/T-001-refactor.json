@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-001",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "156ddb24def014ebb2256b27028058bc8b239e05",
+  "method": "command",
+  "check": "A clean local prefix compiles native and wasm32 Rust with pinned verified downloads and repeatable setup.",
+  "command": "sh -n tools/setup && sh -n tools/test-setup && target/rust/bin/cargo --version",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "One installation function covers all components. No duplication warrants refactoring. Green probes remain valid on unchanged inputs.",
+  "output_ref": ".project/evidence/T-001-refactor.log",
+  "recorded_at": "2026-12-22T14:09:38.134919+00:00"
+}

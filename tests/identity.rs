@@ -1,0 +1,26 @@
+#[path = "../src/lib.rs"]
+mod core_logic;
+
+use core_logic::SnapshotIdentity;
+
+#[no_mangle]
+pub extern "C" fn check_identity() -> bool {
+    let live = SnapshotIdentity {
+        console: "nes",
+        rom_sha256: [1; 32],
+        engine: "test-engine",
+        format_version: 1,
+    };
+    let mut other_rom = live.rom_sha256;
+    other_rom[31] ^= 1;
+    live == live.clone()
+        && live != SnapshotIdentity { console: "snes", ..live }
+        && live != SnapshotIdentity { rom_sha256: other_rom, ..live }
+        && live != SnapshotIdentity { engine: "second", ..live }
+        && live != SnapshotIdentity { format_version: 2, ..live }
+}
+
+#[test]
+fn compares_all_fields() {
+    assert!(check_identity());
+}

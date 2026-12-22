@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-001",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "156ddb24def014ebb2256b27028058bc8b239e05",
+  "method": "command",
+  "check": "A clean local prefix compiles native and wasm32 Rust with pinned verified downloads and repeatable setup.",
+  "command": "d=$(mktemp -d) && mkdir \"$d/target\" && cp -r tools \"$d/\" && ln -s \"$PWD/target/downloads\" \"$d/target/downloads\" && cd \"$d\" && sh tools/test-setup",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Recreate in a fresh directory using only verified archive cache, then reinstall and compile again.",
+  "output_ref": ".project/evidence/T-001-verify.log",
+  "recorded_at": "2026-12-22T14:10:14.794702+00:00"
+}
