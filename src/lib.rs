@@ -7,3 +7,20 @@ pub struct SnapshotIdentity<'a> {
     pub engine: &'a str,
     pub format_version: u32,
 }
+
+impl SnapshotIdentity<'_> {
+    /// Dispatch a compatible snapshot. Version zero denotes an unspecified format.
+    /// The engine must reject invalid payloads without changing live execution.
+    pub fn restore(
+        &self,
+        saved: &SnapshotIdentity<'_>,
+        payload: &[u8],
+        apply: impl FnOnce(&[u8]) -> bool,
+    ) -> bool {
+        self == saved
+            && !saved.console.trim().is_empty()
+            && !saved.engine.trim().is_empty()
+            && saved.format_version != 0
+            && apply(payload)
+    }
+}

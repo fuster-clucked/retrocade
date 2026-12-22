@@ -1,0 +1,36 @@
+error[E0599]: no method named `restore` found for struct `SnapshotIdentity` in the current scope
+  --> tests/identity.rs:46:20
+   |
+46 |         if invalid.restore(&invalid, &[2, 3], &mut engine) {
+   |                    ^^^^^^^ method not found in `SnapshotIdentity<'_>`
+   |
+  ::: tests/../src/lib.rs:4:1
+   |
+4  | pub struct SnapshotIdentity<'a> {
+   | ------------------------------- method `restore` not found for this struct
+
+error[E0599]: no method named `restore` found for struct `SnapshotIdentity` in the current scope
+  --> tests/identity.rs:56:17
+   |
+56 |         if live.restore(&other, &[2, 3], &mut engine) {
+   |                 ^^^^^^^ method not found in `SnapshotIdentity<'_>`
+   |
+  ::: tests/../src/lib.rs:4:1
+   |
+4  | pub struct SnapshotIdentity<'a> {
+   | ------------------------------- method `restore` not found for this struct
+
+error[E0599]: no method named `restore` found for struct `SnapshotIdentity` in the current scope
+  --> tests/identity.rs:60:10
+   |
+60 |     live.restore(&live, &[2, 3], &mut engine) && calls == 1
+   |          ^^^^^^^ method not found in `SnapshotIdentity<'_>`
+   |
+  ::: tests/../src/lib.rs:4:1
+   |
+4  | pub struct SnapshotIdentity<'a> {
+   | ------------------------------- method `restore` not found for this struct
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0599`.
