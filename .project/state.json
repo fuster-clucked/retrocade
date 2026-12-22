@@ -39,7 +39,9 @@
       "criteria": {
         "AC-001": {
           "description": "Matching console, ROM digest, engine and format version pass compatibility checks and any mismatch fails.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-002-verify.json"
+          ]
         },
         "AC-002": {
           "description": "Restoring a snapshot reproduces the next frame. Corruption or incompatibility leaves live execution identical to a control.",
@@ -466,7 +468,13 @@
         "VR-001/AC-001"
       ],
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-002-baseline.json",
+        ".project/evidence/T-002-red.json",
+        ".project/evidence/T-002-green.json",
+        ".project/evidence/T-002-refactor.json",
+        ".project/evidence/T-002-verify.json"
+      ],
       "blocker": null
     }
   },
@@ -550,14 +558,5 @@
       ]
     }
   ],
-  "active": {
-    "task": "T-002",
-    "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "156ddb24def014ebb2256b27028058bc8b239e05",
-    "evidence": [
-      ".project/evidence/T-002-baseline.json",
-      ".project/evidence/T-002-red.json"
-    ]
-  }
+  "active": null
 }

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-002",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "d9589cc50cdc8364e57f543855ba64d4682e7720",
+  "method": "command",
+  "check": "Accept equal metadata and reject each single-field difference on native and WebAssembly.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Derived equality already compares every field without custom branches. No refactor needed.",
+  "output_ref": ".project/evidence/T-002-refactor.log",
+  "recorded_at": "2026-12-22T14:13:05.863062+00:00"
+}
