@@ -1,15 +1,19 @@
+function isByte(value) {
+  return Number.isInteger(value) && value >= 0 && value <= 255
+}
+
 // JSNES 3.1.0 serializes CPU memory as a plain JSON array.
 // Checks the PC, byte registers and memory. Decode into a disposable engine.
 export function readCpuChecked(state, read) {
   const { REG_PC: pc, mem } = state?.cpu ?? {}
   if (!Number.isInteger(pc) || pc < 0 || pc > 0xffff) return false
-  for (const key of ["REG_ACC", "REG_X", "REG_Y", "REG_SP"]) {
+  for (const key of ['REG_ACC', 'REG_X', 'REG_Y', 'REG_SP']) {
     const byte = state.cpu[key]
-    if (!Number.isInteger(byte) || byte < 0 || byte > 255) return false
+    if (!isByte(byte)) return false
   }
   if (!Array.isArray(mem) || mem.length !== 0x10000) return false
   for (const byte of mem) {
-    if (!Number.isInteger(byte) || byte < 0 || byte > 255) return false
+    if (!isByte(byte)) return false
   }
   read(state)
   return true
