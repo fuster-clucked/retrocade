@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-014",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "5eb6887e5ba548448f4737b3749d851db799b86c",
+  "method": "command",
+  "check": "Require a 16-bit program counter and exactly 65536 bytes of CPU memory before dispatch to an injected JSNES state reader.",
+  "command": "sh tools/test-core && tar xOf target/jsnes.tgz package/src/cpu.js | grep -E \"this.mem = new|real program counter\"",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "T-013 verified the archive digest and observed the unsafe inputs. This adapter check does not bundle the candidate.",
+  "output_ref": ".project/evidence/T-014-baseline.log",
+  "recorded_at": "2026-12-22T17:54:26.048814+00:00"
+}

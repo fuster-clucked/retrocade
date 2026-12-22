@@ -722,6 +722,21 @@
         ".project/evidence/T-013-verify.json"
       ],
       "blocker": null
+    },
+    "T-014": {
+      "title": "Guard JSNES 3.1.0 CPU memory and program counter",
+      "acceptance": [
+        "Require a 16-bit program counter and exactly 65536 bytes of CPU memory before dispatch to an injected JSNES state reader."
+      ],
+      "criteria": [
+        "FR-004/AC-002",
+        "VR-003/AC-001"
+      ],
+      "dependencies": [
+        "T-013"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "milestones": [
@@ -804,5 +819,13 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-014",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "5eb6887e5ba548448f4737b3749d851db799b86c",
+    "evidence": [
+      ".project/evidence/T-014-baseline.json"
+    ]
+  }
 }
