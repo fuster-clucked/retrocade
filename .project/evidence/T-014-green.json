@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-014",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "2543088bd3d306a8552c1c41f11644aa41767783",
+  "method": "command",
+  "check": "Require a 16-bit program counter and exactly 65536 bytes of CPU memory before dispatch to an injected JSNES state reader.",
+  "command": "node tests/jsnes-cpu.mjs && sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Check boundary values, malformed fields, dispatch counts and both Rust targets.",
+  "output_ref": ".project/evidence/T-014-green.log",
+  "recorded_at": "2026-12-22T18:00:26.061062+00:00"
+}

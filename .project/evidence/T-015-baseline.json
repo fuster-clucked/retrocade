@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-015",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "2543088bd3d306a8552c1c41f11644aa41767783",
+  "method": "command",
+  "check": "Return a separately constructed engine after valid UTF-8 JSON and CPU checks. Reject malformed bytes, invalid CPU fields and engine exceptions with null. Compare real replay and uninterrupted execution.",
+  "command": "node tests/jsnes-cpu.mjs && sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Existing adapter and portable core regression baseline.",
+  "output_ref": ".project/evidence/T-015-baseline.log",
+  "recorded_at": "2026-12-22T18:02:39.086515+00:00"
+}

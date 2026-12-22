@@ -735,6 +735,27 @@
       "dependencies": [
         "T-013"
       ],
+      "evidence": [
+        ".project/evidence/T-014-baseline.json",
+        ".project/evidence/T-014-red.json",
+        ".project/evidence/T-014-green.json",
+        ".project/evidence/T-014-refactor.json",
+        ".project/evidence/T-014-verify.json"
+      ],
+      "blocker": null
+    },
+    "T-015": {
+      "title": "Decode JSNES snapshot bytes into a disposable candidate",
+      "acceptance": [
+        "Return a separately constructed engine after valid UTF-8 JSON and CPU checks. Reject malformed bytes, invalid CPU fields and engine exceptions with null. Compare real replay and uninterrupted execution."
+      ],
+      "criteria": [
+        "FR-004/AC-002",
+        "VR-003/AC-001"
+      ],
+      "dependencies": [
+        "T-014"
+      ],
       "evidence": [],
       "blocker": null
     }
@@ -820,13 +841,12 @@
     }
   ],
   "active": {
-    "task": "T-014",
+    "task": "T-015",
     "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "5eb6887e5ba548448f4737b3749d851db799b86c",
+    "phase": "red",
+    "baseline_revision": "2543088bd3d306a8552c1c41f11644aa41767783",
     "evidence": [
-      ".project/evidence/T-014-baseline.json",
-      ".project/evidence/T-014-red.json"
+      ".project/evidence/T-015-baseline.json"
     ]
   }
 }
