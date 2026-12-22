@@ -1,0 +1,9 @@
+
+running 3 tests
+test compares_all_fields ... ok
+test guards_engine_restore ... ok
+test replaces_only_after_successful_decode ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+WASM identity cases passed

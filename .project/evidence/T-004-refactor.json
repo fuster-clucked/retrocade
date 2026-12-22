@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "15a1f11e0262e2a294ea53d2c745450ac9a9eb3e",
+  "method": "command",
+  "check": "Reject incompatible metadata before decode, retain live state on decode failure and install successful output on native and WASM.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "No refactoring needed. Existing metadata dispatch is reused and the only assignment follows successful decoding.",
+  "output_ref": ".project/evidence/T-004-refactor.log",
+  "recorded_at": "2026-12-22T14:21:20.061828+00:00"
+}

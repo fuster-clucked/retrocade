@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "15a1f11e0262e2a294ea53d2c745450ac9a9eb3e",
+  "method": "command",
+  "check": "Reject incompatible metadata before decode, retain live state on decode failure and install successful output on native and WASM.",
+  "command": "sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Exercise truncated and valid payloads and version mismatch alongside prior tests.",
+  "output_ref": ".project/evidence/T-004-green.log",
+  "recorded_at": "2026-12-22T14:21:15.987888+00:00"
+}

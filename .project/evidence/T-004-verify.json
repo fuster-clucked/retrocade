@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "15a1f11e0262e2a294ea53d2c745450ac9a9eb3e",
+  "method": "command",
+  "check": "Reject incompatible metadata before decode, retain live state on decode failure and install successful output on native and WASM.",
+  "command": "git diff --exit-code HEAD -- src tools tests && sh tools/test-core && git diff --check",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Both targets preserve 42 on mismatch and truncation, then install 513 with two decoder calls total. This covers staged replacement only, pending real engine frame comparisons.",
+  "output_ref": ".project/evidence/T-004-verify.log",
+  "recorded_at": "2026-12-22T14:21:24.313566+00:00"
+}
