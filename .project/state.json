@@ -864,7 +864,7 @@
   "active": {
     "task": "T-016",
     "cycle": 1,
-    "phase": "baseline",
+    "phase": "red",
     "baseline_revision": "ed1a7ab9545e4f88ffbbd54c1d0092ec9be2eadc",
     "evidence": [
       ".project/evidence/T-016-baseline.json"
