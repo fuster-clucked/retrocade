@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-007",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "d2331e9d2506be31ed263947ae1b4be334335962",
+  "method": "command",
+  "check": "Two adapters on native and WASM decode only compatible snapshots under enabled contract 1 and replace live state only on successful decode.",
+  "command": "git diff --check e352f11 && sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "AR-008/AC-001 capture and restore ports both reject versions 0 and 2 and disabled features before codec calls. Two adapters exercise version 1. Restore also rejects mismatched metadata before decode and preserves state on decode failure. No real engine tested.",
+  "output_ref": ".project/evidence/T-007-verify.log",
+  "recorded_at": "2026-12-22T17:32:41.566500+00:00"
+}

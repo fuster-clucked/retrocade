@@ -243,7 +243,9 @@
       "criteria": {
         "AC-001": {
           "description": "Discover supported versions and features and reject unsupported contracts before invocation.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-007-verify.json"
+          ]
         }
       }
     },
@@ -578,7 +580,14 @@
         "T-004",
         "T-006"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-007-baseline.json",
+        ".project/evidence/T-007-baselinex.json",
+        ".project/evidence/T-007-red.json",
+        ".project/evidence/T-007-green.json",
+        ".project/evidence/T-007-refactor.json",
+        ".project/evidence/T-007-verify.json"
+      ],
       "blocker": null
     }
   },
@@ -662,15 +671,5 @@
       ]
     }
   ],
-  "active": {
-    "task": "T-007",
-    "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "e352f11351557fae5068db92efce34436e815ddc",
-    "evidence": [
-      ".project/evidence/T-007-baseline.json",
-      ".project/evidence/T-007-baselinex.json",
-      ".project/evidence/T-007-red.json"
-    ]
-  }
+  "active": null
 }
