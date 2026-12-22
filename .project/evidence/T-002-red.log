@@ -1,0 +1,9 @@
+error[E0432]: unresolved import `core_logic::SnapshotIdentity`
+ --> tests/identity.rs:4:5
+  |
+4 | use core_logic::SnapshotIdentity;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `SnapshotIdentity` in `core_logic`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.
