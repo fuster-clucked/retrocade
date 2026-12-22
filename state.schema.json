@@ -15,6 +15,10 @@
       "type": "string",
       "pattern": "^\\.project/evidence/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$"
     },
+    "DecisionReference": {
+      "type": "string",
+      "pattern": "^\\.project/decisions/D-[0-9]{3,}\\.json$"
+    },
     "Blocker": {
       "type": "object",
       "properties": {
@@ -62,6 +66,9 @@
           "type": "string",
           "pattern": "^(?:SPEC\\.md|AGENTS\\.md)(?:#[A-Za-z0-9_-]+)?$"
         },
+        "exception": {
+          "$ref": "#/$defs/DecisionReference"
+        },
         "criteria": {
           "type": "object",
           "propertyNames": {
@@ -79,6 +86,37 @@
       ],
       "additionalProperties": false
     },
+    "CriterionReference": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3,}/AC-[0-9]{3,}$"
+    },
+    "Milestone": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^M-[0-9]{3,}$"
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CriterionReference"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "outcome",
+        "criteria"
+      ],
+      "additionalProperties": false
+    },
     "Task": {
       "type": "object",
       "properties": {
@@ -89,8 +127,7 @@
         "criteria": {
           "type": "array",
           "items": {
-            "type": "string",
-            "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3,}/AC-[0-9]{3,}$"
+            "$ref": "#/$defs/CriterionReference"
           },
           "uniqueItems": true,
           "minItems": 1
@@ -407,8 +444,7 @@
         "supersedes": {
           "type": "array",
           "items": {
-            "type": "string",
-            "pattern": "^\\.project/decisions/D-[0-9]{3,}\\.json$"
+            "$ref": "#/$defs/DecisionReference"
           },
           "uniqueItems": true,
           "minItems": 0
@@ -465,6 +501,12 @@
         "$ref": "#/$defs/Requirement"
       }
     },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Milestone"
+      }
+    },
     "tasks": {
       "type": "object",
       "propertyNames": {
@@ -491,6 +533,7 @@
     "spec_revision",
     "governance_revisions",
     "requirements",
+    "milestones",
     "tasks",
     "active"
   ],
