@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { encodeSnapshot, decodeSnapshot } from '../src/adapters/jsnes-cpu.mjs'
 
-const state = { label: '遊戲', cpu: { REG_PC: 42, mem: Array(65536).fill(0) } }
+const state = { version: 2, label: '遊戲', cpu: { REG_PC: 42, mem: Array(65536).fill(0) } }
 const engine = { toJSON: () => state }
 const bytes = encodeSnapshot(engine)
 assert.ok(bytes instanceof Uint8Array)

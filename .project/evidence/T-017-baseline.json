@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-017",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "f981c7c1951dd79ca56867733115a7cd4b5a6567",
+  "method": "command",
+  "check": "Require numeric version 2 before creating a JSNES candidate, preserving valid replay.",
+  "command": "node tests/jsnes-decode.mjs && node tests/jsnes-encode.mjs && node tests/jsnes-cpu.mjs && sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Existing codec and portable core baseline",
+  "output_ref": ".project/evidence/T-017-baseline.log",
+  "recorded_at": "2026-12-22T18:15:02.941865+00:00"
+}

@@ -777,6 +777,28 @@
       "dependencies": [
         "T-015"
       ],
+      "evidence": [
+        ".project/evidence/T-016-baseline.json",
+        ".project/evidence/T-016-red.json",
+        ".project/evidence/T-016-green.json",
+        ".project/evidence/T-016-greenx.json",
+        ".project/evidence/T-016-refactor.json",
+        ".project/evidence/T-016-verify.json"
+      ],
+      "blocker": null
+    },
+    "T-017": {
+      "title": "Check JSNES payload version",
+      "acceptance": [
+        "Require numeric version 2 before creating a JSNES candidate, preserving valid replay."
+      ],
+      "criteria": [
+        "FR-004/AC-002",
+        "AR-011/AC-001"
+      ],
+      "dependencies": [
+        "T-016"
+      ],
       "evidence": [],
       "blocker": null
     }
@@ -862,13 +884,13 @@
     }
   ],
   "active": {
-    "task": "T-016",
+    "task": "T-017",
     "cycle": 1,
-    "phase": "green",
-    "baseline_revision": "ed1a7ab9545e4f88ffbbd54c1d0092ec9be2eadc",
+    "phase": "red",
+    "baseline_revision": "f981c7c1951dd79ca56867733115a7cd4b5a6567",
     "evidence": [
-      ".project/evidence/T-016-baseline.json",
-      ".project/evidence/T-016-red.json"
+      ".project/evidence/T-017-baseline.json",
+      ".project/evidence/T-017-red.json"
     ]
   }
 }

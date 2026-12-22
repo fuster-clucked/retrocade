@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-016",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "f981c7c1951dd79ca56867733115a7cd4b5a6567",
+  "method": "command",
+  "check": "Encode CPU-checked JSNES state as independent UTF-8 JSON bytes, returning null on invalid CPU or serialization failure. Verify real replay through decodeSnapshot.",
+  "command": "node tests/jsnes-encode.mjs && node tests/jsnes-decode.mjs && node tests/jsnes-cpu.mjs",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "No refactor needed. Both directions already share the CPU gate and keep engine errors local.",
+  "output_ref": ".project/evidence/T-016-refactor.log",
+  "recorded_at": "2026-12-22T18:13:54.043075+00:00"
+}
