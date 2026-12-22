@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-015",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "369b3939e9cd823cb6fd566958dc4bc14a380981",
+  "method": "command",
+  "check": "Return a separately constructed engine after valid UTF-8 JSON and CPU checks. Reject malformed bytes, invalid CPU fields and engine exceptions with null. Compare real replay and uninterrupted execution.",
+  "command": "node tests/jsnes-decode.mjs",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "Requested decodeSnapshot export is absent.",
+  "output_ref": ".project/evidence/T-015-red.log",
+  "recorded_at": "2026-12-22T18:03:48.600097+00:00"
+}

@@ -10,3 +10,18 @@ export function readCpuChecked(state, read) {
   read(state)
   return true
 }
+
+// create must supply an independent engine loaded with the matching ROM.
+export function decodeSnapshot(bytes, create) {
+  try {
+    const state = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+    let candidate = null
+    readCpuChecked(state, value => {
+      candidate = create()
+      candidate.fromJSON(value)
+    })
+    return candidate
+  } catch {
+    return null
+  }
+}
