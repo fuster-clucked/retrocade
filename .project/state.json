@@ -822,10 +822,11 @@
   "active": {
     "task": "T-014",
     "cycle": 1,
-    "phase": "red",
+    "phase": "green",
     "baseline_revision": "5eb6887e5ba548448f4737b3749d851db799b86c",
     "evidence": [
-      ".project/evidence/T-014-baseline.json"
+      ".project/evidence/T-014-baseline.json",
+      ".project/evidence/T-014-red.json"
     ]
   }
 }

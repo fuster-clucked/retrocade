@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-014",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "239069b59e939c6266612f2193066f49bcee589e",
+  "method": "command",
+  "check": "Require a 16-bit program counter and exactly 65536 bytes of CPU memory before dispatch to an injected JSNES state reader.",
+  "command": "node tests/jsnes-cpu.mjs",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "The JSNES CPU dispatch module is absent at the test-only revision.",
+  "output_ref": ".project/evidence/T-014-red.log",
+  "recorded_at": "2026-12-22T17:59:24.898446+00:00"
+}
