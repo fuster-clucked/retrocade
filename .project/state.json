@@ -542,6 +542,22 @@
         ".project/evidence/T-005-verify.json"
       ],
       "blocker": null
+    },
+    "T-006": {
+      "title": "Discover snapshot capture support before encoding",
+      "acceptance": [
+        "Two adapters on native and WASM encode once for contract 1 with capture support and never encode for unsupported versions or absent capability."
+      ],
+      "criteria": [
+        "AR-008/AC-001",
+        "AR-003/AC-001",
+        "VR-001/AC-001"
+      ],
+      "dependencies": [
+        "T-005"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "milestones": [
@@ -624,5 +640,13 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-006",
+    "cycle": 1,
+    "phase": "red",
+    "baseline_revision": "ca9499eef95be8696e0be2f816345c1e5cf83b42",
+    "evidence": [
+      ".project/evidence/T-006-baseline.json"
+    ]
+  }
 }

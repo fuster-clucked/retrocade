@@ -125,3 +125,54 @@ pub extern "C" fn check_capture() -> bool {
 fn captures_restorable_snapshots() {
     assert!(check_capture());
 }
+
+use core_logic::CaptureEngine;
+use std::cell::Cell;
+
+struct Adapter<const BYTE: u8> {
+    version: u32,
+    enabled: bool,
+    calls: Cell<u32>,
+}
+
+impl<const BYTE: u8> CaptureEngine for Adapter<BYTE> {
+    fn contract_version(&self) -> u32 { self.version }
+    fn supports_capture(&self) -> bool { self.enabled }
+    fn encode(&self) -> Option<Vec<u8>> {
+        self.calls.set(self.calls.get() + 1);
+        Some(vec![BYTE])
+    }
+}
+
+fn capture_contract<const BYTE: u8>() -> bool {
+    let identity = SnapshotIdentity {
+        console: "nes",
+        rom_sha256: [7; 32],
+        engine: "test",
+        format_version: 3,
+    };
+    for (version, enabled) in [(0, true), (2, true), (1, false), (1, true)] {
+        let adapter = Adapter::<BYTE> { version, enabled, calls: Cell::new(0) };
+        let saved = identity.capture_from(&adapter);
+        if version == 1 && enabled {
+            if adapter.calls.get() != 1 || !saved.is_some_and(|s| {
+                s.identity == identity && s.payload == [BYTE]
+            }) {
+                return false;
+            }
+        } else if saved.is_some() || adapter.calls.get() != 0 {
+            return false;
+        }
+    }
+    true
+}
+
+#[no_mangle]
+pub extern "C" fn check_contract() -> bool {
+    capture_contract::<1>() && capture_contract::<2>()
+}
+
+#[test]
+fn checks_capture_contract_before_encoding() {
+    assert!(check_contract());
+}
