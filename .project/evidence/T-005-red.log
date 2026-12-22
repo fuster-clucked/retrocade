@@ -1,0 +1,36 @@
+error[E0599]: no method named `capture` found for struct `SnapshotIdentity` in the current scope
+   --> tests/identity.rs:107:16
+    |
+107 |     if invalid.capture(|| {
+    |        --------^^^^^^^ method not found in `SnapshotIdentity<'_>`
+    |
+   ::: tests/../src/lib.rs:4:1
+    |
+4   | pub struct SnapshotIdentity<'a> {
+    | ------------------------------- method `capture` not found for this struct
+
+error[E0599]: no method named `capture` found for struct `SnapshotIdentity` in the current scope
+   --> tests/identity.rs:110:44
+    |
+110 |     }).is_some() || calls != 0 || identity.capture(|| None).is_some() {
+    |                                            ^^^^^^^ method not found in `SnapshotIdentity<'_>`
+    |
+   ::: tests/../src/lib.rs:4:1
+    |
+4   | pub struct SnapshotIdentity<'a> {
+    | ------------------------------- method `capture` not found for this struct
+
+error[E0599]: no method named `capture` found for struct `SnapshotIdentity` in the current scope
+   --> tests/identity.rs:115:32
+    |
+115 |     let Some(saved) = identity.capture(|| Some(live.to_le_bytes().to_vec())) else {
+    |                                ^^^^^^^ method not found in `SnapshotIdentity<'_>`
+    |
+   ::: tests/../src/lib.rs:4:1
+    |
+4   | pub struct SnapshotIdentity<'a> {
+    | ------------------------------- method `capture` not found for this struct
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0599`.

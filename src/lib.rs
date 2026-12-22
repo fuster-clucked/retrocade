@@ -8,7 +8,28 @@ pub struct SnapshotIdentity<'a> {
     pub format_version: u32,
 }
 
-impl SnapshotIdentity<'_> {
+pub struct Snapshot<'a> {
+    pub identity: SnapshotIdentity<'a>,
+    pub payload: Vec<u8>,
+}
+
+impl<'a> SnapshotIdentity<'a> {
+    fn is_valid(&self) -> bool {
+        !self.console.trim().is_empty()
+            && !self.engine.trim().is_empty()
+            && self.format_version != 0
+    }
+
+    pub fn capture(&self, encode: impl FnOnce() -> Option<Vec<u8>>) -> Option<Snapshot<'a>> {
+        if !self.is_valid() {
+            return None;
+        }
+        Some(Snapshot {
+            identity: self.clone(),
+            payload: encode()?,
+        })
+    }
+
     /// Dispatch a compatible snapshot. Version zero denotes an unspecified format.
     /// The engine must reject invalid payloads without changing live execution.
     pub fn restore(
@@ -17,11 +38,7 @@ impl SnapshotIdentity<'_> {
         payload: &[u8],
         apply: impl FnOnce(&[u8]) -> bool,
     ) -> bool {
-        self == saved
-            && !saved.console.trim().is_empty()
-            && !saved.engine.trim().is_empty()
-            && saved.format_version != 0
-            && apply(payload)
+        self == saved && saved.is_valid() && apply(payload)
     }
 
     /// Decode into independent execution state before replacing the live value.
