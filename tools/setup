@@ -1,1 +1,25 @@
 #!/bin/sh
+set -eu
+for tool in curl tar xz gcc sha256sum; do
+    command -v "$tool" >/dev/null || { echo "Install $tool first" >&2; exit 1; }
+done
+[ "$(uname -sm)" = 'Linux x86_64' ] || { echo 'Use Linux x86_64' >&2; exit 1; }
+mkdir -p target/downloads
+prefix="$PWD/target/rust"
+component() {
+    name=$1
+    file="target/downloads/$name.tar.xz"
+    if [ ! -f "$file" ]; then
+        curl -fsSL --retry 2 "https://static.rust-lang.org/dist/2025-03-18/$name.tar.xz" -o "$file.part"
+        mv "$file.part" "$file"
+    fi
+    echo "$2  $file" | sha256sum -c -
+    work=$(mktemp -d target/install.XXXXXX)
+    tar -xJf "$file" -C "$work"
+    "$work/$name/install.sh" --prefix="$prefix" --disable-ldconfig
+    rm -rf "$work"
+}
+component rustc-1.85.1-x86_64-unknown-linux-gnu 92a5c532b9e87912190128704e0d65825912e3b08a6ee9203c4068d6d1df62c4
+component rust-std-1.85.1-x86_64-unknown-linux-gnu 0aaeffba85359503f874315cd08e0ae8490275d14b41470d36d4fa57fd085916
+component cargo-1.85.1-x86_64-unknown-linux-gnu 7373132c13e394755d15f01bda4374af59b4daef01b12a83cb3df3f3be38e289
+component rust-std-1.85.1-wasm32-unknown-unknown d72e7aaf6aa14467ea5106d107f7d561a6e928bb60fa278695a5254ea9703a85

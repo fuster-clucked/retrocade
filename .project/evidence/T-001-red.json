@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-001",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "3ad9904f9182456c0e43f2726aee2b556869cece",
+  "method": "command",
+  "check": "A clean local prefix compiles native and wasm32 Rust with pinned verified downloads and repeatable setup.",
+  "command": "sh tools/test-setup",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "The empty setup does not install the required compiler in target/rust.",
+  "output_ref": ".project/evidence/T-001-red.log",
+  "recorded_at": "2026-12-22T14:07:22.890221+00:00"
+}
