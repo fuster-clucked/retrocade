@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-011",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "c9e6f25703d55d8e14009c4ff2b35b7909f34387",
+  "method": "command",
+  "check": "Record source, MIT terms and exact digest of an original NROM fixture with reset vector and controller-dependent backdrop.",
+  "command": "sh tools/test-core && git ls-files tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Inventory existing fixtures and run baseline before adding static test data.",
+  "output_ref": ".project/evidence/T-011-baseline.log",
+  "recorded_at": "2026-12-22T17:46:14.469638+00:00"
+}

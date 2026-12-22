@@ -664,6 +664,20 @@
         ".project/evidence/T-010-verifyx.json"
       ],
       "blocker": null
+    },
+    "T-011": {
+      "title": "Supply original NES controller diagnostic data",
+      "acceptance": [
+        "Record source, MIT terms and exact digest of an original NROM fixture with reset vector and controller-dependent backdrop."
+      ],
+      "criteria": [
+        "VR-002/AC-001"
+      ],
+      "dependencies": [
+        "T-010"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "milestones": [
@@ -746,5 +760,13 @@
       ]
     }
   ],
-  "active": null
+  "active": {
+    "task": "T-011",
+    "cycle": 1,
+    "phase": "verify",
+    "baseline_revision": "c9e6f25703d55d8e14009c4ff2b35b7909f34387",
+    "evidence": [
+      ".project/evidence/T-011-baseline.json"
+    ]
+  }
 }
