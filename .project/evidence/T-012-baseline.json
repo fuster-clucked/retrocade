@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-012",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "d3a44fdeddfcf59d6cc207bd18bcace45d69c150",
+  "method": "command",
+  "check": "Inspect terms and runtime, measure frames, compare released and pressed output, and replay the next frame after serialization in Node.",
+  "command": "sh tools/test-core && sha256sum tests/fixtures/button.nes && tar xOf target/jsnes.tgz package/LICENSE | head -8 && node -v",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Local candidate archive from https://registry.npmjs.org/jsnes/-/jsnes-3.1.0.tgz. Initial sandbox DNS lookup failed, authorized download succeeded. No package installation.",
+  "output_ref": ".project/evidence/T-012-baseline.log",
+  "recorded_at": "2026-12-22T17:49:35.179262+00:00"
+}

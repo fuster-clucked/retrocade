@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-012",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "d3a44fdeddfcf59d6cc207bd18bcace45d69c150",
+  "method": "command",
+  "check": "Inspect terms and runtime, measure frames, compare released and pressed output, and replay the next frame after serialization in Node.",
+  "command": "set -e\ntest \"$(openssl dgst -sha512 -binary target/jsnes.tgz | openssl base64 -A)\" = \"BGuJwA8n76NrJMOrPACC/3tJyFoxlPOn8Lw8QzdvsE7+q7IASYwf8GnNBJbbp32XZZl1NKHS/ORE4LFGjwMkTg==\"\ntar xOf target/jsnes.tgz package/dist/jsnes.js >target/probe.cjs\nnode --permission --allow-fs-read=target/probe.cjs --allow-fs-read=tests/fixtures/button.nes <<'JS'\nconst {NES,Controller}=require('./target/probe.cjs'),assert=require('node:assert/strict')\nlet frame,count=0\nconst nes=new NES({onFrame(f){frame=Uint32Array.from(f);count++}})\nnes.loadROM(require('fs').readFileSync('tests/fixtures/button.nes'))\nfunction advance(n){while(n--)nes.frame();console.log(count,frame.length,new Set(frame).size,frame[10000].toString(16));return frame}\nadvance(10)\nconst start=performance.now(), released=advance(300)\nconsole.log('300 frames ms',performance.now()-start)\nconst save=JSON.stringify(nes.toJSON()), expected=advance(1)\nnes.buttonDown(1,Controller.BUTTON_A)\nconst held=advance(3)\nnes.buttonUp(1,Controller.BUTTON_A)\nconst up=advance(3)\nnes.cpu.REG_PC=0\nnes.fromJSON(JSON.parse(save))\nassert.equal(nes.cpu.REG_PC,JSON.parse(save).cpu.REG_PC); console.log(\"program counter\",nes.cpu.REG_PC); assert.ok(nes.cpu.REG_PC>=0xc000)\nconst restored=advance(1)\nassert.equal(count,318)\nassert.equal(released.length,256*240)\nassert.deepEqual(up,released)\nassert.deepEqual(expected,restored)\nassert.ok(held[10000]!==released[10000])\nJS",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Additional control disrupts CPU program counter before restoration to distinguish a no-op from replay. Apache 2.0 requires license and applicable notices and marking modified files for redistribution. Evaluate only in Node. Timing excludes browser display and audio delivery. No adoption, browser, sustained performance or full lifecycle claim.",
+  "output_ref": ".project/evidence/T-012-verifyx.log",
+  "recorded_at": "2026-12-22T17:50:00.260814+00:00"
+}

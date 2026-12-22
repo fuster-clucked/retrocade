@@ -367,7 +367,9 @@
       "criteria": {
         "AC-001": {
           "description": "Record redistribution licenses, provenance and digests for every test ROM.",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-011-verify.json"
+          ]
         }
       }
     },
@@ -676,7 +678,30 @@
       "dependencies": [
         "T-010"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-011-baseline.json",
+        ".project/evidence/T-011-verify.json"
+      ],
+      "blocker": null
+    },
+    "T-012": {
+      "title": "Evaluate JSNES 3.1.0 offline against the button diagnostic",
+      "acceptance": [
+        "Inspect terms and runtime, measure frames, compare released and pressed output, and replay the next frame after serialization in Node."
+      ],
+      "criteria": [
+        "VR-008/AC-001",
+        "VR-003/AC-001",
+        "FR-001/AC-001"
+      ],
+      "dependencies": [
+        "T-011"
+      ],
+      "evidence": [
+        ".project/evidence/T-012-baseline.json",
+        ".project/evidence/T-012-verify.json",
+        ".project/evidence/T-012-verifyx.json"
+      ],
       "blocker": null
     }
   },
@@ -760,13 +785,5 @@
       ]
     }
   ],
-  "active": {
-    "task": "T-011",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "c9e6f25703d55d8e14009c4ff2b35b7909f34387",
-    "evidence": [
-      ".project/evidence/T-011-baseline.json"
-    ]
-  }
+  "active": null
 }

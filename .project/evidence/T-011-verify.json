@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "T-011",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "d3a44fdeddfcf59d6cc207bd18bcace45d69c150",
+  "method": "command",
+  "check": "Record source, MIT terms and exact digest of an original NROM fixture with reset vector and controller-dependent backdrop.",
+  "command": "cat LICENSE tests/fixtures/button.md && git ls-files tests && python3 -c \"from pathlib import Path; import hashlib; doc=Path(\\\"tests/fixtures/button.md\\\").read_text(); rom=Path(\\\"tests/fixtures/button.nes\\\").read_bytes(); code=b\\\"\\\".join(bytes.fromhex(line.split(\\\"  \\\")[0]) for line in doc.split(\\\"~~~\\\")[1].strip().splitlines()); assert rom==bytes.fromhex(\\\"4e45531a01\\\")+bytes(11)+code.ljust(16378,bytes(1))+bytes.fromhex(\\\"00c0\\\"*3); digest=hashlib.sha256(rom).hexdigest(); assert digest in doc; print(len(rom),digest)\" && sh tools/test-core",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "VR-002 static test data only. Reconstruct the only ROM from its original listing including all vectors and confirm SHA-256 and project license. No production or tooling behavior changed. Real execution remains under VR-003.",
+  "output_ref": ".project/evidence/T-011-verify.log",
+  "recorded_at": "2026-12-22T17:48:18.061703+00:00"
+}
