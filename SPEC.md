@@ -4,12 +4,14 @@
 
 Develop an extensible, cross-platform retro gaming application using Rust and WebAssembly, with minimal infrastructure costs and replaceable external integrations.
 
+Deliver a playable browser session with one console and one engine before expanding support.
+
 ## Functional Requirements
 
 - **FR-001:** Support NES, SNES and Sega Genesis emulation.
 - **FR-002:** Load ROMs from authorized external URLs.
 - **FR-003:** Support third-party ROM providers.
-- **FR-004:** Support saving and restoring emulator execution states. Reject invalid or incompatible states without disrupting current gameplay.
+- **FR-004:** Support saving and restoring emulator execution states. Reject invalid or incompatible states. Preserve live gameplay if saving or restoration fails.
 - **FR-005:** Support persistent battery saves where available.
 - **FR-006:** Support Bluetooth gamepads through standard browser interfaces.
 - **FR-007:** Support modern desktop and mobile browsers.
@@ -18,8 +20,9 @@ Develop an extensible, cross-platform retro gaming application using Rust and We
 - **FR-010:** Support offline gameplay for locally available content where permitted.
 - **FR-011:** Support authorized server-side ROM retrieval when CORS prevents direct browser retrieval.
 - **FR-012:** Support loading ROMs from archives.
-- **FR-013:** Allow users to enable automatic save synchronization across devices.
-- **FR-014:** Detect synchronization conflicts and prevent silent loss of progress.
+- **FR-013:** Synchronize saves automatically across devices only while the user has opted in.
+- **FR-014:** Detect synchronization conflicts and preserve conflicting saves until the user resolves them.
+- **FR-016:** Support gameplay without a gamepad using keyboard controls on desktop and touch controls on mobile. Make control mappings available during play.
 
 ## Non-Functional Requirements
 
@@ -30,7 +33,7 @@ Develop an extensible, cross-platform retro gaming application using Rust and We
 
 ## Architectural Constraints
 
-- **AR-001:** Rust MUST be the primary implementation language.
+- **AR-001:** Use Rust wherever technically feasible. Session orchestration and save compatibility decisions MUST be implemented in Rust.
 - **AR-002:** Shared application logic MUST support native and WebAssembly execution.
 - **AR-003:** Use hexagonal architecture with explicit ports and adapters.
 - **AR-004:** Domain and application logic MUST remain independent of browser APIs, operating systems, UI frameworks and hosting infrastructure.
@@ -56,14 +59,15 @@ Develop an extensible, cross-platform retro gaming application using Rust and We
 
 - **VR-001:** Verify shared application logic on native and WebAssembly targets.
 - **VR-002:** Use appropriately licensed diagnostic or homebrew ROM fixtures.
-- **VR-003:** Verify emulator lifecycle, execution output, input delivery and save-state restoration using real emulator engines.
-- **VR-004:** Verify gameplay across representative supported browsers and devices.
+- **VR-003:** Verify emulator lifecycle, output, input delivery and save-state restoration through the application with a real engine for each supported console.
+- **VR-004:** Verify gameplay across representative supported browsers and devices. Check the expected display output before, during and after a button press.
 - **VR-005:** Verify Bluetooth gamepad operation using physical hardware, distinguishing it from simulated input tests.
-- **VR-006:** Verify that hosting and provider implementations can be replaced without changes to core application logic.
+- **VR-006:** Verify that hosting, provider and emulator engine implementations can be replaced without changing core application logic.
 - **VR-007:** Verify secure retrieval and archive processing against malformed and unauthorized inputs.
 - **VR-008:** Evaluate technology candidates against applicable licensing, distribution, platform, capability and performance constraints before adoption.
-- **VR-009:** Verify gameplay performance and resource usage under representative conditions.
-- **VR-010:** Verify that synchronized saves resume gameplay across supported browsers and devices.
+- **VR-009:** Verify emulation speed, input-to-display latency, audio continuity, startup time and resource usage under representative gameplay conditions.
+- **VR-010:** Verify that synchronized saves resume gameplay across supported browsers and devices. Test conflict resolution by reconnecting devices with divergent offline progress.
+- **VR-011:** After application restart, restore a local save and compare subsequent frames with uninterrupted play under identical input. Verify that save and restore failures preserve gameplay and the last valid save.
 
 ## Candidate Technologies
 
