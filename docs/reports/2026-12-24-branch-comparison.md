@@ -240,6 +240,51 @@ Separating [core tests](https://github.com/fuster-clucked/retrocade/blob/5e20511
 
 Promote the experiment into a maintained suite with verified dependency acquisition, explicit prerequisites and expected diagnostic output. Keep historical evidence as data. Add one aggregate entry point for state, core, adapter and integration suites. Record tested input hashes and runtime versions once per run. Reuse a passing result only when the relevant inputs, environment and check set match. Preserve unsuccessful attempts and retest on changes.
 
+## Codex utilization and agent-oriented engineering
+
+**Give Codex responsibility for choosing the next experiment and judging what it proves. Automate the mechanics of recording and checking it.** The strongest example is T-012. Two runs producing the same frame could mean restoration worked, or that the engine ignored the restore. Codex deliberately disturbed the program counter to distinguish those explanations. T-013 then found malformed states the engine accepted. Both investigations changed what the team knew about the product.
+
+The case for automation comes from different evidence. T-016 lost a verification attempt to a byte-to-text conversion error in the harness. T-017 initially cited a revision missing the test. The 80 evidence records and 14 repeated successful command records on wip-1 show recurring work. They cannot tell us how much of it Codex performed manually, how often it reread context or what fraction of the run went into administration. Claims about wasted tokens, model choice or the benefit of additional agents remain hypotheses.
+
+### Where to use engineering judgment
+
+| Decision | What Codex should do | What a maintained command should do |
+|---|---|---|
+| Choose the next behaviour | Identify the earliest missing user observation, compare it with the highest-risk assumption and explain which deserves attention first | Derive the earliest open milestone, unmet criteria, dependencies and blockers from validated state |
+| Establish RED | Explain why the failure demonstrates the missing behaviour and whether a narrower test would suffice | Capture the tested files and revision, flag unrecorded changes, run the test and preserve output |
+| Decide what GREEN proves | Assess the change, select affected regressions and identify assumptions the test still shares with the implementation | Run named suites, record inputs and environment, check phase prerequisites and write state atomically |
+| Review current claims | Decide whether a changed boundary invalidates prior evidence and whether an experiment has become a technology commitment | List changed inputs, dependent claims and missing links. Require an explicit disposition before retaining affected claims |
+| Resume after interruption | Read the authoritative files, reconcile discrepancies and select the next justified action | Generate a concise view of the active phase, last valid evidence, working-tree differences and failed attempts from canonical records |
+
+Start with the revision check and the existing real-engine experiment. Both address observed failures and can be introduced through small tooling TDD cycles. Generate the resume view on demand. A second hand-maintained summary would create another source of stale claims. Keep full logs available, and surface the failing case and relevant output first.
+
+### Change the decision Codex makes between cycles
+
+The protocol already grants discretion over implementation and requires incremental automation. The clearest opportunity is to improve the choice of objective before Codex minimizes task size. Preserve one active task, strict test-first work and the existing verification gates. Trial the following wording in a future authorized revision of AGENTS.md.
+
+> When choosing the next behaviour, name the observation that would most reduce uncertainty about the earliest product outcome. If another local refinement competes with exercising an untested integration, explain what failure makes the refinement urgent. After the experiment, identify what the result rules out and what remains untested. Use the existing task and verification records.
+
+For example, after T-013, a malformed program counter had demonstrated a real risk. Guarding it was justified. Once that guard passed, Codex could compare another field check with the first attempt to route a diagnostic through Rust and the browser. A useful self-review question would be “Could every current test pass if the application never called the Rust restore guard?” The answer is yes. That observation identifies a missing integration test and gives the next cycle a concrete purpose.
+
+### Additional agents, reasoning effort and review
+
+Keep one owner of production changes, evidence and state transitions. Where explicitly authorized, try a second, read-only reviewer on the same frozen revision while independent checks run. Give the reviewer the requirement, code and tests, and ask for a reproducible counterexample before showing the author's conclusion. A suitable challenge is to find input the encoder accepts and the decoder refuses. The owner should reproduce the finding before opening a new cycle. Concurrent implementation of separate behaviours would conflict with the current single-task rule.
+
+Use ordinary command parallelism first for independent suites with isolated outputs. Reserve experiments with additional agents or higher reasoning effort for ambiguous boundaries, adoption decisions and independent review. The histories provide no model comparison. For a bounded task such as checking evidence paths, a deterministic validator supplies a clearer pass condition than another model review.
+
+### Experiments for the next branch
+
+Run each comparison from the same starting revision with the same fixture, tool access, acceptance tests and verification obligations. Change one factor at a time. Use isolated runs and repeat where practical. The following are proposed evaluation criteria, separate from product requirements.
+
+| Priority | Comparison | Measure and decision rule |
+|---|---|---|
+| 1 | Existing selection wording versus the observation-first wording above | Record elapsed time and cycles to the first browser frame that responds correctly to press and release. Record runs that never reach it. Prefer the wording that reaches the outcome more consistently, then sooner, with all gates intact |
+| 2 | Existing evidence workflow versus automatic revision capture and phase checks | Include tool creation and maintenance time. Count retries, manual corrections and time per verified behaviour. Require rejection of all four state mutations and a deliberately mismatched test revision before crediting savings |
+| 3 | Ordinary restart versus a generated resume view | Interrupt disposable runs after RED and after a failed GREEN. Require correct phase recovery, preservation of failures and zero skipped gates. Compare time to the first correct next action and unnecessary reruns |
+| 4 | Author self-review versus an authorized independent review | Use the same frozen changes, including known defects and clean controls. Count confirmed defects, false alarms and total review effort. Separately vary reasoning effort with reviewer count fixed if that control is available |
+
+Record active agent time, suite time, waiting time and token usage separately where available. Leave unavailable measures unknown. Keep a change only if the observed benefit survives the same correctness and recovery checks. The first two comparisons have the strongest basis in this repository.
+
 ## Recommended next revision, in order
 
 1. **Restore trust in current claims.** Test-drive one state command that rejects the four mutations above, duplicate keys and milestone IDs, unresolved criteria, escaping paths and inconsistent phase results. Check decision references and stale inputs. Require a clean current state to pass and each negative fixture to fail for its own reason. Keep human review of whether evidence proves the outcome.
