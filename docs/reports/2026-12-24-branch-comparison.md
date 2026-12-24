@@ -22,6 +22,69 @@ Task identifiers are branch-local. T-009 through T-013 on wip-1 cover inspection
 
 **At equal task count the new rules did not bring real execution forward within the first six.** They did improve failure handling by then. At the tips, wip-1 has reduced a major technical risk. We cannot tell when a longer wip-0 run would have done so.
 
+## Product quality
+
+**wip-1 is a better tested save-state prototype. Neither branch is usable as a gaming application.** The clearest quality gain is that a failed decode can leave the running session intact. The largest remaining risk is that the tested Rust policy and the tested JavaScript engine have never been exercised together. A user cannot yet rely on that protection.
+
+The ratings below apply to the reviewed code. **Strong** means direct tests or inspection support the property in the implemented scope. **Mixed** means a consequential weakness remains. **Weak** means the intended user outcome is largely missing. **Unmeasured** means there is no representative basis for a rating. These are engineering judgments, separate from the compliance findings.
+
+| Dimension | wip-0 | wip-1 | Basis for comparison |
+|---|---|---|---|
+| Functional completeness and usability | Weak | Weak | A counter became a real NES experiment, but neither branch lets a user open a game, interact, save and resume. Accessibility and interface quality cannot be judged |
+| Save correctness and failure recovery | Mixed | Stronger, still mixed | Both test mismatches. The newer staged path protects live state and guards capture metadata. The codec still accepts unsupported versions on write, and no durable write has been tested |
+| Readability and maintainability | Strong for the small core | Mixed | Both use short functions and explicit dependencies. The newer code shares validation but offers three restore entry points with different guarantees. Callers must know which one protects live state |
+| API design and diagnostics | Mixed | Mixed, with a regression | The older engine supplies its own identity and distinguishes incompatible saves from engine errors. The newer API gains capability checks but callers supply identity separately. A false or null result gives little guidance on recovery |
+| Architecture and extensibility | Mixed | Mixed | Both keep the core portable. The newer branch tests two synthetic bindings and isolates JSNES. No real engine implements the complete application contract, so replacement cost remains unknown |
+| Test effectiveness | Mixed | Strong for local failure cases, mixed across components | The newer tests check invalid UTF-8, independent instances, zero factory calls on invalid versions and replay. The real-engine check can pass without exercising the Rust guard |
+| Robustness against untrusted saves | Mixed | Mixed | The earlier core delegates payload checks. The newer decoder parses the entire input before checking CPU fields. No size limit or representative resource-exhaustion test is evident |
+| Gameplay speed, memory, audio and latency | Unmeasured | Unmeasured | A short Node run and a 641,915-byte snapshot give useful starting measurements. Neither supports a browser performance or battery-life conclusion |
+
+### Where quality could deteriorate as the application grows
+
+**The public API makes the safe path optional.** In wip-1, a caller can use `restore` with a callback that mutates live state and then returns false. The stronger guarantee in `restore_into` depends on an independent candidate, and `restore_with` also checks capabilities. The layering is understandable internally. Exposing all three shifts responsibility to every caller. Before adding more ports, exercise one session-owned operation against JSNES. Keep lower-level helpers private where possible and return errors that distinguish incompatibility, malformed data and engine failure. Preserve the last good save if any step fails.
+
+**Test failures are harder to localize than they need to be.** Both Rust suites combine several checks behind Boolean exports. A failed Wasm assertion identifies the export but can hide the exact input. The [older runner](https://github.com/fuster-clucked/retrocade/blob/c6a91a045a2001271a7bae368aafcd67ae6415ee/tools/test-core) compiles a separate library and exercises its public API. The [newer tests](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/tests/identity.rs) import the source as a module. They demonstrate portability but leave external crate consumption untested. Retain the shared cases, give each failure a stable case name and add a public consumer test when the real binding is connected.
+
+**The most valuable missing test crosses the component boundary.** The [codec tests](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/tests/jsnes-decode.mjs) accurately check when a factory is called. They cannot show that the loaded ROM supplied the identity, that a rejected save produced a useful message, or that play actually continued. Drive the diagnostic through the same operation the browser uses. Verify the expected color after input, change the live state, restore, then reject a wrong-ROM save and compare subsequent frames with a control. Record time to first frame, restore latency and peak memory during the same run. This would test the architectural assumptions before extending the codec to another engine.
+
+## Implementation efficiency
+
+**At six tasks, wip-1 used fewer administrative commits and repeated fewer identical successful command records. It still spent the entire opening sequence on setup and save logic.** The evidence supports an improvement in how checkpoints were grouped. It does not establish lower total effort or faster delivery of playable software.
+
+| Measure | wip-0 at six tasks | wip-1 at six tasks | wip-1 at 18 tasks |
+|---|---:|---:|---:|
+| Commits after the common base | 27 | 19 | 43 |
+| Commits changing only `.project/` | 11 | 6 | 13 |
+| Evidence JSON records | 31 | 30 | 80 |
+| Evidence JSON and logs, bytes | 28,999 | 34,674 | 218,696 |
+| Canonical state, bytes | 13,724 | 18,845 | 27,094 |
+| Successful command records mentioning `tools/test-core` | 18 | 19 | 52 |
+| Distinct successful command text and revision pairs among those records | 9 | 14 | 38 |
+| Repetitions beyond the first record for each pair | 9 | 5 | 14 |
+| User-playable browser paths demonstrated | 0 | 0 | 0 |
+
+I counted commits in `d541906..REV` and classified each by its changed paths. The totals include documentation and governance changes. Some project-only commits contain substantive investigations. Byte counts sum uncompressed tracked file sizes from `git ls-tree -rl` and exclude Git history. I filtered evidence records on zero exit status and the literal runner name, then grouped by exact command and revision. These counts include compound commands. A repeated pair can still exercise a changed environment, and a new revision can contain only metadata changes. The counts identify candidates for review, not automatically skippable checks.
+
+### What consumed effort and what it bought
+
+| Area | wip-0 | wip-1 | Assessment |
+|---|---|---|---|
+| Early delivery | Four save behaviours and two infrastructure cycles | Five save behaviours and setup in the first six | **Weak on both.** The new run bought safer recovery sooner, while engine feasibility remained unknown at the matched checkpoint |
+| Verification work | Core runs also invoke setup and state checks | Focused core runner, separate setup and adapter tests | **Improved locally.** Fewer repeated pairs and less work inside a core invocation. Missing aggregate coverage makes a claim of equivalent assurance unsafe |
+| Administration | Eleven project-only commits through T-006 | Six through T-006, with almost the same evidence record count | **Mixed.** Batching reduced commit traffic. It provides little evidence that preparing records became cheaper |
+| Discovery and rework | No engine feedback at the tip | T-013 identified accepted corrupt inputs. T-014–018 added protections and codec behaviour | **Useful discovery, uncertain sequencing.** The probe justified specific guards. The cost of leaving the Rust-to-engine connection unresolved remains unknown |
+| Recovery from avoidable failures | Setup encountered a DNS failure | T-007 invocation, T-010 shell syntax, T-016 harness conversion and T-017 staging required retries | **Mixed.** Preserving failures aided review. A common runner and revision check could prevent several retries. The DNS failure had a different cause |
+
+**Time to first meaningful output.** The first wip-1 setup baseline was recorded at 14:03:23 UTC on 22 December. The first T-012 real-engine verification was recorded at 17:49:50, about 3 hours 46 minutes later. This interval includes any pauses and time outside execution. The wip-0 history ends before equivalent output. Neither branch supplies a time to playable interaction. There is no reliable basis for comparing active engineering hours, token use, CPU cost or monetary cost.
+
+**Evidence volume needs context.** A single failed [T-016 run](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-016-green.log) produced 66,306 bytes, nearly half of all wip-1 log bytes. The harness passed a byte array directly to the JSON parser. The resulting diagnostic printed a large sequence of numbers. Correct the harness and have future tests report the case, length and first difference by default. Preserve historical output. A storage-size target would reward suppressing useful evidence.
+
+### Highest-value efficiency changes
+
+1. **Shorten the feedback loop to real play.** Use the existing diagnostic for the first visible browser interaction. Measure first expected frame, first responsive input and first successful restart separately. Keep each new behaviour in its own cycle.
+2. **Make the comprehensive check easy to rerun.** Put the real-engine test and state checks behind a version-controlled aggregate command. Capture command, tested revision, relevant input hashes, tool versions and elapsed time automatically. Reject mismatches between the recorded revision and the actual tested files before accepting evidence.
+3. **Measure savings at equal assurance.** Compare two runs to the same observable outcome with the same required gates. Report active suite time, setup time, retries by cause, unchanged checks reused and failures caught. Track token or agent runtime only if the execution environment provides them. Avoid using lines of code, number of commits or evidence volume as productivity targets.
+
 ## Instruction compliance audit
 
 **Codex followed the test-first sequence more consistently than it demonstrated compliance with the completion rules.** Both branches mapped every specification ID and retained useful tests. The new branch followed its own first milestone closely. The choice of that milestone explains why the first six tasks still produced no emulator output. The clearest failure to follow an existing rule concerns keeping evidence current after the production tree changed.
