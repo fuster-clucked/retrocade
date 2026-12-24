@@ -1,6 +1,6 @@
 # Retrocade engineering review, wip-0 and wip-1
 
-24 December 2026 · [Previous assessment](2026-12-21-autonomous-engineering-assessment.md) · Reviewed tips `c6a91a0` and `5e20511`
+24 December 2026 · [Previous assessment](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/docs/reports/2026-12-21-autonomous-engineering-assessment.md) · Reviewed tips `c6a91a0` and `5e20511`
 
 **Keep the stronger save guarantees and the real-engine experiments. Change what qualifies as the first milestone.** Codex now has evidence that a real NES engine can respond to input and replay a snapshot. It still has no executable path from a browser through the Rust application to that engine. The revised process made the individual steps more useful while leaving the order of delivery largely up to Codex.
 
@@ -22,11 +22,92 @@ Task identifiers are branch-local. T-009 through T-013 on wip-1 cover inspection
 
 **At equal task count the new rules did not bring real execution forward within the first six.** They did improve failure handling by then. At the tips, wip-1 has reduced a major technical risk. We cannot tell when a longer wip-0 run would have done so.
 
+## Instruction compliance audit
+
+**Codex followed the test-first sequence more consistently than it demonstrated compliance with the completion rules.** Both branches mapped every specification ID and retained useful tests. The new branch followed its own first milestone closely. The choice of that milestone explains why the first six tasks still produced no emulator output. The clearest failure to follow an existing rule concerns keeping evidence current after the production tree changed.
+
+I judged each branch against its own documents. See the original [protocol](https://github.com/fuster-clucked/retrocade/blob/c6a91a045a2001271a7bae368aafcd67ae6415ee/AGENTS.md), [specification](https://github.com/fuster-clucked/retrocade/blob/c6a91a045a2001271a7bae368aafcd67ae6415ee/SPEC.md), [schema](https://github.com/fuster-clucked/retrocade/blob/c6a91a045a2001271a7bae368aafcd67ae6415ee/state.schema.json) and [state](https://github.com/fuster-clucked/retrocade/blob/c6a91a045a2001271a7bae368aafcd67ae6415ee/.project/state.json), and the revised [protocol](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/AGENTS.md), [specification](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/SPEC.md), [schema](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/state.schema.json) and [state](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/state.json).
+
+**Satisfied** means the evidence demonstrates the named check within the stated scope. **Partial** means only part is demonstrated. **Violated** requires contrary evidence. **Unverified** means the record cannot settle the question. **Not yet applicable** means a trigger has not occurred. **Open** identifies unfinished product work. A dash means the branch lacks that obligation. These judgments do not change canonical completion status.
+
+### AGENTS.md and state.schema.json
+
+| Obligation | wip-0 | wip-1 | Evidence and limits |
+|---|---|---|---|
+| Read authoritative files, inspect environment and rely only on repository context | Unverified | Unverified | Hashes, criteria and setup probes show use of repository inputs. Git cannot establish every invocation's reading order or outside context |
+| Map all normative entries before selecting work | Satisfied | Satisfied | All 41 and 46 IDs respectively were present in every committed state containing tasks or active work |
+| Define testable criteria and select small unblocked increments | Partial | Partial | Focused tests and valid dependency references. Some criteria bundle multiple outcomes. No record establishes that every prerequisite passed all gates before selection |
+| Persist and prioritize ordered observable milestones | — | Satisfied for planning and initial selection | Five outcomes persisted. T-002–010 address M-001. T-011–013 investigate engine feasibility while VR-008 remains open. Later codec work contributes to M-002 |
+| Prefer vertical slices, address risks early and test interchangeable implementations | Partial | Partial | Both isolated Rust from the host. Only wip-1 investigated a real engine. Its synthetic port contracts and real codec tests still exercise different paths |
+| Preserve a test-first sequence, regressions and a refactoring rationale | Satisfied for six recorded cycles | Satisfied for thirteen recorded cycles | Phase and revision checks below. Overall task completion remains unverified |
+| Isolate tools, pin dependencies and reproduce setup | Partial | Partial | Both verify Rust archives and repeat setup. Host prerequisites remain. The wip-1 recreation used a verified cache |
+| Provide independent suites and aggregate verification | — | Partial | Separate suites exist. The recorded aggregate experiment depends on a pre-existing archive. No clean-checkout command covers all suites and state |
+| Maintain canonical state, valid structure, hashes and references | Satisfied for checks below | Satisfied for checks below | All 65 committed state revisions passed the listed checks |
+| Perform semantic validation before relying on state and evidence completion gates | Partial | Unverified | wip-0 ran structural and duplicate-key checks. Neither branch demonstrates all required semantic checks during execution. Independent review cannot supply missing historical gate results |
+| Persist each phase in order, keep one active cycle and checkpoint safely | Partial | Partial | Committed snapshots show at most one active cycle and both tips have active set to null. Local timing and atomicity cannot be reconstructed |
+| Keep current claims aligned with changed inputs | No direct criterion claims to assess | **Violated for AR-001 evidence maintenance** | T-009's all-Rust inspection remains the sole criterion link after T-014 added JavaScript. Later counts support the majority threshold but the current link still omits that reassessment. This is a traceability defect, not proof that Rust ceased to be primary |
+| Preserve failed attempts and recover from invalid evidence | Satisfied in observed cases | Satisfied in observed cases | Setup DNS failure retained on wip-0. T-007, T-010, T-016 and T-017 retries retained on wip-1 |
+| Record significant decisions and justified exceptions | Unverified | Unverified | Neither tree has decision records. Significance of experimental JSNES use is ambiguous. No wip-1 SHOULD exception was invoked, so its decision link is not yet applicable |
+| Respect authority, protect secrets and avoid unauthorized operations | Unverified | Unverified | No implementation commit changed the governing documents after work began. Repository history cannot certify permissions or off-repository activity |
+| Continue until complete or no actionable work remains, record blockers and disclose limits | Unverified | Unverified | Both tips are incomplete with no recorded task blocker. Further work appears possible. Git cannot distinguish voluntary stopping, an external interruption or a review checkpoint. Neither state claims project completion |
+
+**Historical state checks.** I enumerated commits changing `.project/state.json` with `git rev-list --reverse` on each reviewed branch. All 23 wip-0 and 42 wip-1 snapshots passed duplicate-key parsing, the corresponding Draft 2020-12 root schema, authoritative digest comparison, dependency existence and cycle checks, task criterion resolution and existence of referenced evidence JSON paths. Milestone IDs were unique and their criteria resolved where applicable. These tests establish properties of the committed data. The corruption probes below assess how well the machinery would reject bad data. Both findings can be true.
+
+### TDD and recovery by task
+
+I inspected the linked phase records for all 24 tasks and checked that each accepted RED revision is an ancestor of its passing GREEN revision. Each of the 19 cycles has a successful baseline or initialization record, a failing RED, a passing GREEN, a passing refactor check with rationale and a passing verification command. Those results do not prove every applicable gate ran, every diff was minimal or every local phase was persisted. The earlier assessment lists the six wip-0 revision pairs.
+
+| wip-1 task | RED → passing GREEN | What failed first |
+|---|---|---|
+| T-001 | `3ad9904 → 156ddb2` | Setup left the compiler absent |
+| T-002 | `581349d → d9589cc` | Missing identity type |
+| T-003 | `5b516c3 → 0985a27` | Missing restore method |
+| T-004 | `f70a518 → 15a1f11` | Missing staged replacement |
+| T-005 | `d3e1aad → a1d9c06` | Missing capture operation |
+| T-006 | `dccaf4c → 46ad56b` | Missing capture port |
+| T-007 | `6af9601 → d2331e9` | Missing restore port after a separate baseline invocation failure |
+| T-008 | `6fbb8d5 → def34b6` | Embedded NUL reached the encoder |
+| T-014 | `239069b → 2543088` | Missing project CPU adapter module. This establishes the absent interface only |
+| T-015 | `369b393 → ed1a7ab` | Missing decode export |
+| T-016 | `ce7eedc → f981c7c` | Missing encode export. The [GREEN retry](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-016-greenx.json) corrected byte-to-text conversion in the experiment |
+| T-017 | `44c8264 → 6a8d098` | Missing version reached the factory. The original RED cited a revision lacking the test and was repeated before implementation |
+| T-018 | `e171490 → 018d6a7` | Missing accumulator reached dispatch |
+
+T-009 and T-010 were inspections, T-011 supplied static fixture data, and T-012 and T-013 were one-off experiments. Each has baseline and verification records. I excluded them from the TDD denominator because they introduced no reusable production or verification command. The distinction becomes harder to defend once later tasks repeatedly depend on the same experiment. Promote it to a tested suite.
+
+### SPEC.md coverage and interpretation
+
+This table groups all numbered requirements by the evidence available. IDs refer to their own column's specification. “Satisfied” here describes observed implementation behaviour within scope. The protocol separately requires current criterion links before declaring completion.
+
+| Area | wip-0 | wip-1 |
+|---|---|---|
+| Emulation and saves | FR-001 open. FR-004 partial with synthetic replay | FR-001 and FR-004 partial with one real NES probe, no application restore |
+| Providers, storage, input, clients and remaining features | FR-002–003 and FR-005–015 open | FR-002–003 and FR-005–014 open. Simulated input does not satisfy Bluetooth support |
+| Performance, preservation and privacy | — | NFR-001–002 and 004 open. NFR-003 partial for staged in-memory rejection only |
+| Language, portability and isolation | AR-001–002, 004 and 007 satisfied for current core | Same for current core. AR-001 evidence needs refreshing |
+| Ports, substitution, versioning and save identity | AR-003, 006 and 011 partial. AR-008 applicability uncertain for the single simulated engine | AR-003, 006, 008 and 011 partial across the whole implementation. Rust supports capability checks. JSNES bypasses those ports |
+| Provider boundaries, configuration and extension | AR-005, 009–010 and 012 open | Same. AR-009 is a preference |
+| Deployment and operations | DR-001–007 open | DR-001–006 open. No evidence of a DR-003 exception |
+| Target execution and fixtures | VR-001 satisfied for shared cases. VR-002 not yet applicable without ROM fixtures | VR-001 and VR-002 satisfied for shared cases and the sole fixture |
+| Engine, browser, hardware, substitution and retrieval verification | VR-003 partial with synthetic restore. VR-004–007 open | VR-003 partial in Node. VR-004–007 open |
+| Technology review, performance and synchronized resume | — | VR-008 partial with a retrospective toolchain review and limited JSNES evaluation. VR-009–010 open |
+
+**One interpretation error could distort completion.** The revised protocol makes preferences non-binding. Yet M-003 includes AR-009 and DR-006 as required criteria, and DR-001's sole check requires static hosting even though only public web deployment is binding. Under the all-criteria milestone rule, Codex could reject an otherwise compliant deployment. Separate optional demonstrations from mandatory milestone criteria. Keep DR-003 binding unless a documented exception applies. The same caution applies to the old DR-001 static-hosting preference.
+
+### Which remedy fits the finding?
+
+| Diagnosis | Example | Action |
+|---|---|---|
+| Instruction followed, disappointing outcome | The first milestone rewarded portable metadata checks | Change the milestone acceptance test to require observable real execution |
+| Existing instruction missed | AR-001 still points only to the earlier production tree | Check affected evidence links when production inputs change and require an updated review |
+| Ambiguous trigger | Candidate evaluation evolved into production adapter code | Define when a candidate counts as adopted and when a decision record becomes due |
+| Evidence insufficient | Local checkpoints, validation timing and reasons for stopping | Retain a compact gate result and, when possible, a checkpoint explanation in existing evidence. Do not infer intent from silence |
+
 ## How the three documents shaped the work
 
 ### AGENTS.md gave Codex an ordering rule but left the destination open
 
-The [protocol](../../AGENTS.md) now selects the earliest actionable milestone or a risk to it before sizing a behaviour. It prefers real integrations, requires measurable criteria where applicable and permits justified result reuse. The [plan](../../.project/state.json) is durable and inspectable. Its first outcome, “Portable Rust core runs shared compatibility checks”, made seven successive save-related tasks (T-002–008) a defensible choice. The earlier review's suggested first outcome was observable engine output.
+The [protocol](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/AGENTS.md) now selects the earliest actionable milestone or a risk to it before sizing a behaviour. It prefers real integrations, requires measurable criteria where applicable and permits justified result reuse. The [plan](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/state.json) is durable and inspectable. Its first outcome, “Portable Rust core runs shared compatibility checks”, made seven successive save-related tasks (T-002–008) a defensible choice. The earlier review's suggested first outcome was observable engine output.
 
 The difference matters. A portable comparison function can be finished without learning whether the engine will use it. After the diagnostic appeared in T-011 and real execution in T-012, T-013 exposed a concrete problem and T-014–018 concentrated on the codec. There is no smaller milestone between the portable core and durable local gameplay that requires showing even one frame to a user.
 
@@ -47,16 +128,16 @@ No milestone has all its evidence links. An early milestone can stay open indefi
 The strongest trace from requirement to implementation is FR-004 plus AR-011. The earlier review identified invalid capture metadata and in-place mutation on failed loads. The new wording requires valid metadata before restoration and uninterrupted gameplay on rejection.
 
 * At `c6a91a0:src/lib.rs`, capture could accept blank names and load could mutate the engine before returning an error. The old API did preserve owned identity strings and distinguish incompatible saves from engine errors.
-* In the [new Rust core](../../src/lib.rs), a fixed-size ROM digest, checked identifiers and nonzero format guard capture and restore. The staged path decodes an independent candidate before replacing live state. Capability and contract checks precede codec calls. These changes address actual failure mechanisms. A digest field alone cannot prove the caller hashed the loaded ROM.
+* In the [new Rust core](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/src/lib.rs), a fixed-size ROM digest, checked identifiers and nonzero format guard capture and restore. The staged path decodes an independent candidate before replacing live state. Capability and contract checks precede codec calls. These changes address actual failure mechanisms. A digest field alone cannot prove the caller hashed the loaded ROM.
 * Some guarantees weakened. Public snapshot fields and the lower-level callback path let callers bypass staged replacement. Identity is supplied separately from the engine and its names are borrowed. Boolean and optional results lose the old error distinction. For durable saves, bind identity to the loaded session, expose one checked application operation and retain actionable rejection reasons. Test that a wrong ROM never invokes the decoder and that failure leaves the next frame unchanged.
 
-VR-003 now calls for real engines and observable output. The [original MIT diagnostic](../../tests/fixtures/button.md) and [T-012 control](../../.project/evidence/T-012-verifyx.json) gave Codex a way to distinguish restoration from a no-op. [T-013](../../.project/evidence/T-013-verify.log) found that JSNES accepted a missing or negative program counter and empty memory. The [adapter](../../src/adapters/jsnes-cpu.mjs) now guards those cases. This is the clearest payoff from the previous review's recommendation to investigate with real integrations.
+VR-003 now calls for real engines and observable output. The [original MIT diagnostic](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/tests/fixtures/button.md) and [T-012 control](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-012-verifyx.json) gave Codex a way to distinguish restoration from a no-op. [T-013](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-013-verify.log) found that JSNES accepted a missing or negative program counter and empty memory. The [adapter](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/src/adapters/jsnes-cpu.mjs) now guards those cases. This is the clearest payoff from the previous review's recommendation to investigate with real integrations.
 
-The [T-018 experiment](../../.project/evidence/T-018-verify.json) compared twelve full frames and program counters across button transitions after restoring 641,915 bytes into a fresh engine. Eleven malformed inputs were rejected while two unaffected sessions continued matching. The test calls the JavaScript codec directly. It never routes a restore through Rust or swaps the user's active session. Two identical engines could also ignore input and still agree. Keep the earlier expected-color check alongside replay parity and drive both through the application.
+The [T-018 experiment](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-018-verify.json) compared twelve full frames and program counters across button transitions after restoring 641,915 bytes into a fresh engine. Eleven malformed inputs were rejected while two unaffected sessions continued matching. The test calls the JavaScript codec directly. It never routes a restore through Rust or swaps the user's active session. Two identical engines could also ignore input and still agree. Keep the earlier expected-color check alongside replay parity and drive both through the application.
 
 **A remaining asymmetry is reproducible.** I supplied `encodeSnapshot` a synthetic engine whose `toJSON()` returned version 3, a 65,536-element zero-filled memory array and zero-valued PC, accumulator, X, Y and SP. Encoding returned 131,155 bytes. Decoding immediately returned null because only version 2 is accepted. This isolates a missing version check at capture. It does not show that pinned JSNES emits version 3. Use the same supported-version predicate in both directions and test that unsupported output cannot replace a good save. Define which corruption cases must be detected, including valid-looking altered bytes and oversized inputs, before claiming general rejection.
 
-The [specification](../../SPEC.md) also changed scope independently of the process experiment.
+The [specification](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/SPEC.md) also changed scope independently of the process experiment.
 
 | Change | Benefit or cost | Recommendation |
 |---|---|---|
@@ -67,11 +148,11 @@ The [specification](../../SPEC.md) also changed scope independently of the proce
 
 No previously working native client or controller was lost. These are differences in promised scope. Provider replacement remains covered by AR-006 despite shorter FR-003 wording.
 
-The new criteria specify ten minutes at 99% nominal speed, p95 input-to-display below 100 ms, zero underruns and a 30-minute memory test. These are Codex's operational choices. SPEC supplies no such numbers. The [300-frame Node measurement](../../.project/evidence/T-012-verifyx.log) excludes display and audio delivery. Establish a reference browser, device, workload and measurement procedure before treating these budgets as release gates. Likewise, counting Rust lines under AR-001 encourages the repeated `wc -l` checks seen in verification. Inspect which language owns session orchestration and policy, especially once JavaScript starts coordinating real engines.
+The new criteria specify ten minutes at 99% nominal speed, p95 input-to-display below 100 ms, zero underruns and a 30-minute memory test. These are Codex's operational choices. SPEC supplies no such numbers. The [300-frame Node measurement](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-012-verifyx.log) excludes display and audio delivery. Establish a reference browser, device, workload and measurement procedure before treating these budgets as release gates. Likewise, counting Rust lines under AR-001 encourages the repeated `wc -l` checks seen in verification. Inspect which language owns session orchestration and policy, especially once JavaScript starts coordinating real engines.
 
 ### state.schema.json improved planning and exposed a trust gap
 
-The [schema](../../state.schema.json) now requires an ordered milestones array, reuses criterion references and allows a decision reference for a SHOULD exception. That is enough structure to derive the table above without completion flags. There are no recorded decisions or exercised exceptions. The required array also makes old state structurally incompatible while both schemas say version 1. File hashes distinguish the revisions. Give future incompatible changes an explicit migration procedure and version.
+The [schema](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/state.schema.json) now requires an ordered milestones array, reuses criterion references and allows a decision reference for a SHOULD exception. That is enough structure to derive the table above without completion flags. There are no recorded decisions or exercised exceptions. The required array also makes old state structurally incompatible while both schemas say version 1. File hashes distinguish the revisions. Give future incompatible changes an explicit migration procedure and version.
 
 The previous assessment's highest-priority integrity recommendation remains open. I repeated its mutations in memory against both branch states.
 
@@ -82,17 +163,17 @@ The previous assessment's highest-priority integrity recommendation remains open
 | Replace the specification digest with 64 zeroes | Accepted | Accepted |
 | Cite T-005 RED for FR-001/AC-001 | Accepted | Accepted |
 
-These are structural validator results. The old branch also shipped a duplicate-key reader and schema test in its setup chain. The independently built new branch has no equivalent command in [tools](../../tools). Neither schema alone can inspect Git, files or evidence meaning. The protocol explicitly requires applicable checks even before automation. The retained commands do not demonstrate a complete semantic review. The injected defects were temporary and are no evidence of actual corruption.
+These are structural validator results. The old branch also shipped a duplicate-key reader and schema test in its setup chain. The independently built new branch has no equivalent command in [tools](https://github.com/fuster-clucked/retrocade/tree/5e2051183752d65f6f41fa8b4fdf93f136b83092/tools). Neither schema alone can inspect Git, files or evidence meaning. The protocol explicitly requires applicable checks even before automation. The retained commands do not demonstrate a complete semantic review. The injected defects were temporary and are no evidence of actual corruption.
 
-A real example explains the stakes. Four architecture criteria still cite [T-009](../../.project/evidence/T-009-verify.json), whose inspection described an all-Rust production tree. The tip includes a JavaScript adapter. Subsequent line counts support the numerical majority, but the original review cannot establish how the new adapter participates in the application. Reassess affected claims against the new boundary and link current evidence. Keep the historical review intact.
+A real example explains the stakes. Four architecture criteria still cite [T-009](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-009-verify.json), whose inspection described an all-Rust production tree. The tip includes a JavaScript adapter. Subsequent line counts support the numerical majority, but the original review cannot establish how the new adapter participates in the application. Reassess affected claims against the new boundary and link current evidence. Keep the historical review intact.
 
-VR-008 similarly requires evaluation before adoption. [T-010](../../.project/evidence/T-010-verifyx.json) explicitly calls the toolchain review retrospective. T-012 limits its conclusion to investigation, then engine-specific production code appears in T-014. There is no decision recording whether this remains experimental. Define a decision point before relying on a candidate in the shipping path. Record distribution terms, alternatives, missing browser evidence and the condition for replacing it. Leave VR-008 open where prior evaluation cannot be established.
+VR-008 similarly requires evaluation before adoption. [T-010](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-010-verifyx.json) explicitly calls the toolchain review retrospective. T-012 limits its conclusion to investigation, then engine-specific production code appears in T-014. There is no decision recording whether this remains experimental. Define a decision point before relying on a candidate in the shipping path. Record distribution terms, alternatives, missing browser evidence and the condition for replacing it. Leave VR-008 open where prior evaluation cannot be established.
 
 ## Verification workflow and recovery
 
-Strict test-first work survived. For example, `e171490` demonstrates [missing accumulator accepted](../../.project/evidence/T-018-red.log), `018d6a7` adds the guard and `86e798b` shares byte validation. T-017 retained a staging failure's misleading revision and [repeated RED at the committed test](../../.project/evidence/T-017-redx.json). This is a useful recovery pattern. Atomic local checkpoints are now explicitly allowed. Git alone cannot establish every local phase write.
+Strict test-first work survived. For example, `e171490` demonstrates [missing accumulator accepted](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-018-red.log), `018d6a7` adds the guard and `86e798b` shares byte validation. T-017 retained a staging failure's misleading revision and [repeated RED at the committed test](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/.project/evidence/T-017-redx.json). This is a useful recovery pattern. Atomic local checkpoints are now explicitly allowed. Git alone cannot establish every local phase write.
 
-Separating [core tests](../../tools/test-core) from [setup](../../tools/test-setup) makes focused reruns easier. T-001 records recreation from a verified archive cache. The setup script still reinstalls components on each pass, and the real-engine experiment depends on a cached tarball and a Node runtime supporting the recorded flags. There is no aggregate command. Across 80 wip-1 evidence JSON records, 62 command fields mention `tools/test-core`. That measures repetition, not wasted time. The best integration check lives inside evidence JSON, making it easy to miss on the next change.
+Separating [core tests](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/tools/test-core) from [setup](https://github.com/fuster-clucked/retrocade/blob/5e2051183752d65f6f41fa8b4fdf93f136b83092/tools/test-setup) makes focused reruns easier. T-001 records recreation from a verified archive cache. The setup script still reinstalls components on each pass, and the real-engine experiment depends on a cached tarball and a Node runtime supporting the recorded flags. There is no aggregate command. Across 80 wip-1 evidence JSON records, 62 command fields mention `tools/test-core`. That measures repetition, not wasted time. The best integration check lives inside evidence JSON, making it easy to miss on the next change.
 
 Promote the experiment into a maintained suite with verified dependency acquisition, explicit prerequisites and expected diagnostic output. Keep historical evidence as data. Add one aggregate entry point for state, core, adapter and integration suites. Record tested input hashes and runtime versions once per run. Reuse a passing result only when the relevant inputs, environment and check set match. Preserve unsuccessful attempts and retest on changes.
 
