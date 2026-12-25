@@ -1039,7 +1039,25 @@
         ".project/evidence/T-005-verify-f9cc8350.json"
       ],
       "blocker": null
+    },
+    "T-006": {
+      "title": "Provide original MIT NES controller diagnostic",
+      "criteria": [
+        "VR-002/AC-001"
+      ],
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Rebuild NROM bytes from annotated source with explicit project license and reset vector."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-006",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
