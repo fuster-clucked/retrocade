@@ -1,0 +1,25 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 2.139s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 2 tests
+test frames_only_while_running ... ok
+test only_z_controls_a ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1225/110322.040721:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+Rust frame gate passed
+blur released A
+{ updates: 300, elapsedMs: 432.79999999981374, fps: 693.1608133089859 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }

@@ -39,7 +39,7 @@ try {
   const {targetId} = await call('Target.createTarget',{url:'about:blank'})
   const {sessionId} = await call('Target.attachToTarget',{targetId,flatten:true})
   async function evaluate(expression) {
-    const response = await call('Runtime.evaluate',{expression,returnByValue:true},sessionId)
+    const response = await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId)
     assert(!response.exceptionDetails, response.result.description)
     return response.result.value
   }
@@ -126,6 +126,9 @@ try {
     }
     function mismatch(x) {
       for (let i=0;i<8;i++) nes.frame()
+      return readMismatch(x)
+    }
+    function readMismatch(x) {
       const screen = new Uint32Array(ctx.getImageData(0,0,256,240).data.buffer)
       return screen.findIndex((pixel,i) => {
         const distance = Math.abs(i%256-x-3.5) + Math.abs(Math.floor(i/256)-115.5)
@@ -154,6 +157,26 @@ try {
     ]`), [0,1,0,1])
     assert.equal(await evaluate("updates"), before + 2)
     console.log("Rust frame gate passed")
+    for (const [type,x] of [["rest",64],["keyDown",160],["keyUp",64],["stop",64]]) {
+      if (type === "stop") await evaluate("set_running(false)")
+      if (type.startsWith("key")) {
+        await call("Input.dispatchKeyEvent",{type,key:"z",code:"KeyZ"},sessionId)
+      }
+      const counts = await evaluate(`new Promise(resolve => {
+        let previous = updates
+        const deltas = []
+        requestAnimationFrame(function observe() {
+          deltas.push(updates - previous)
+          previous = updates
+          if (deltas.length === 8) resolve(deltas)
+          else requestAnimationFrame(observe)
+        })
+      })`)
+      assert.deepEqual(counts, Array(8).fill(type === "stop" ? 0 : 1), "animation update count")
+      assert.equal(await evaluate(`readMismatch(${x})`), -1, type+" animation pixels")
+      console.log("animation",type,counts.join(""))
+    }
+    await evaluate("set_running(true)")
   }
   await call("Input.dispatchKeyEvent",{type:"keyDown",key:"z",code:"KeyZ"},sessionId)
   assert.equal(await evaluate("mismatch(160)"),-1,"pre-blur held pixels")
