@@ -58,3 +58,18 @@ class StateTests(unittest.TestCase):
         state["tasks"]["T-001"]["evidence"] = state["tasks"]["T-002"]["evidence"]
         with self.assertRaisesRegex(ValueError, "owner"):
             validate(state)
+
+    def test_record_schema(self):
+        from unittest.mock import patch
+
+        state = parse(Path(".project/state.json").read_bytes())
+        target = Path(state["tasks"]["T-001"]["evidence"][0])
+        original = Path.read_bytes
+        for field in ("execution", "unexpected"):
+            def read(path):
+                if path == target:
+                    return original(path).rstrip()[:-1] + b', "unexpected": true}' if field == "unexpected" else original(path).replace(b'"elapsed_ms":', b'"bad":')
+                return original(path)
+
+            with patch.object(Path, "read_bytes", read), self.assertRaisesRegex(ValueError, "unexpected|elapsed_ms|bad"):
+                validate(state)
