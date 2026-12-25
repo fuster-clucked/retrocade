@@ -1315,23 +1315,18 @@
       "dependencies": [
         "T-018"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-019-baseline-c3afc067.json",
+        ".project/evidence/T-019-red-9b136b92.json",
+        ".project/evidence/T-019-green-25dbd7db.json",
+        ".project/evidence/T-019-refactor-26779e6d.json",
+        ".project/evidence/T-019-verify-cf58985d.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Click Pause and Resume in Chromium and check labels, pixels and zero then one write per callback over eight callbacks each."
       ]
     }
   },
-  "active": {
-    "task": "T-019",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "c3afc0670aa7b36eefa479f914396f206509aefb",
-    "evidence": [
-      ".project/evidence/T-019-baseline-c3afc067.json",
-      ".project/evidence/T-019-red-9b136b92.json",
-      ".project/evidence/T-019-green-25dbd7db.json",
-      ".project/evidence/T-019-refactor-26779e6d.json"
-    ]
-  }
+  "active": null
 }
