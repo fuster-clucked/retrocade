@@ -116,3 +116,9 @@ then release it to return left. The file embeds the engine, Wasm and ROM
 for local evaluation. Audio samples are counted silently. The fresh-tab
 check observes the canvas after eight callbacks per input stage without
 injecting the session. Keep the generated file local pending distribution review.
+
+Each animation callback calls the Rust scheduled_tick export. Rust invokes
+the injected engine.frame function once while running and skips it while
+paused. The harness counts calls at the Wasm import boundary over the same
+eight callbacks used for canvas checks. The unpaced benchmark and replay
+still step JSNES directly, so their rates exclude this dispatch path.
