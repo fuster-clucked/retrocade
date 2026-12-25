@@ -1,5 +1,6 @@
 """Validation of RetroCade execution state."""
 
+import graphlib
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ def validate(state):
     for name, expected in revisions.items():
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"revision mismatch for {name}")
+    validate_graph(state)
 
 
 def parse(raw):
@@ -29,3 +31,28 @@ def parse(raw):
         return result
 
     return json.loads(raw, object_pairs_hook=unique)
+
+
+def validate_graph(state):
+    milestones = state["milestones"]
+    if len({item["id"] for item in milestones}) != len(milestones):
+        raise ValueError("duplicate milestone")
+    tasks = state["tasks"]
+    if state["active"] and state["active"]["task"] not in tasks:
+        raise ValueError("unknown active task")
+    criteria = {
+        f"{key}/{criterion}"
+        for key, requirement in state["requirements"].items()
+        for criterion in requirement["criteria"]
+    }
+    for item in [*milestones, *tasks.values()]:
+        for ref in item["criteria"]:
+            if ref not in criteria:
+                raise ValueError(f"unknown criterion {ref}")
+    graph = graphlib.TopologicalSorter()
+    for key, task in tasks.items():
+        for dependency in task["dependencies"]:
+            if dependency not in tasks:
+                raise ValueError(f"unknown dependency {dependency}")
+        graph.add(key, *task["dependencies"])
+    graph.prepare()

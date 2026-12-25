@@ -1,0 +1,59 @@
+..FFFFFF..
+======================================================================
+FAIL: test_graph (test_state.StateTests.test_graph) (message='milestone')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 36, in rejects
+    with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_graph (test_state.StateTests.test_graph) (message='criterion')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 36, in rejects
+    with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_graph (test_state.StateTests.test_graph) (message='criterion')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 36, in rejects
+    with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_graph (test_state.StateTests.test_graph) (message='dependency')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 36, in rejects
+    with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_graph (test_state.StateTests.test_graph) (message='cycle')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 36, in rejects
+    with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_graph (test_state.StateTests.test_graph) (message='active')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 36, in rejects
+    with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.365s
+
+FAILED (failures=6)
