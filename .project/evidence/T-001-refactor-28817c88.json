@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-001",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "28817c884c2ac5fcf2fed0b0c8f257e38b26f753",
+  "method": "command",
+  "check": "Validate canonical state structure",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "No refactor needed for a single schema invocation with error translation",
+  "output_ref": ".project/evidence/T-001-refactor-28817c88.log",
+  "recorded_at": "2026-12-25T09:46:15.437072+00:00",
+  "execution": {
+    "elapsed_ms": 1917,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "ab51a845d123bfcbebff035b567c9e996220dd23b97145216c0fece90899adad",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "bd4e0a177c4574d0679cadb2e53dcb3c217a14eeca2054321d4c79e36578c545",
+      "tools/state.py": "5a23f749f2f9b1980fe76342e98ee763e3fe04f7cfc5af499b5eb335bdfe95c4"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
