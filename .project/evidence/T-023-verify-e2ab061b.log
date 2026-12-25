@@ -1,0 +1,48 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 2.753s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 2 tests
+test frames_only_while_running ... ok
+test only_z_controls_a ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1225/115214.263252:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+Rust frame gate passed
+animation rest 11111111
+animation keyDown 11111111
+animation keyUp 11111111
+animation stop 00000000
+animation restart 11111111
+animation pauseClick 00000000
+animation resumeClick 11111111
+blur released A
+{ updates: 300, elapsedMs: 508.69999999925494, fps: 589.7385492440326 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }
+standalone rest all pixels match
+standalone keyDown all pixels match
+standalone keyUp all pixels match
+standalone touchStart all pixels match
+standalone touchEnd all pixels match
+standalone touchStart all pixels match
+standalone touchCancel all pixels match
+[1225/115218.683418:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+blur released A
+{ updates: 300, elapsedMs: 434.69999999925494, fps: 690.1311249149164 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }

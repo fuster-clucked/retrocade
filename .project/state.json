@@ -1398,24 +1398,19 @@
       "dependencies": [
         "T-022"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-023-baseline-b1600678.json",
+        ".project/evidence/T-023-baseline-3242735b.json",
+        ".project/evidence/T-023-red-830e2a05.json",
+        ".project/evidence/T-023-green-916da701.json",
+        ".project/evidence/T-023-refactor-c083ebee.json",
+        ".project/evidence/T-023-verify-e2ab061b.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Chromium touch on visible NES A moves diamond and release returns it after eight frames."
       ]
     }
   },
-  "active": {
-    "task": "T-023",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "3242735b9d20e30d1d2f47b11b9199e0e7af6807",
-    "evidence": [
-      ".project/evidence/T-023-baseline-b1600678.json",
-      ".project/evidence/T-023-baseline-3242735b.json",
-      ".project/evidence/T-023-red-830e2a05.json",
-      ".project/evidence/T-023-green-916da701.json",
-      ".project/evidence/T-023-refactor-c083ebee.json"
-    ]
-  }
+  "active": null
 }
