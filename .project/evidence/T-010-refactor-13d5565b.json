@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task": "T-010",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "13d5565b67f85617a147cd3a7307d068afd06f09",
+  "method": "command",
+  "check": "Check JSNES stereo delivery during Chromium rendering",
+  "command": "python3 -B -m unittest discover -s tests && python3 fixtures/controller.py | node .project/evidence/controller-trial.txt /tmp/jsnes.cjs && python3 fixtures/controller.py | node experiments/browser.mjs",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Kept the local counter inline because it has one consumer and resets immediately before each frame. Recheck after documenting limits.",
+  "output_ref": ".project/evidence/T-010-refactor-13d5565b.log",
+  "recorded_at": "2026-12-25T10:39:44.730189+00:00",
+  "execution": {
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "dcca99098cd262268eb55fc17cbaec9a3587b7909321b4f07b470825075eca4a",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "experiments/README.md": "263569199642ee3720d4dfb2151156fa83047cd4586554b66516300518554eca",
+      "experiments/browser.mjs": "602d7dea3d644f0adeba0bb824a1715e391fc5ebfbb92d363df8ade80c1c1a2e",
+      "fixtures/controller.py": "89378f613cca82f442cabc1b5d0d5cd1322b8d1e103efe236aad9827666d1cf1",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_fixture.py": "605ba1b3d82f868f96bf8dac7d9cea0e137ac28331b0074d2ed82e2a725eb6ce",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "b5b03288a00dbecbbd7033df7fa7c8120c903881310906968def2e6b6af335b3",
+      "tools/state.py": "609ea999538ff771197141c3cd27cf5c8ac0f8fd468ecee7216c5566e46814fd",
+      ".project/evidence/controller-trial.txt": "c7dd30c6ddc4e96dbfb25dfe6537a19ff6e6d8ee63a16f482d4b7cdde3ed6143",
+      "/tmp/jsnes.cjs": "00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5",
+      "/tmp/chromium": "3b8ba7e7ed7d10820b3c721047ed31c285b7d62f239bd074665bf501903464e6"
+    },
+    "elapsed_ms": 5141,
+    "tool_versions": {
+      "node": "v24.22.2",
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
