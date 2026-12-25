@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 4,
+  "phase": "verify",
+  "revision": "3d64933188cf39cc42e2eba84deb1426f7984937",
+  "method": "command",
+  "check": "Validate evidence ownership and paths",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Exit codes 5, 1 and 0 reject inverted results. Genuine unexpected baseline failures and expected RED failures remain readable",
+  "output_ref": ".project/evidence/T-005-verify-3d649331.log",
+  "recorded_at": "2026-12-25T09:52:20.567183+00:00",
+  "execution": {
+    "elapsed_ms": 2426,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "1cc5757bff0a528f7254139e8fe8f458f46182e31a5781857ed312abef976598",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "58e074b512fabad2af8ffd72d6a35f6516744ae9620cc2fc5d3f29c769f1496b",
+      "tools/state.py": "f972d930883f8953816d402bf61155ee52093d1f53ec015fa476dc1e20eda105"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
