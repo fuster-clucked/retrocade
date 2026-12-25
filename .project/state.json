@@ -1347,7 +1347,27 @@
       "acceptance": [
         "Rust toggle returns and persists stopped then running from running on native and Wasm. Chromium clicks use this export and retain frame counts and pixels."
       ]
+    },
+    "T-021": {
+      "title": "Launch isolated NES trial from standalone HTML",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-020"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Open local HTML without injected session code and match all pixels at rest, Z down and release after eight animation callbacks each in Chromium."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-021",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
