@@ -23,3 +23,11 @@ diamond moves from x=64 to x=160 while Z is down and returns on release.
 The debugging protocol supplies the keyboard events. This checks canvas
 readback in one headless browser. It cannot establish physical input latency,
 compositor presentation, sustained speed or Rust application behavior.
+
+After those 24 warmup frames the trial times 300 unpaced engine calls
+with the browser monotonic clock. It counts completed canvas writes.
+The minimum is 60 updates/s because the engine must process at least
+one nominal NTSC frame per 16.7 ms on average. Five seconds of emulated
+time amortizes timer rounding while keeping the smoke test short.
+This measures throughput on the current host. It excludes audio output,
+display pacing and application overhead. The diagnostic is a light load.

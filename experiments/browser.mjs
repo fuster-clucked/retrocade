@@ -84,7 +84,7 @@ try {
     assert.equal(await evaluate(`mismatch(${x})`),-1,type+' first mismatched pixel')
     console.log(type,x,'all pixels match')
   }
-  const batch = await evaluate("globalThis.measureFrames?.(300)")
+  const batch = await evaluate("measureFrames(300)")
   assert(batch, "missing timed frame batch")
   assert.equal(batch.updates, 300)
   assert(batch.elapsedMs > 0)
