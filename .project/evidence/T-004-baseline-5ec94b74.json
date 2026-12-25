@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "5ec94b74a8a87e02ff8921a3b6de62545c8b37a7",
+  "method": "command",
+  "check": "Validate state reference graph",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Current references manually inspected before graph mutations",
+  "output_ref": ".project/evidence/T-004-baseline-5ec94b74.log",
+  "recorded_at": "2026-12-25T09:47:50.969080+00:00",
+  "execution": {
+    "elapsed_ms": 2068,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "7993b8abf0e98bdb71f0671d5af5cc6f671ca299dca54c5a11e3bb8d0b4a0a81",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "04212f434264b22d500d8ca5b935bca23af51ba5124ce84e92ee1464bb648ea7",
+      "tools/state.py": "192e849b0e489a7b833100675697c629a7d4c46e318cef2d3b84dc0e6999fe99"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}

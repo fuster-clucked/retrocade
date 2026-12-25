@@ -27,3 +27,28 @@ class StateTests(unittest.TestCase):
                 state["governance_revisions"][name] = "0" * 64
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
                 validate(state)
+
+    def test_graph(self):
+        def current():
+            return parse(Path(".project/state.json").read_bytes())
+
+        def rejects(state, message):
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                validate(state)
+
+        state = current()
+        state["milestones"].append(state["milestones"][0])
+        rejects(state, "milestone")
+        for owner in ("tasks", "milestones"):
+            state = current()
+            state[owner]["T-001" if owner == "tasks" else 0]["criteria"] = ["FR-001/AC-999"]
+            rejects(state, "criterion")
+        state = current()
+        state["tasks"]["T-001"]["dependencies"] = ["T-999"]
+        rejects(state, "dependency")
+        state["tasks"]["T-001"]["dependencies"] = ["T-002"]
+        rejects(state, "cycle")
+        state = current()
+        state["active"] = dict(task="T-999", cycle=1, phase="baseline",
+                               baseline_revision=None, evidence=[])
+        rejects(state, "active")
