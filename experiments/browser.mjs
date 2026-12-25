@@ -226,7 +226,32 @@ try {
     assert.deepEqual(await evaluate("[toggle_running(), running(), toggle_running(), running()]"), [0,0,1,1])
     console.log("Rust frame gate passed")
     await evaluate(`
-    ${play}
+      let nextFrame
+      let clock = 0
+      {
+        const requestAnimationFrame = fn => { nextFrame = fn }
+        ${play}
+      }
+      function simulate(count, hz) {
+        const start = portCalls
+        for (let i=0;i<count;i++) {
+          nextFrame(clock)
+          clock += 1000/hz
+        }
+        return portCalls-start
+      }
+    `)
+    assert.equal(await evaluate("simulate(120,120)"),60,"high refresh")
+    assert.deepEqual(await evaluate(`[
+      (set_running(false), simulate(120,120)),
+      (set_running(true), simulate(1,120)), simulate(1,120)
+    ]`),[0,1,0],"resume without backlog")
+    console.log("120 Hz pacing and resume passed")
+    await evaluate(`
+      requestAnimationFrame(function drive() {
+        simulate(1,60)
+        requestAnimationFrame(drive)
+      })
     `)
     const stages = [
       ["rest",64], ["keyDown",160], ["keyUp",64], ["stop",64],
