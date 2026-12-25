@@ -1,0 +1,58 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 2.899s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 3 tests
+test frames_only_while_running ... ok
+test only_z_controls_a ... ok
+test pace_at_common_refresh_rates ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1225/120229.052091:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+Rust frame gate passed
+120 Hz pacing and resume passed
+animation rest 11111111
+animation keyDown 11111111
+animation keyUp 11111111
+animation stop 00000000
+animation restart 11111111
+animation pauseClick 00000000
+animation resumeClick 11111111
+blur released A
+{ updates: 300, elapsedMs: 485.69999999925494, fps: 617.6652254487548 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }
+standalone rest all pixels match
+standalone keyDown all pixels match
+standalone keyUp all pixels match
+standalone touchStart all pixels match
+standalone touchEnd all pixels match
+standalone touchStart all pixels match
+standalone touchCancel all pixels match
+standalone keyDown all pixels match
+standalone touchStart all pixels match
+standalone keyUp all pixels match
+standalone touchEnd all pixels match
+standalone touchStart all pixels match
+standalone keyDown all pixels match
+standalone touchEnd all pixels match
+standalone keyUp all pixels match
+HeadlessChrome/131.0.6778.0
+[1225/120234.510008:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+blur released A
+{ updates: 300, elapsedMs: 575.1000000014901, fps: 521.648408971001 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }
