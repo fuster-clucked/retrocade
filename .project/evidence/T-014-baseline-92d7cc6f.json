@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task": "T-014",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "92d7cc6fcc4fa33711d2feae6fe936fd0bb80670",
+  "method": "command",
+  "check": "Validate decision files against DecisionRecord",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Python suite covers state tooling. Engine inputs unchanged since T-013.",
+  "output_ref": ".project/evidence/T-014-baseline-92d7cc6f.log",
+  "recorded_at": "2026-12-25T10:56:14.193998+00:00",
+  "execution": {
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "2e73f92f8a33e965d80eae312765921c75a788afa89b0b9c89cb8fdb67ec495b",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "experiments/README.md": "b38f9f63a1a8039746b589cd5c884006cb682c9dc580c6a69a9bb0600130e1ef",
+      "experiments/browser.mjs": "f8880612e87aef6384bc690b99a14cf5d20e20d628e09b6b5d79bcd2d24928cb",
+      "experiments/input.rs": "31f229253f760f7e22707e61c979a748d875fdf62987e22f45ff0b9c23b65eba",
+      "experiments/input.sh": "b252241ad0cc9acdf0c3e02b5adab16cf96014719d6518d7ed0d47e401e25510",
+      "fixtures/controller.py": "89378f613cca82f442cabc1b5d0d5cd1322b8d1e103efe236aad9827666d1cf1",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_fixture.py": "605ba1b3d82f868f96bf8dac7d9cea0e137ac28331b0074d2ed82e2a725eb6ce",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "b5b03288a00dbecbbd7033df7fa7c8120c903881310906968def2e6b6af335b3",
+      "tools/state.py": "609ea999538ff771197141c3cd27cf5c8ac0f8fd468ecee7216c5566e46814fd"
+    },
+    "elapsed_ms": 3809,
+    "tool_versions": {
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "node": "v24.22.2",
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}

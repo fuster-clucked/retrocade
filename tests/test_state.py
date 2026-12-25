@@ -138,3 +138,20 @@ class StateTests(unittest.TestCase):
             evidence[:] = [ref]
             with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "verification"):
                 validate(state)
+
+    def test_decision_schema(self):
+        from unittest.mock import patch
+
+        state = parse(Path(".project/state.json").read_bytes())
+        validate(state)
+        target = Path(".project/decisions/D-001.json").resolve()
+        original = Path.read_bytes
+
+        def read(path):
+            raw = original(path)
+            if path.resolve() == target:
+                return raw.rstrip()[:-1] + b', "unexpected": true}'
+            return raw
+
+        with patch.object(Path, "read_bytes", read), self.assertRaisesRegex(ValueError, "unexpected"):
+            validate(state)
