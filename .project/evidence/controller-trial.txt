@@ -1,0 +1,26 @@
+// Isolated experiment with JSNES 1.2.1. Supply dist/jsnes.js from its verified npm tarball.
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const source = fs.readFileSync(process.argv[2])
+assert.equal(require('node:crypto').createHash('sha256').update(source).digest('hex'),
+  '00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5')
+const mod = new (require('node:module'))('jsnes')
+mod._compile(source.toString(),'jsnes.cjs')
+let frame
+const {NES, Controller} = mod.exports
+const nes = new NES({onFrame: pixels => frame = pixels.slice()})
+nes.loadROM(fs.readFileSync(0).toString('latin1'))
+for (const [action,x] of [['buttonUp',64],['buttonDown',160],['buttonUp',64]]) {
+  nes[action](1,Controller.BUTTON_A)
+  for (let i=0;i<8;i++) nes.frame()
+  assert.equal(frame.length,256*240)
+  const expected = new Uint32Array(frame.length)
+  for (let y=0;y<8;y++) {
+    const inset = Math.min(Math.abs(y-3),Math.abs(y-4))
+    const start = (112+y)*256+x
+    expected.fill(0xffffff,start+inset,start+8-inset)
+  }
+  for (let i=0;i<frame.length;i++)
+    assert.equal(frame[i],expected[i],action+' pixel '+i)
+  console.log(action,x,'all pixels match')
+}
