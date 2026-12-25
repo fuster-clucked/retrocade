@@ -59,7 +59,26 @@ fn tick(frame: impl FnOnce()) {
 
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
-pub extern "C" fn scheduled_tick() {
+pub extern "C" fn scheduled_tick(timestamp_ms: f64) {
+    thread_local! {
+        static NEXT: std::cell::Cell<Option<f64>> = const { std::cell::Cell::new(None) };
+    }
+    const PERIOD: f64 = 1000.0 / 60.0;
+    if !running() {
+        NEXT.set(None);
+        return;
+    }
+    let deadline = NEXT.get().unwrap_or(timestamp_ms);
+    // Allow sub-millisecond browser timestamp rounding.
+    if timestamp_ms + 0.5 < deadline {
+        return;
+    }
+    // Keep fractional phase, dropping missed frames after a long stall.
+    NEXT.set(Some(if timestamp_ms - deadline >= PERIOD {
+        timestamp_ms + PERIOD
+    } else {
+        deadline + PERIOD
+    }));
     #[link(wasm_import_module = "engine")]
     extern "C" {
         fn frame();

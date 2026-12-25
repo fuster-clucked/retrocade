@@ -89,8 +89,8 @@ const play = `
         setA(event.pointerId, true)
       }
       action.onlostpointercapture = event => setA(event.pointerId, false)
-      function animate() {
-        scheduled_tick()
+      function animate(timestamp) {
+        scheduled_tick(timestamp)
         requestAnimationFrame(animate)
       }
       requestAnimationFrame(animate)
