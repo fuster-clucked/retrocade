@@ -182,6 +182,13 @@ try {
       })`)
       assert.deepEqual(counts, Array(8).fill(type === "stop" ? 0 : 1), "animation update count")
       assert.equal(pixel, -1, type+" animation pixels")
+      assert(await evaluate(`(() => {
+        const hint = document.querySelector("p")
+        if (!hint?.checkVisibility({opacityProperty:true,visibilityProperty:true})) return false
+        const box = hint.getBoundingClientRect()
+        return hint.innerText === "Z = NES A" && box.top >= canvas.getBoundingClientRect().bottom
+          && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth
+      })()`), type+" visible keyboard mapping")
       console.log("animation",type,counts.join(""))
     }
   }
