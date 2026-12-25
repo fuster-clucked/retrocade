@@ -1059,7 +1059,27 @@
       "acceptance": [
         "Rebuild NROM bytes from annotated source with explicit project license and reset vector."
       ]
+    },
+    "T-007": {
+      "title": "Validate diagnostic input oracle in isolation",
+      "criteria": [
+        "VR-003/AC-002"
+      ],
+      "dependencies": [
+        "T-006"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Compare all pixels at rest, A held and released in JSNES."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-007",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
