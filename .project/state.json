@@ -1182,6 +1182,8 @@
     "cycle": 1,
     "phase": "baseline",
     "baseline_revision": null,
-    "evidence": []
+    "evidence": [
+      ".project/evidence/T-012-baseline-d6f297fe.json"
+    ]
   }
 }
