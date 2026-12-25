@@ -299,7 +299,9 @@ try {
     await call('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId)
     for (const [type,x] of [
       ['rest',64], ['keyDown',160], ['keyUp',64],
-      ['touchStart',160], ['touchEnd',64], ['touchStart',160], ['touchCancel',64]
+      ['touchStart',160], ['touchEnd',64], ['touchStart',160], ['touchCancel',64],
+      ['keyDown',160], ['touchStart',160], ['keyUp',160], ['touchEnd',64],
+      ['touchStart',160], ['keyDown',160], ['touchEnd',160], ['keyUp',64]
     ]) {
       if (type.startsWith('key')) {
         await call('Input.dispatchKeyEvent',{type,key:'z',code:'KeyZ'},sessionId)
