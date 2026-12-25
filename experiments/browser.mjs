@@ -115,7 +115,19 @@ try {
   await evaluate(source.toString())
   if (process.argv[2]) {
     await evaluate(`
+    let portCalls = 0
+    const Instance = WebAssembly.Instance
+    WebAssembly.Instance = class extends Instance {
+      constructor(module, imports) {
+        if (imports?.engine?.frame) {
+          const frame = imports.engine.frame
+          imports.engine.frame = () => { portCalls++; frame() }
+        }
+        super(module,imports)
+      }
+    }
     ${bindings}
+    WebAssembly.Instance = Instance
       void 0
     `)
   }
@@ -216,17 +228,19 @@ try {
       if (type.startsWith("key")) {
         await call("Input.dispatchKeyEvent",{type,key:"z",code:"KeyZ"},sessionId)
       }
-      const [counts,pixel] = await evaluate(`new Promise(resolve => {
+      const [counts,pixel,dispatches] = await evaluate(`new Promise(resolve => {
+        const initial = portCalls
         let previous = updates
         const deltas = []
         requestAnimationFrame(function observe() {
           deltas.push(updates - previous)
           previous = updates
-          if (deltas.length === 8) resolve([deltas,readMismatch(${x})])
+          if (deltas.length === 8) resolve([deltas,readMismatch(${x}),portCalls-initial])
           else requestAnimationFrame(observe)
         })
       })`)
       assert.deepEqual(counts, Array(8).fill(type === "stop" || type === "pauseClick" ? 0 : 1), "animation update count")
+      assert.equal(dispatches, counts.reduce((a,b) => a+b), "frame port bypassed")
       assert.equal(pixel, -1, type+" animation pixels")
       assert(await evaluate(`(() => {
         const hint = document.querySelector("p")

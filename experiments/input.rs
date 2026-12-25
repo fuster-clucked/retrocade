@@ -14,7 +14,12 @@ pub extern "C" fn map_key(code: u8, pressed: bool) -> i32 {
 #[test]
 fn frames_only_while_running() {
     assert!(!running());
+    let mut calls = 0;
+    tick(|| calls += 1);
+    assert_eq!(calls, 0);
     set_running(true);
+    tick(|| calls += 1);
+    assert_eq!(calls, 1);
     assert!(running());
     set_running(false);
     assert!(!running());
