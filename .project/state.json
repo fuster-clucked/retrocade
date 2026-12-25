@@ -1079,7 +1079,27 @@
       "acceptance": [
         "Compare all pixels at rest, A held and released in JSNES."
       ]
+    },
+    "T-008": {
+      "title": "Trial JSNES keyboard delivery in Chromium",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-007"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Compare every canvas pixel before, during and after Chromium dispatches KeyZ."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-008",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
