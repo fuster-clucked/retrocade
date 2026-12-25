@@ -1410,7 +1410,27 @@
       "acceptance": [
         "Chromium touch on visible NES A moves diamond and release returns it after eight frames."
       ]
+    },
+    "T-024": {
+      "title": "Retain NES A until the last input releases",
+      "criteria": [
+        "FR-016/AC-002"
+      ],
+      "dependencies": [
+        "T-023"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "In Chromium overlap Z and touch in both orders. All pixels match held after first release and rest after last release over eight callbacks."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-024",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
