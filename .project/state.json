@@ -1512,7 +1512,27 @@
       "acceptance": [
         "Chromium reports enforced form-action violation for a loopback form while standalone pixels and controls still pass."
       ]
+    },
+    "T-029": {
+      "title": "Match decision IDs to canonical filenames",
+      "criteria": [
+        "GOV-001/AC-004"
+      ],
+      "dependencies": [
+        "T-028"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Reject mismatched decision IDs including duplicate IDs under different filenames and accept matching IDs."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-029",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
