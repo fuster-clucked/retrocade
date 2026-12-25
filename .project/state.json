@@ -919,7 +919,9 @@
     "task": "T-001",
     "cycle": 1,
     "phase": "baseline",
-    "baseline_revision": null,
-    "evidence": []
+    "baseline_revision": "3d0acdedc99bac1f9f28395a4bfbcc4b79155f41",
+    "evidence": [
+      ".project/evidence/T-001-baseline-3d0acded.json"
+    ]
   }
 }
