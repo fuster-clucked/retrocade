@@ -1531,12 +1531,13 @@
   "active": {
     "task": "T-029",
     "cycle": 1,
-    "phase": "refactor",
+    "phase": "verify",
     "baseline_revision": "90de4ecfe07d3a756371e0e363d8a4455d022b3d",
     "evidence": [
       ".project/evidence/T-029-baseline-90de4ecf.json",
       ".project/evidence/T-029-red-e2d20d6c.json",
-      ".project/evidence/T-029-green-1568e100.json"
+      ".project/evidence/T-029-green-1568e100.json",
+      ".project/evidence/T-029-refactor-8efb949c.json"
     ]
   }
 }
