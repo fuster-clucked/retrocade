@@ -24,6 +24,9 @@ def validate(state):
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"revision mismatch for {name}")
     validate_graph(state)
+    decisions = validator.evolve(schema=schema["$defs"]["DecisionRecord"])
+    for path in Path(".project/decisions").glob("*.json"):
+        check_schema(decisions, parse(path.read_bytes()))
     records = validator.evolve(schema=schema["$defs"]["EvidenceRecord"])
     verified = {}
     for key, task in state["tasks"].items():
