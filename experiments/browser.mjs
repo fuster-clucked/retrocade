@@ -110,12 +110,13 @@ try {
         if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
       })
     }
+    const canAdvance = typeof running === "function" ? running : () => true
     function measureFrames(count) {
       const before = updates
       const start = performance.now()
       const samples = []
       for (let i=0;i<count;i++) {
-        if (typeof running === "function" && !running()) break
+        if (!canAdvance()) break
         pairs = 0
         nes.frame()
         samples.push(pairs)

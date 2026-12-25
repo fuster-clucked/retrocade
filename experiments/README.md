@@ -61,7 +61,7 @@ from the same source. Chromium runs the module synchronously and passes
 physical letter key codes as uppercase ASCII and press flags as 0 or 1.
 Rust returns 1 for A down, 0 for A up and -1 to ignore the event.
 The original command without a module retains the JS-only comparison.
-This experiment covers mapping only. Session lifecycle remains untested.
+The keyboard checks exercise mapping independently of the timed loop.
 
 SHA-256 pins for the trial archives from
 `https://static.rust-lang.org/dist/2025-09-18/` follow.
@@ -71,3 +71,10 @@ e6e3964f4a9639688577d5a3609633b983c795ad8de43c9eceb878a84d1aeb78  rust-std-1.90.
 663f4ab7945b392d5e5294dec1b050a66820a20e86f084ec37eeb0f2f7ff5569  rust-std-1.90.0-x86_64-unknown-linux-gnu.tar.xz
 48c2a42de9e92fcae8c24568f5fe40d5734696a6f80e83cc6d46eef1a78f13c9  rustc-1.90.0-x86_64-unknown-linux-gnu.tar.xz
 ```
+
+The timed frame loop also trials one running flag per Wasm instance.
+Before timing, the harness requests one frame while stopped, one after
+start, two after stop and one after resuming the same engine. Canvas
+update counts must be 0, 1, 0 and 1 respectively. Keyboard warmup and
+snapshot comparisons step the engine directly. This trial does not
+test a cold restart or a user-facing application lifecycle.
