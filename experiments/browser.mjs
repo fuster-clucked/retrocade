@@ -170,18 +170,18 @@ try {
       if (type.startsWith("key")) {
         await call("Input.dispatchKeyEvent",{type,key:"z",code:"KeyZ"},sessionId)
       }
-      const counts = await evaluate(`new Promise(resolve => {
+      const [counts,pixel] = await evaluate(`new Promise(resolve => {
         let previous = updates
         const deltas = []
         requestAnimationFrame(function observe() {
           deltas.push(updates - previous)
           previous = updates
-          if (deltas.length === 8) resolve(deltas)
+          if (deltas.length === 8) resolve([deltas,readMismatch(${x})])
           else requestAnimationFrame(observe)
         })
       })`)
       assert.deepEqual(counts, Array(8).fill(type === "stop" ? 0 : 1), "animation update count")
-      assert.equal(await evaluate(`readMismatch(${x})`), -1, type+" animation pixels")
+      assert.equal(pixel, -1, type+" animation pixels")
       console.log("animation",type,counts.join(""))
     }
     await evaluate("set_running(true)")

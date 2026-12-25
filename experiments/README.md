@@ -84,3 +84,11 @@ checks every held pixel. It dispatches a synthetic window blur without
 keyup and expects the resting image after eight frames. This exercises
 the release handler in both input variants. Real OS focus changes and
 keyboard repeat across windows remain untested.
+
+The Wasm trial also schedules one NES frame per requestAnimationFrame
+callback until the Rust gate closes. An independent observer counts canvas
+writes on each callback and checks the full image on the eighth, using
+the same settling interval as the stepped test. Stopping must leave the
+released image intact with zero writes for eight callbacks. This checks
+scheduling and keyboard delivery only. Display refresh rates vary, so this
+loop does not establish correct emulation speed or audio synchronization.
