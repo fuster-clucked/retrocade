@@ -57,14 +57,13 @@ def validate_history(key, references, records, completed=0, active=None):
             if index == 0:
                 baseline = record["revision"]
             completed += 1
+    cycle, index = divmod(completed, len(phases))
     if active:
-        cycle, index = divmod(completed, len(phases))
         if (active["cycle"], active["phase"], active["baseline_revision"]) != (
             cycle + 1, phases[index], baseline
         ):
             raise ValueError(f"inconsistent checkpoint for {key}")
-        return completed
-    if completed % len(phases):
+    elif index:
         raise ValueError(f"incomplete phase sequence for {key}")
     return completed
 
