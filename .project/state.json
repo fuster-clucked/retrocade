@@ -1068,23 +1068,18 @@
       "dependencies": [
         "T-006"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-007-baseline-042c2412.json",
+        ".project/evidence/T-007-red-0a7b7ca6.json",
+        ".project/evidence/T-007-green-913d4ac5.json",
+        ".project/evidence/T-007-refactor-78d29b7e.json",
+        ".project/evidence/T-007-verify-9909cd4a.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Compare all pixels at rest, A held and released in JSNES."
       ]
     }
   },
-  "active": {
-    "task": "T-007",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "042c24129557945d24d49d51019a880e37657f12",
-    "evidence": [
-      ".project/evidence/T-007-baseline-042c2412.json",
-      ".project/evidence/T-007-red-0a7b7ca6.json",
-      ".project/evidence/T-007-green-913d4ac5.json",
-      ".project/evidence/T-007-refactor-78d29b7e.json"
-    ]
-  }
+  "active": null
 }

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task": "T-007",
+  "cycle": 1,
+  "phase": "verify",
+  "revision": "9909cd4adee12d3bf995e9e0bf94afae8b199da7",
+  "method": "command",
+  "check": "Validate diagnostic input oracle in isolation",
+  "command": "python3 -B -m unittest discover -s tests && python3 fixtures/controller.py | node .project/evidence/controller-trial.txt /tmp/jsnes.cjs",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "All pixels sampled after eight frames per input match independently constructed diamond. Original source remains MIT with no new assets. Application path still unverified.",
+  "output_ref": ".project/evidence/T-007-verify-9909cd4a.log",
+  "recorded_at": "2026-12-25T10:01:24.252781+00:00",
+  "execution": {
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "fb0f9aa1233dd963af7787a0b11199bb853a196a6ce19e6c40b35395387c5982",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "fixtures/controller.py": "89378f613cca82f442cabc1b5d0d5cd1322b8d1e103efe236aad9827666d1cf1",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_fixture.py": "605ba1b3d82f868f96bf8dac7d9cea0e137ac28331b0074d2ed82e2a725eb6ce",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "b5b03288a00dbecbbd7033df7fa7c8120c903881310906968def2e6b6af335b3",
+      "tools/state.py": "609ea999538ff771197141c3cd27cf5c8ac0f8fd468ecee7216c5566e46814fd",
+      ".project/evidence/controller-trial.txt": "c7dd30c6ddc4e96dbfb25dfe6537a19ff6e6d8ee63a16f482d4b7cdde3ed6143",
+      "/tmp/jsnes.cjs": "00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5"
+    },
+    "elapsed_ms": 2962,
+    "tool_versions": {
+      "node": "v24.22.2",
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
