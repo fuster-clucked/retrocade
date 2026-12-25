@@ -1274,23 +1274,18 @@
       "dependencies": [
         "T-016"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-017-baseline-92f3cf0c.json",
+        ".project/evidence/T-017-red-d1ec82a1.json",
+        ".project/evidence/T-017-green-a867a661.json",
+        ".project/evidence/T-017-refactor-45120dc5.json",
+        ".project/evidence/T-017-verify-6f5a086d.json"
+      ],
       "blocker": null,
       "acceptance": [
         "After eight stopped callbacks, restarting twice must yield exactly one canvas update per callback for eight callbacks with correct pixels."
       ]
     }
   },
-  "active": {
-    "task": "T-017",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "92f3cf0cabd908af708b09fd4440727679a1b145",
-    "evidence": [
-      ".project/evidence/T-017-baseline-92f3cf0c.json",
-      ".project/evidence/T-017-red-d1ec82a1.json",
-      ".project/evidence/T-017-green-a867a661.json",
-      ".project/evidence/T-017-refactor-45120dc5.json"
-    ]
-  }
+  "active": null
 }
