@@ -1,5 +1,6 @@
 """Validation of RetroCade execution state."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -12,6 +13,10 @@ def validate(state):
         Draft202012Validator(schema).validate(state)
     except ValidationError as error:
         raise ValueError(error.message) from error
+    revisions = {"SPEC.md": state["spec_revision"], **state["governance_revisions"]}
+    for name, expected in revisions.items():
+        if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"revision mismatch for {name}")
 
 
 def parse(raw):

@@ -1,0 +1,41 @@
+.FFFF..
+======================================================================
+FAIL: test_authority_drift (test_state.StateTests.test_authority_drift) (name='SPEC.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 28, in test_authority_drift
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_authority_drift (test_state.StateTests.test_authority_drift) (name='AGENTS.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 28, in test_authority_drift
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_authority_drift (test_state.StateTests.test_authority_drift) (name='CLAUDE.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 28, in test_authority_drift
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_authority_drift (test_state.StateTests.test_authority_drift) (name='state.schema.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 28, in test_authority_drift
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.160s
+
+FAILED (failures=4)
