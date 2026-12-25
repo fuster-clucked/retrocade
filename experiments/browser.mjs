@@ -154,6 +154,11 @@ try {
     assert.equal(await evaluate("updates"), before + 2)
     console.log("Rust frame gate passed")
   }
+  await call("Input.dispatchKeyEvent",{type:"keyDown",key:"z",code:"KeyZ"},sessionId)
+  assert.equal(await evaluate("mismatch(160)"),-1,"pre-blur held pixels")
+  await evaluate('window.dispatchEvent(new FocusEvent("blur"))')
+  assert.equal(await evaluate("mismatch(64)"),-1,"blur first mismatched pixel")
+  console.log("blur released A")
   const batch = await evaluate("measureFrames(300)")
   assert(batch, "missing timed frame batch")
   assert.equal(batch.updates, 300)
