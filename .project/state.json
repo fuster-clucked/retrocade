@@ -1335,24 +1335,19 @@
       "dependencies": [
         "T-019"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-020-baseline-ac3584ad.json",
+        ".project/evidence/T-020-baseline-7888dcb6.json",
+        ".project/evidence/T-020-red-1e3ee3c5.json",
+        ".project/evidence/T-020-green-2b994bf0.json",
+        ".project/evidence/T-020-refactor-166ea696.json",
+        ".project/evidence/T-020-verify-656f6753.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Rust toggle returns and persists stopped then running from running on native and Wasm. Chromium clicks use this export and retain frame counts and pixels."
       ]
     }
   },
-  "active": {
-    "task": "T-020",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "7888dcb690dcba09b76e5fd81968ff90f4848720",
-    "evidence": [
-      ".project/evidence/T-020-baseline-ac3584ad.json",
-      ".project/evidence/T-020-baseline-7888dcb6.json",
-      ".project/evidence/T-020-red-1e3ee3c5.json",
-      ".project/evidence/T-020-green-2b994bf0.json",
-      ".project/evidence/T-020-refactor-166ea696.json"
-    ]
-  }
+  "active": null
 }
