@@ -1,0 +1,77 @@
+// Isolated capability trial. Run with controller.py bytes on stdin.
+import {spawn} from 'node:child_process'
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+
+function verified(path, digest) {
+  const bytes = readFileSync(path)
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), digest)
+  return bytes
+}
+const source = verified('/tmp/jsnes.cjs','00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5')
+verified('/tmp/chromium','3b8ba7e7ed7d10820b3c721047ed31c285b7d62f239bd074665bf501903464e6')
+const rom = readFileSync(0).toString('base64')
+const browser = spawn('/tmp/chromium', ['--remote-debugging-pipe','--disable-gpu','--disable-software-rasterizer'], {
+  stdio:['ignore','ignore','inherit','pipe','pipe']
+})
+const watchdog = setTimeout(() => browser.kill('SIGKILL'), 15000)
+const replies = browser.stdio[4].setEncoding('utf8')[Symbol.asyncIterator]()
+let buffer = '', id = 0
+async function call(method, params = {}, sessionId) {
+  browser.stdio[3].write(JSON.stringify({method,params,sessionId,id:++id})+'\0')
+  while (true) {
+    while (!buffer.includes('\0')) {
+      const chunk = await replies.next()
+      assert(!chunk.done, 'Chromium disconnected during '+method)
+      buffer += chunk.value
+    }
+    const end = buffer.indexOf('\0')
+    const reply = JSON.parse(buffer.slice(0,end))
+    buffer = buffer.slice(end+1)
+    if (reply.id !== id) continue
+    assert(!reply.error, JSON.stringify(reply.error))
+    return reply.result
+  }
+}
+try {
+  console.log((await call('Browser.getVersion')).product)
+  const {targetId} = await call('Target.createTarget',{url:'about:blank'})
+  const {sessionId} = await call('Target.attachToTarget',{targetId,flatten:true})
+  async function evaluate(expression) {
+    const response = await call('Runtime.evaluate',{expression,returnByValue:true},sessionId)
+    assert(!response.exceptionDetails, response.result.description)
+    return response.result.value
+  }
+  await evaluate(source.toString())
+  await evaluate(`
+    const canvas = document.body.appendChild(document.createElement('canvas'))
+    canvas.width = 256
+    canvas.height = 240
+    const ctx = canvas.getContext('2d')
+    const image = ctx.createImageData(256,240)
+    const rgba = new Uint32Array(image.data.buffer)
+    const nes = new jsnes.NES({onFrame(pixels) {
+      for (let i=0;i<rgba.length;i++) rgba[i] = pixels[i] | 0xff000000
+      ctx.putImageData(image,0,0)
+    }})
+    nes.loadROM(atob('${rom}'))
+    function mismatch(x) {
+      for (let i=0;i<8;i++) nes.frame()
+      const screen = new Uint32Array(ctx.getImageData(0,0,256,240).data.buffer)
+      return screen.findIndex((pixel,i) => {
+        const distance = Math.abs(i%256-x-3.5) + Math.abs(Math.floor(i/256)-115.5)
+        return pixel !== (distance <= 4 ? 0xffffffff : 0xff000000)
+      })
+    }
+    void 0
+  `)
+  for (const [type,x] of [['rest',64],['keyDown',160],['keyUp',64]]) {
+    if (type !== 'rest') await call('Input.dispatchKeyEvent',{type,key:'z',code:'KeyZ'},sessionId)
+    assert.equal(await evaluate(`mismatch(${x})`),-1,type+' first mismatched pixel')
+    console.log(type,x,'all pixels match')
+  }
+} finally {
+  clearTimeout(watchdog)
+  browser.kill()
+}
