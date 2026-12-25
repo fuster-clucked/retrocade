@@ -42,5 +42,6 @@ pub extern "C" fn set_running(enabled: bool) {
 
 #[no_mangle]
 pub extern "C" fn toggle_running() -> bool {
+    // fetch_xor returns the previous flag. The button needs the new state.
     !RUNNING.fetch_xor(true, Ordering::Relaxed)
 }
