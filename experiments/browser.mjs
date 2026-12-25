@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url'
     }
 // Isolated capability trial. Run with controller.py bytes on stdin.
 import {spawn} from 'node:child_process'
-import {readFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
@@ -20,6 +20,66 @@ function verified(path, digest) {
 const source = verified('/tmp/jsnes.cjs','00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5')
 verified('/tmp/chromium','3b8ba7e7ed7d10820b3c721047ed31c285b7d62f239bd074665bf501903464e6')
 const rom = readFileSync(0).toString('base64')
+const bytes = process.argv[2] && readFileSync(process.argv[2]).toString('base64')
+const bindings = `
+      const wasm = Uint8Array.from(atob('${bytes}'), c => c.charCodeAt(0))
+      const {map_key, running, set_running, toggle_running} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
+`
+const display = `
+    const canvas = document.body.appendChild(document.createElement('canvas'))
+    canvas.width = 256
+    canvas.height = 240
+    document.body.appendChild(document.createElement("p")).textContent = "Z = NES A"
+    const ctx = canvas.getContext('2d')
+    const image = ctx.createImageData(256,240)
+    const rgba = new Uint32Array(image.data.buffer)
+    let updates = 0
+    let pairs = 0
+    const nes = new jsnes.NES({sampleRate:48000, onAudioSample(left,right) {
+      if (!Number.isFinite(left) || !Number.isFinite(right)) throw Error("invalid stereo sample")
+      pairs++
+    }, onFrame(pixels) {
+      for (let i=0;i<rgba.length;i++) rgba[i] = pixels[i] | 0xff000000
+      ctx.putImageData(image,0,0)
+      updates++
+    }})
+    const cartridge = atob('${rom}')
+    nes.loadROM(cartridge)
+`
+const keyboard = `
+    const mapInput = typeof map_key === "function"
+      ? map_key
+      : (code, pressed) => code === 90 ? Number(pressed) : -1
+    for (const event of ["keydown","keyup"]) {
+      window.addEventListener(event, key => {
+        if (!/^Key[A-Z]$/.test(key.code)) return
+        const state = mapInput(key.code.charCodeAt(3), event === "keydown")
+        if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
+      })
+    }
+    window.addEventListener("blur", () => nes.buttonUp(1,jsnes.Controller.BUTTON_A))
+    const canAdvance = typeof running === "function" ? running : () => true
+`
+const play = `
+      const control = document.body.appendChild(document.createElement("button"))
+      control.textContent = "Pause"
+      control.onclick = () => {
+        control.textContent = toggle_running() ? "Pause" : "Resume"
+      }
+      function animate() {
+        if (canAdvance()) nes.frame()
+        requestAnimationFrame(animate)
+      }
+      requestAnimationFrame(animate)
+`
+
+if (bytes) {
+  const page = `<!doctype html><meta charset="utf-8"><title>NES controller trial</title>
+<body><script src="data:text/javascript;base64,${source.toString('base64')}"></script>
+<script>${bindings}${display}${keyboard}set_running(true)
+${play}</script>`
+  writeFileSync(process.argv[2]+'.html',page,{flag:'wx'})
+}
 const browser = spawn('/tmp/chromium', ['--remote-debugging-pipe','--disable-gpu','--disable-software-rasterizer'], {
   stdio:['ignore','ignore','inherit','pipe','pipe']
 })
@@ -53,33 +113,13 @@ try {
   }
   await evaluate(source.toString())
   if (process.argv[2]) {
-    const bytes = readFileSync(process.argv[2]).toString('base64')
     await evaluate(`
-      const wasm = Uint8Array.from(atob('${bytes}'), c => c.charCodeAt(0))
-      const {map_key, running, set_running, toggle_running} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
+    ${bindings}
       void 0
     `)
   }
   await evaluate(`
-    const canvas = document.body.appendChild(document.createElement('canvas'))
-    canvas.width = 256
-    canvas.height = 240
-    document.body.appendChild(document.createElement("p")).textContent = "Z = NES A"
-    const ctx = canvas.getContext('2d')
-    const image = ctx.createImageData(256,240)
-    const rgba = new Uint32Array(image.data.buffer)
-    let updates = 0
-    let pairs = 0
-    const nes = new jsnes.NES({sampleRate:48000, onAudioSample(left,right) {
-      if (!Number.isFinite(left) || !Number.isFinite(right)) throw Error("invalid stereo sample")
-      pairs++
-    }, onFrame(pixels) {
-      for (let i=0;i<rgba.length;i++) rgba[i] = pixels[i] | 0xff000000
-      ctx.putImageData(image,0,0)
-      updates++
-    }})
-    const cartridge = atob('${rom}')
-    nes.loadROM(cartridge)
+    ${display}
     function compareReplay() {
       const button = jsnes.Controller.BUTTON_A
       nes.buttonDown(1,button)
@@ -109,18 +149,7 @@ try {
       }
       return {matched, held, released:rgba[115*256+67] === 0xffffffff}
     }
-    const mapInput = typeof map_key === "function"
-      ? map_key
-      : (code, pressed) => code === 90 ? Number(pressed) : -1
-    for (const event of ["keydown","keyup"]) {
-      window.addEventListener(event, key => {
-        if (!/^Key[A-Z]$/.test(key.code)) return
-        const state = mapInput(key.code.charCodeAt(3), event === "keydown")
-        if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
-      })
-    }
-    window.addEventListener("blur", () => nes.buttonUp(1,jsnes.Controller.BUTTON_A))
-    const canAdvance = typeof running === "function" ? running : () => true
+    ${keyboard}
     function measureFrames(count) {
       const before = updates
       const start = performance.now()
@@ -162,16 +191,7 @@ try {
     assert.deepEqual(await evaluate("[toggle_running(), running(), toggle_running(), running()]"), [0,0,1,1])
     console.log("Rust frame gate passed")
     await evaluate(`
-      const control = document.body.appendChild(document.createElement("button"))
-      control.textContent = "Pause"
-      control.onclick = () => {
-        control.textContent = toggle_running() ? "Pause" : "Resume"
-      }
-      function animate() {
-        if (canAdvance()) nes.frame()
-        requestAnimationFrame(animate)
-      }
-      requestAnimationFrame(animate)
+    ${play}
     `)
     const stages = [
       ["rest",64], ["keyDown",160], ["keyUp",64], ["stop",64],
