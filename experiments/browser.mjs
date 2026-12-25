@@ -337,7 +337,14 @@ try {
     const probe = 'http://127.0.0.1:1/probe'
     for (const [directive, request] of [
       ['connect-src', 'fetch(url).catch(() => {})'],
-      ['img-src', 'new Image().src = url']
+      ['img-src', 'new Image().src = url'],
+      ['form-action', `
+        const form = document.body.appendChild(document.createElement('form'))
+        form.method = 'post'
+        form.action = url
+        form.target = '_blank'
+        form.submit()
+      `]
     ]) {
       const blocked = await evaluate(`new Promise(resolve => {
         const url = ${JSON.stringify(probe)}
