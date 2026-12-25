@@ -1451,7 +1451,27 @@
       "acceptance": [
         "At 120 Hz dispatch 60 frames over 120 callbacks in Chromium with no paused backlog. Preserve 60 Hz frame and pixel checks."
       ]
+    },
+    "T-026": {
+      "title": "Block outbound fetch in the standalone NES trial",
+      "criteria": [
+        "NFR-004/AC-001"
+      ],
+      "dependencies": [
+        "T-025"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Chromium reports enforced connect-src violation for a loopback fetch while standalone pixels and controls still pass."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-026",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
