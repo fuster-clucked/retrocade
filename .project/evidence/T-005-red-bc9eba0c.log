@@ -1,0 +1,23 @@
+..FF.....
+======================================================================
+FAIL: test_evidence_containment (test_state.StateTests.test_evidence_containment) (target=PosixPath('.project/evidence/T-001-baseline-3d0acded.json'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 89, in test_evidence_containment
+    with self.assertRaisesRegex(ValueError, "outside evidence"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_evidence_containment (test_state.StateTests.test_evidence_containment) (target=PosixPath('.project/evidence/T-001-baseline-3d0acded.log'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 89, in test_evidence_containment
+    with self.assertRaisesRegex(ValueError, "outside evidence"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.693s
+
+FAILED (failures=2)

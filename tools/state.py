@@ -27,8 +27,9 @@ def validate(state):
     records = validator.evolve(schema=schema["$defs"]["EvidenceRecord"])
     for key, task in state["tasks"].items():
         for ref in task["evidence"]:
-            record = parse(Path(ref).read_bytes())
+            record = parse(evidence_file(ref).read_bytes())
             check_schema(records, record)
+            evidence_file(record["output_ref"])
             if record["task"] != key:
                 raise ValueError(f"wrong evidence owner for {ref}")
 
@@ -68,3 +69,12 @@ def validate_graph(state):
                 raise ValueError(f"unknown dependency {dependency}")
         graph.add(key, *task["dependencies"])
     graph.prepare()
+
+
+def evidence_file(ref):
+    path = Path(ref)
+    if not path.resolve().is_relative_to(Path.cwd() / ".project/evidence"):
+        raise ValueError(f"outside evidence directory: {ref}")
+    if not path.is_file():
+        raise ValueError(f"missing evidence file: {ref}")
+    return path
