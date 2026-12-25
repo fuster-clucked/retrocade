@@ -1212,23 +1212,18 @@
       "dependencies": [
         "T-001"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-014-baseline-92d7cc6f.json",
+        ".project/evidence/T-014-red-78cf77fd.json",
+        ".project/evidence/T-014-green-f60c1ac8.json",
+        ".project/evidence/T-014-refactor-4ffc5eb5.json",
+        ".project/evidence/T-014-verify-153af423.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Accept the current decision and reject unknown fields in a stored decision."
       ]
     }
   },
-  "active": {
-    "task": "T-014",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "92d7cc6fcc4fa33711d2feae6fe936fd0bb80670",
-    "evidence": [
-      ".project/evidence/T-014-baseline-92d7cc6f.json",
-      ".project/evidence/T-014-red-78cf77fd.json",
-      ".project/evidence/T-014-green-f60c1ac8.json",
-      ".project/evidence/T-014-refactor-4ffc5eb5.json"
-    ]
-  }
+  "active": null
 }
