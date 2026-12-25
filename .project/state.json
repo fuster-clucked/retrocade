@@ -742,7 +742,9 @@
         },
         "AC-005": {
           "description": "Check evidence consistency and containment",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-005-verify-f9cc8350.json"
+          ]
         }
       }
     }
@@ -1029,21 +1031,15 @@
         ".project/evidence/T-005-red-a5e021aa.json",
         ".project/evidence/T-005-green-56698421.json",
         ".project/evidence/T-005-refactor-2440a828.json",
-        ".project/evidence/T-005-verify-169a3a42.json"
+        ".project/evidence/T-005-verify-169a3a42.json",
+        ".project/evidence/T-005-baseline-8e468092.json",
+        ".project/evidence/T-005-red-7878ae1d.json",
+        ".project/evidence/T-005-green-b7908fe9.json",
+        ".project/evidence/T-005-refactor-2531e3ef.json",
+        ".project/evidence/T-005-verify-f9cc8350.json"
       ],
       "blocker": null
     }
   },
-  "active": {
-    "task": "T-005",
-    "cycle": 7,
-    "phase": "verify",
-    "baseline_revision": "8e46809275986cc5c2ad6109fb445a71813c9f9d",
-    "evidence": [
-      ".project/evidence/T-005-baseline-8e468092.json",
-      ".project/evidence/T-005-red-7878ae1d.json",
-      ".project/evidence/T-005-green-b7908fe9.json",
-      ".project/evidence/T-005-refactor-2531e3ef.json"
-    ]
-  }
+  "active": null
 }
