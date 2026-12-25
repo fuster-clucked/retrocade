@@ -912,21 +912,36 @@
       ],
       "dependencies": [],
       "blocker": null,
-      "evidence": []
+      "evidence": [
+        ".project/evidence/T-001-baseline-3d0acded.json",
+        ".project/evidence/T-001-baseline-15782dcd.json",
+        ".project/evidence/T-001-baseline-81ec2a8b.json",
+        ".project/evidence/T-001-red-be3ae308.json",
+        ".project/evidence/T-001-green-edd39bfc.json",
+        ".project/evidence/T-001-refactor-28817c88.json",
+        ".project/evidence/T-001-verify-26044735.json"
+      ]
+    },
+    "T-002": {
+      "title": "Reject duplicate JSON keys",
+      "criteria": [
+        "GOV-001/AC-002"
+      ],
+      "acceptance": [
+        "Read canonical state and reject repeated keys even inside nested objects before validation"
+      ],
+      "dependencies": [
+        "T-001"
+      ],
+      "evidence": [],
+      "blocker": null
     }
   },
   "active": {
-    "task": "T-001",
+    "task": "T-002",
     "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "81ec2a8b0a79f6e2cb8da7dd9a323dd260cfb9b4",
-    "evidence": [
-      ".project/evidence/T-001-baseline-3d0acded.json",
-      ".project/evidence/T-001-baseline-15782dcd.json",
-      ".project/evidence/T-001-baseline-81ec2a8b.json",
-      ".project/evidence/T-001-red-be3ae308.json",
-      ".project/evidence/T-001-green-edd39bfc.json",
-      ".project/evidence/T-001-refactor-28817c88.json"
-    ]
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
   }
 }
