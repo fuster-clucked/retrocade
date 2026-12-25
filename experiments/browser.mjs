@@ -52,7 +52,11 @@ try {
     const image = ctx.createImageData(256,240)
     const rgba = new Uint32Array(image.data.buffer)
     let updates = 0
-    const nes = new jsnes.NES({onFrame(pixels) {
+    let pairs = 0
+    const nes = new jsnes.NES({sampleRate:48000, onAudioSample(left,right) {
+      if (!Number.isFinite(left) || !Number.isFinite(right)) throw Error("invalid stereo sample")
+      pairs++
+    }, onFrame(pixels) {
       for (let i=0;i<rgba.length;i++) rgba[i] = pixels[i] | 0xff000000
       ctx.putImageData(image,0,0)
       updates++
@@ -66,8 +70,13 @@ try {
     function measureFrames(count) {
       const before = updates
       const start = performance.now()
-      for (let i=0;i<count;i++) nes.frame()
-      return {updates: updates-before, elapsedMs: performance.now()-start}
+      const samples = []
+      for (let i=0;i<count;i++) {
+        pairs = 0
+        nes.frame()
+        samples.push(pairs)
+      }
+      return {samples, updates: updates-before, elapsedMs: performance.now()-start}
     }
     function mismatch(x) {
       for (let i=0;i<8;i++) nes.frame()
@@ -89,7 +98,7 @@ try {
   assert.equal(batch.updates, 300)
   assert(batch.elapsedMs > 0)
   const fps = batch.updates * 1000 / batch.elapsedMs
-  console.log({...batch, fps})
+  console.log({updates:batch.updates, elapsedMs:batch.elapsedMs, fps})
   assert(fps >= 60, "below real-time throughput")
   assert(Array.isArray(batch.samples), "missing stereo counts")
   assert.equal(batch.samples.length, 300)
