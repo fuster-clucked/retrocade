@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-002",
+  "cycle": 1,
+  "phase": "refactor",
+  "revision": "0f4b448dbb198f6e393cae4fe3315dcf69744e53",
+  "method": "command",
+  "check": "Reject duplicate JSON keys",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Remove permissive loading from validator and state tests",
+  "output_ref": ".project/evidence/T-002-refactor-0f4b448d.log",
+  "recorded_at": "2026-12-25T09:46:54.233669+00:00",
+  "execution": {
+    "elapsed_ms": 2102,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "59fdf2f581f6b9c6ae43f247f4a1847507ebd1d6d46dbcecb47144b90594bb6d",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "ba895ce7629c68311ca5e281a2b46f9de446130ae26a50ac6061a9e73b22c632",
+      "tools/state.py": "5a31d9f22f0bcb31f452505e08e5d04e352ecca4909b88f70c53b213f448ca81"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
