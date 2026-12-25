@@ -159,8 +159,7 @@ try {
     console.log("Rust frame gate passed")
     await evaluate(`
       function animate() {
-        if (!canAdvance()) return
-        nes.frame()
+        if (canAdvance()) nes.frame()
         requestAnimationFrame(animate)
       }
       requestAnimationFrame(animate)
