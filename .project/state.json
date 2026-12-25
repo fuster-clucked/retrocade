@@ -1389,7 +1389,27 @@
       "acceptance": [
         "Native callback runs once per running tick and never paused. Chromium scheduled writes must originate in the Wasm frame import and retain exact pixels across pause and resume."
       ]
+    },
+    "T-023": {
+      "title": "Operate standalone NES trial with touch",
+      "criteria": [
+        "FR-016/AC-002"
+      ],
+      "dependencies": [
+        "T-022"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Chromium touch on visible NES A moves diamond and release returns it after eight frames."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-023",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
