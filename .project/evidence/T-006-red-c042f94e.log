@@ -1,0 +1,14 @@
+F............
+======================================================================
+FAIL: test_rebuild_licensed_nrom (test_fixture.DiagnosticTests.test_rebuild_licensed_nrom)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_fixture.py", line 8, in test_rebuild_licensed_nrom
+    self.assertTrue(source.is_file(), "missing NES diagnostic source")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing NES diagnostic source
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.143s
+
+FAILED (failures=1)
