@@ -61,7 +61,8 @@ try {
       ctx.putImageData(image,0,0)
       updates++
     }})
-    nes.loadROM(atob('${rom}'))
+    const cartridge = atob('${rom}')
+    nes.loadROM(cartridge)
     function compareReplay() {
       const button = jsnes.Controller.BUTTON_A
       nes.buttonDown(1,button)
@@ -69,7 +70,7 @@ try {
       const snapshot = JSON.stringify(nes.toJSON())
       let output
       const restored = new jsnes.NES({sampleRate:48000, onFrame(pixels) { output = pixels }})
-      restored.loadROM(atob('${rom}'))
+      restored.loadROM(cartridge)
       restored.fromJSON(JSON.parse(snapshot))
       restored.buttonDown(1,button)
       let matched = 0, held = false

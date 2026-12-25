@@ -38,3 +38,15 @@ pairs per frame. A 1% margin (792–808 inclusive) accommodates NTSC timing
 near 60.1 fps and integer sample boundaries while detecting a missed
 frame even if later callbacks compensate. Silence passes this check.
 No samples reach an audio device, so playback continuity remains untested.
+
+After timing, the trial holds A for eight frames and serializes the engine
+through JSON. A fresh instance loads the same ROM and restores that snapshot.
+The trial reapplies A, then compares every RGB pixel with the uninterrupted
+instance for eight held frames and eight released frames. Each stage uses
+the same settling time as the keyboard check. A white diamond pixel at the
+expected position confirms movement at each stage.
+
+The fixture responds directly to input. A matching picture alone cannot
+prove that all hidden state survived. This checks engine API interoperability
+within one page. Application restart, durable storage, audio restoration and
+compatibility checks remain outside this experiment.
