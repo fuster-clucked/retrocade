@@ -73,3 +73,18 @@ class StateTests(unittest.TestCase):
 
             with patch.object(Path, "read_bytes", read), self.assertRaisesRegex(ValueError, "unexpected|elapsed_ms|bad"):
                 validate(state)
+
+    def test_evidence_containment(self):
+        from unittest.mock import patch
+
+        state = parse(Path(".project/state.json").read_bytes())
+        record = Path(state["tasks"]["T-001"]["evidence"][0])
+        output = Path(parse(record.read_bytes())["output_ref"])
+        original = Path.resolve
+        for target in (record, output):
+            def resolve(path, **kwargs):
+                return original(Path("SPEC.md") if path == target else path, **kwargs)
+
+            with self.subTest(target=target), patch.object(Path, "resolve", resolve):
+                with self.assertRaisesRegex(ValueError, "outside evidence"):
+                    validate(state)
