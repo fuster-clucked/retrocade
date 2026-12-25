@@ -1232,24 +1232,19 @@
       "dependencies": [
         "T-013"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-015-baseline-ea1eb824.json",
+        ".project/evidence/T-015-baseline-b503c8e2.json",
+        ".project/evidence/T-015-red-e1a80760.json",
+        ".project/evidence/T-015-green-9df38868.json",
+        ".project/evidence/T-015-refactor-475f59ee.json",
+        ".project/evidence/T-015-verify-78cec1ca.json"
+      ],
       "blocker": null,
       "acceptance": [
         "After Z moves the diamond, blur without keyup returns all canvas pixels to rest within eight frames."
       ]
     }
   },
-  "active": {
-    "task": "T-015",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "b503c8e25fbcfc6da1aca6c78edbcfcbe4e0be9d",
-    "evidence": [
-      ".project/evidence/T-015-baseline-ea1eb824.json",
-      ".project/evidence/T-015-baseline-b503c8e2.json",
-      ".project/evidence/T-015-red-e1a80760.json",
-      ".project/evidence/T-015-green-9df38868.json",
-      ".project/evidence/T-015-refactor-475f59ee.json"
-    ]
-  }
+  "active": null
 }
