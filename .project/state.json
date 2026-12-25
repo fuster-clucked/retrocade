@@ -1532,7 +1532,27 @@
       "acceptance": [
         "Reject mismatched decision IDs including duplicate IDs under different filenames and accept matching IDs."
       ]
+    },
+    "T-030": {
+      "title": "Trial standard gamepad input alongside the NES keyboard adapter",
+      "criteria": [
+        "FR-006/AC-001"
+      ],
+      "dependencies": [
+        "T-029"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Simulated standard button zero moves the diamond. Release and disconnect return it unless Z remains held. Ignore nonstandard mapping."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-030",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
