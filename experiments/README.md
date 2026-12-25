@@ -122,3 +122,9 @@ the injected engine.frame function once while running and skips it while
 paused. The harness counts calls at the Wasm import boundary over the same
 eight callbacks used for canvas checks. The unpaced benchmark and replay
 still step JSNES directly, so their rates exclude this dispatch path.
+
+Hold the NES A button beside Pause to move the diamond without a keyboard.
+The standalone test enables Chromium touch emulation and sends a touch at
+the button center. It checks all pixels after eight callbacks each for
+press, release, a second press and cancellation. This covers one contact
+at a time. Simultaneous inputs and physical mobile devices remain untested.
