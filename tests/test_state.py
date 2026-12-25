@@ -52,3 +52,9 @@ class StateTests(unittest.TestCase):
         state["active"] = dict(task="T-999", cycle=1, phase="baseline",
                                baseline_revision=None, evidence=[])
         rejects(state, "active")
+
+    def test_evidence_owner(self):
+        state = parse(Path(".project/state.json").read_bytes())
+        state["tasks"]["T-001"]["evidence"] = state["tasks"]["T-002"]["evidence"]
+        with self.assertRaisesRegex(ValueError, "owner"):
+            validate(state)
