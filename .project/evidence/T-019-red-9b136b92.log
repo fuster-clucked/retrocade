@@ -1,0 +1,46 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 2.521s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 2 tests
+test frames_only_while_running ... ok
+test only_z_controls_a ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1225/112035.700722:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+Rust frame gate passed
+animation rest 11111111
+animation keyDown 11111111
+animation keyUp 11111111
+animation stop 00000000
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: visible session control
++ actual - expected
+
++ undefined
+- 'Pause'
+
+    at file:///workspaces/retrocade/experiments/browser.mjs:206:16
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 'Pause',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

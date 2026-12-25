@@ -1325,10 +1325,11 @@
   "active": {
     "task": "T-019",
     "cycle": 1,
-    "phase": "red",
+    "phase": "green",
     "baseline_revision": "c3afc0670aa7b36eefa479f914396f206509aefb",
     "evidence": [
-      ".project/evidence/T-019-baseline-c3afc067.json"
+      ".project/evidence/T-019-baseline-c3afc067.json",
+      ".project/evidence/T-019-red-9b136b92.json"
     ]
   }
 }

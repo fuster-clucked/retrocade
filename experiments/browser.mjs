@@ -159,6 +159,12 @@ try {
     assert.equal(await evaluate("updates"), before + 2)
     console.log("Rust frame gate passed")
     await evaluate(`
+      const control = document.body.appendChild(document.createElement("button"))
+      control.textContent = "Pause"
+      control.onclick = () => {
+        set_running(!running())
+        control.textContent = running() ? "Pause" : "Resume"
+      }
       function animate() {
         if (canAdvance()) nes.frame()
         requestAnimationFrame(animate)
