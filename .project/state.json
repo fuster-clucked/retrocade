@@ -962,8 +962,10 @@
   "active": {
     "task": "T-003",
     "cycle": 1,
-    "phase": "baseline",
-    "baseline_revision": null,
-    "evidence": []
+    "phase": "red",
+    "baseline_revision": "6e275ae98d0764fc990cf37eb4abf553d1f2e766",
+    "evidence": [
+      ".project/evidence/T-003-baseline-6e275ae9.json"
+    ]
   }
 }
