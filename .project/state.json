@@ -1306,7 +1306,27 @@
       "acceptance": [
         "Display Z for NES A within the viewport through rest, press, release, pause and resume."
       ]
+    },
+    "T-019": {
+      "title": "Operate the Rust frame gate with a visible button",
+      "criteria": [
+        "VR-003/AC-001"
+      ],
+      "dependencies": [
+        "T-018"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Click Pause and Resume in Chromium and check labels, pixels and zero then one write per callback over eight callbacks each."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-019",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
