@@ -140,6 +140,15 @@ try {
     assert.equal(await evaluate("mapInput === map_key"), true, "keyboard must use Rust export")
     assert.deepEqual(await evaluate("[map_key(90,1),map_key(90,0),map_key(88,1),map_key(88,0)]"), [1,0,-1,-1])
   }
+  if (process.argv[2]) {
+    assert.deepEqual(await evaluate(`[
+      measureFrames(1).updates,
+      (set_running(true), measureFrames(1).updates),
+      (set_running(false), measureFrames(2).updates),
+      (set_running(true), measureFrames(1).updates)
+    ]`), [0,1,0,1])
+    console.log("Rust frame gate passed")
+  }
   const batch = await evaluate("measureFrames(300)")
   assert(batch, "missing timed frame batch")
   assert.equal(batch.updates, 300)

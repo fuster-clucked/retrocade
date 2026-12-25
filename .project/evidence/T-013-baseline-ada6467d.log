@@ -1,0 +1,22 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 1.692s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 1 test
+test only_z_controls_a ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1225/105246.658720:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+{ updates: 300, elapsedMs: 457.70000000018626, fps: 655.4511688876511 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }

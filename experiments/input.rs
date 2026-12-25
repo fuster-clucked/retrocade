@@ -10,3 +10,14 @@ fn only_z_controls_a() {
 pub extern "C" fn map_key(code: u8, pressed: bool) -> i32 {
     if code == b'Z' { i32::from(pressed) } else { -1 }
 }
+
+#[test]
+fn frames_only_while_running() {
+    assert!(!running());
+    set_running(true);
+    assert!(running());
+    set_running(false);
+    assert!(!running());
+    set_running(true);
+    assert!(running());
+}
