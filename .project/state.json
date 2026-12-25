@@ -1191,24 +1191,19 @@
       "dependencies": [
         "T-012"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-013-baseline-3e54c0ca.json",
+        ".project/evidence/T-013-baseline-ada6467d.json",
+        ".project/evidence/T-013-red-6cfc25db.json",
+        ".project/evidence/T-013-green-25e89c2b.json",
+        ".project/evidence/T-013-refactor-54375417.json",
+        ".project/evidence/T-013-verify-b8c640e4.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Native and Wasm permit frames only between start and stop. Chromium must halt canvas updates while stopped and resume on restart."
       ]
     }
   },
-  "active": {
-    "task": "T-013",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "ada6467d42243b724d660780ac9c05c8e14bdeb0",
-    "evidence": [
-      ".project/evidence/T-013-baseline-3e54c0ca.json",
-      ".project/evidence/T-013-baseline-ada6467d.json",
-      ".project/evidence/T-013-red-6cfc25db.json",
-      ".project/evidence/T-013-green-25e89c2b.json",
-      ".project/evidence/T-013-refactor-54375417.json"
-    ]
-  }
+  "active": null
 }
