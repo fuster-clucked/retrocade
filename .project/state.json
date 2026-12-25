@@ -1501,23 +1501,18 @@
       "dependencies": [
         "T-027"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-028-baseline-05e730d6.json",
+        ".project/evidence/T-028-red-ea369de8.json",
+        ".project/evidence/T-028-green-25e7f5f9.json",
+        ".project/evidence/T-028-refactor-077f4c2a.json",
+        ".project/evidence/T-028-verify-bab78154.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Chromium reports enforced form-action violation for a loopback form while standalone pixels and controls still pass."
       ]
     }
   },
-  "active": {
-    "task": "T-028",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "05e730d6b9b29fbe49283749d34809b7ee049338",
-    "evidence": [
-      ".project/evidence/T-028-baseline-05e730d6.json",
-      ".project/evidence/T-028-red-ea369de8.json",
-      ".project/evidence/T-028-green-25e7f5f9.json",
-      ".project/evidence/T-028-refactor-077f4c2a.json"
-    ]
-  }
+  "active": null
 }
