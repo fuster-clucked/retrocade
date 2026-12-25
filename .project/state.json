@@ -1419,23 +1419,18 @@
       "dependencies": [
         "T-023"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-024-baseline-c344bf60.json",
+        ".project/evidence/T-024-red-ebd057f4.json",
+        ".project/evidence/T-024-green-419b849e.json",
+        ".project/evidence/T-024-refactor-456a2ede.json",
+        ".project/evidence/T-024-verify-f2d3c769.json"
+      ],
       "blocker": null,
       "acceptance": [
         "In Chromium overlap Z and touch in both orders. All pixels match held after first release and rest after last release over eight callbacks."
       ]
     }
   },
-  "active": {
-    "task": "T-024",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "c344bf60a7919b73b0e2210d95e743640131df8e",
-    "evidence": [
-      ".project/evidence/T-024-baseline-c344bf60.json",
-      ".project/evidence/T-024-red-ebd057f4.json",
-      ".project/evidence/T-024-green-419b849e.json",
-      ".project/evidence/T-024-refactor-456a2ede.json"
-    ]
-  }
+  "active": null
 }
