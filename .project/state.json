@@ -1430,7 +1430,27 @@
       "acceptance": [
         "In Chromium overlap Z and touch in both orders. All pixels match held after first release and rest after last release over eight callbacks."
       ]
+    },
+    "T-025": {
+      "title": "Pace the NES trial on high refresh displays",
+      "criteria": [
+        "NFR-001/AC-001"
+      ],
+      "dependencies": [
+        "T-024"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "At 120 Hz dispatch 60 frames over 120 callbacks in Chromium with no paused backlog. Preserve 60 Hz frame and pixel checks."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-025",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
