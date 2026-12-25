@@ -127,3 +127,13 @@ class StateTests(unittest.TestCase):
             invalid = dict(state, active={**state["active"], field: value})
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "checkpoint"):
                 validate(invalid)
+
+    def test_claim_requires_relevant_verification(self):
+        state = parse(Path(".project/state.json").read_bytes())
+        evidence = state["requirements"]["GOV-001"]["criteria"]["AC-002"]["evidence"]
+        for ref in (state["tasks"]["T-002"]["evidence"][2],
+                    state["tasks"]["T-003"]["evidence"][-1],
+                    ".project/evidence/absent.json"):
+            evidence[:] = [ref]
+            with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "verification"):
+                validate(state)
