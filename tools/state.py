@@ -33,6 +33,10 @@ def validate(state):
         active = state["active"]
         if active and active["task"] == key:
             validate_history(key, active["evidence"], records, completed, active)
+    validate_claims(state, verified)
+
+
+def validate_claims(state, verified):
     for name, requirement in state["requirements"].items():
         for code, criterion in requirement["criteria"].items():
             for ref in criterion["evidence"]:
