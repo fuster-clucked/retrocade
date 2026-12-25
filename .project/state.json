@@ -724,7 +724,9 @@
         },
         "AC-002": {
           "description": "Reject duplicate keys",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-002-verify-a23adad2.json"
+          ]
         },
         "AC-003": {
           "description": "Detect authority drift",
@@ -933,20 +935,35 @@
       "dependencies": [
         "T-001"
       ],
+      "evidence": [
+        ".project/evidence/T-002-baseline-e102c3c6.json",
+        ".project/evidence/T-002-red-b4e19002.json",
+        ".project/evidence/T-002-green-179bbb90.json",
+        ".project/evidence/T-002-refactor-0f4b448d.json",
+        ".project/evidence/T-002-verify-a23adad2.json"
+      ],
+      "blocker": null
+    },
+    "T-003": {
+      "title": "Check exact authoritative revisions",
+      "criteria": [
+        "GOV-001/AC-003"
+      ],
+      "acceptance": [
+        "Reject each stale SHA-256 even when well formed"
+      ],
+      "dependencies": [
+        "T-001"
+      ],
       "evidence": [],
       "blocker": null
     }
   },
   "active": {
-    "task": "T-002",
+    "task": "T-003",
     "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "e102c3c63fa1772d37da6db3cebbe938e257584e",
-    "evidence": [
-      ".project/evidence/T-002-baseline-e102c3c6.json",
-      ".project/evidence/T-002-red-b4e19002.json",
-      ".project/evidence/T-002-green-179bbb90.json",
-      ".project/evidence/T-002-refactor-0f4b448d.json"
-    ]
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
   }
 }
