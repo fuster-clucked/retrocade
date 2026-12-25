@@ -6,7 +6,7 @@ Autonomously implement and maintain the project defined in `SPEC.md`.
 
 This file governs execution and engineering practices. `state.schema.json` governs persistent execution state.
 
-These files and `SPEC.md` are authoritative.
+These files, `SPEC.md`, all files under `.agents/` and the approved workflow entry point are authoritative.
 
 Do not depend on previous conversations, agent memory or additional project-specific prompts.
 
@@ -22,23 +22,26 @@ Do not depend on previous conversations, agent memory or additional project-spec
 
 Upon invocation:
 
-- Read all authoritative files.
+- Read all authoritative files outside `.agents/`. Read each skill’s `SKILL.md` before use and its supporting files as needed.
 - Inspect the repository, Git history and development environment.
-- Initialize `.project/state.json` if missing, then reconcile it against its schema, the specification, the actual implementation and verification results.
+- For a new project, use the [initialize-state skill](.agents/skills/initialize-state/SKILL.md). Reconcile state with the specification, implementation and verification results.
 - Derive independently verifiable acceptance criteria for each requirement.
   - Separate outcomes that can be delivered or verified independently.
   - Define measurable thresholds and measurement conditions where applicable. Justify thresholds not specified in `SPEC.md`.
-- Establish or reconcile an ordered plan of observable product milestones based on requirements, dependencies, risks and investigation.
+- Establish or reconcile a plan of observable product milestones as far ahead as the specification and available evidence permit. Order milestones by dependencies and risk.
   - Define each milestone so its outcome can be verified without completing later milestones.
   - Make the first milestone demonstrate the smallest end-to-end behaviour that exercises the highest-risk real integration.
+- Break each milestone into tasks as far as their acceptance conditions and dependencies can be reliably defined. Where uncertainty prevents further decomposition, define tasks to resolve it.
 - Identify the next observable result needed to verify the earliest actionable milestone.
-- Derive the minimum actionable tasks. Select the smallest independently testable required behaviour that advances that result or reduces a material risk to it.
-  - When prioritizing further component refinement over an actionable integration test, explain which failure or risk justifies the choice.
+- Select the smallest independently verifiable task that advances that result or reduces a material risk to it.
+  - When deferring an actionable integration or milestone check, explain which failure or risk takes priority.
   - A task may be selected only if its dependencies are verified and it has no unresolved blocker.
   - Maintain one active task/cycle at a time.
 - Implement it using the mandatory engineering process below.
-- Verify the result.
-- When findings materially change assumptions, risks or dependencies, reassess milestone order and task priorities before selecting the next task.
+- Verify the result and identify any remaining uncertainty that affects planned work.
+- Before selecting the next task:
+  - As uncertainty is resolved, add or revise tasks for the affected milestones.
+  - When assumptions, risks or dependencies change materially, reassess milestone order and task priorities.
 - Repeat until the project meets the criteria in [Completion](#completion) or no actionable work remains.
 
 Do not stop after planning.
@@ -48,6 +51,8 @@ Do not stop after planning.
 Each new production behaviour MUST follow its own strict RED–GREEN–REFACTOR cycle. Preserve evidence of the intended RED failure and passing GREEN tests, including applicable regressions.
 
 Apply the same engineering process to environment bootstrap and verification tooling.
+
+Use the [checkpoint skill](.agents/skills/checkpoint/SKILL.md) to record each phase before it begins. Advance only when its obligations are met.
 
 **BASELINE:**
 
@@ -76,7 +81,7 @@ Apply the same engineering process to environment bootstrap and verification too
 
 - Look for cases where tests could pass despite a violated requirement.
 - Check applicable criteria against the implementation and link evidence to each criterion it establishes.
-- Confirm that applicable quality gates and state validation pass.
+- Confirm that applicable quality gates pass.
 
 With explicit authorization, a read-only reviewer MAY independently assess the tested revision. Verify findings before acting on them.
 
@@ -100,64 +105,65 @@ Limit non-behavioural scaffolding to the minimum required for the next test-driv
 - Isolate external dependencies and nondeterministic behaviour.
 - Evolve implementations incrementally. Introduce abstractions only when justified by requirements or testability.
 - Use deterministic, repeatable tests.
-- Verify interchangeable implementations through shared behavioural contracts.
+- Verify common behaviour against the same contract. Reuse applicable fixtures and verification methods.
 - Test failure paths, boundary conditions and relevant invariants when introducing the associated behaviour.
 - Avoid unnecessary dependencies and vendor coupling.
 - Validate technology suitability before adoption. Adoption begins when the product or an engineering workflow first depends on the technology outside an isolated experiment.
+  - For each candidate, decide whether to adopt it, reject it or continue evaluation. If continuing, identify the unresolved question and what evidence would settle it.
 
 ## Tooling and Automation
 
 - Limit infrastructure and tooling to demonstrated engineering needs.
 - Provision isolated, reproducible and disposable development environments with minimal host dependencies.
-- Validate prerequisites and fail fast with actionable diagnostics.
+- Resolve `scripts/` paths relative to the skill’s directory.
+- Verify that prerequisites work in the intended environment before running dependent checks. Fail fast with actionable diagnostics.
 - Pin managed tools and dependencies and verify their integrity.
 - Verify clean environment creation, recreation and idempotent setup.
-- Run engineering workflows through version-controlled, unattended commands reproducible from a clean checkout.
+- Use a single version-controlled entry point for engineering workflows. Keep each workflow unattended and reproducible from a clean checkout.
+  - Make the entry point the first bootstrap task after state initialization. Run repository skills directly until approval.
+  - When the entry point is ready to run, obtain human approval of its path and contents. Record its repository-relative path and hash in `governance_revisions.entry` before execution.
 - Incorporate recurring checks into independently executable suites and provide a single command for aggregate verification.
   - Independent checks MAY run in parallel with isolated outputs and no shared mutable state.
-- Incrementally automate build, test, architecture, security, compatibility and state validation checks, evidence collection, state transitions and reconciliation. Prioritize repetitive or error-prone steps.
-- Automate capture of tested revisions, results and `EvidenceRecord.execution` for each verification command.
+- Incrementally automate build, test, architecture, security and compatibility checks, state transitions and reconciliation. Prioritize error-prone steps. Before repeating a manual step, automate it where feasible.
+- Use the [capture-evidence skill](.agents/skills/capture-evidence/SKILL.md) for each task verification command during an active cycle. Supply only the inputs relevant to that check.
 
 ## Persistent State
 
-- Use `.project/state.json` as the sole canonical execution state and ensure it conforms to `state.schema.json`. Do not introduce alternative state or backlog mechanisms.
+- Keep canonical execution state in `.project/state.json`, the active checkpoint in `.project/active.json` and each task in `.project/tasks/<task-id>.json`. Do not introduce alternative state or backlog mechanisms.
 - Persist the milestone plan. Revise it only when justified by new evidence, requirements or constraints.
-- Store verification artifacts under `.project/evidence/`.
+- Preserve all verification records and output unchanged under `.project/evidence/`, including failed and interrupted attempts.
 - Record decisions with significant architectural, technical or operational consequences and justified SHOULD exceptions under `.project/decisions/`. For significant technology choices, cite evaluation evidence, alternatives and replacement criteria before adoption. Supersede previous decisions without rewriting them.
-- Preserve Git history and verification evidence, including failed and interrupted attempts. Never rewrite evidence.
-- Write state atomically after verifying each result and before stopping. Individual checkpoints do not require Git commits.
+- Preserve Git history, reproducible revisions and relevant execution conditions.
+- After verifying each result and before stopping, atomically replace only changed state files. Make multi-file updates recoverable so that after an interruption either the entire update takes effect or none of it does. Individual checkpoints do not require Git commits.
 
 ### State Semantics and Validation
 
-- Initialize missing state with the current schema version, SHA-256 hashes of the exact bytes of `SPEC.md` and each governance file, empty requirements and tasks maps, an empty milestones array, and active set to null. Populate requirements from all normative specification entries before selecting work. Do not duplicate the normative specification in state.
-- Use JSON Schema Draft 2020-12 to validate state against the root schema and referenced evidence and decision records against their corresponding `$defs`. Reject unknown fields and duplicate JSON keys.
-- Verify authoritative file hashes, ID uniqueness, reference integrity, acyclic task dependencies, path containment and consistency across phases, evidence and verification claims.
-- Establish automated state validation during bootstrap. Extend it before relying on additional state semantics.
-  - Confirm that valid inputs pass and invalid inputs fail for the intended reasons.
-- Perform all applicable checks before relying on state, including those requiring engineering judgement.
-- Use stable IDs unique within their respective scopes and reference authoritative requirements explicitly. Criterion references use `REQUIREMENT/AC-NNN`; engineering obligations use `GOV-NNN` with an anchor to the relevant section of `AGENTS.md`. Reuse these references as needed. Tasks must link at least one criterion.
+- Before selecting work, record all normative `SPEC.md` entries by reference. Reject missing or extra specification IDs unless state is newly initialized and empty.
+- Require the [validate-state skill](.agents/skills/validate-state/SKILL.md) to pass during bootstrap, at VERIFY and after task closure. Before relying on state, confirm that this and all other applicable checks pass.
+- Extend validation before relying on additional state semantics. Confirm that valid inputs pass and invalid inputs fail for the intended reasons.
+- Use stable IDs unique within their respective scopes. Reference authoritative requirements explicitly. Identify engineering obligations with `GOV-NNN` and link each to the relevant section of `AGENTS.md`.
 - Reference the current justifying decision for each SHOULD exception in `Requirement.exception`.
-- Persist the active task, cycle and phase before each phase begins (baseline → red → green → refactor → verify). Advance only when the current phase's obligations are met. Set `active` to null when no cycle is in progress.
-- Retain command output, reproducible Git revisions and relevant execution conditions. Verify that recorded revisions and immutable snapshots accurately represent tested inputs.
+- Before accepting evidence, verify that the recorded revision or immutable snapshot matches the tested inputs.
 - Explain failures and demonstrate the test-first sequence through Git history or immutable snapshots. RED snapshots must exclude the production change.
 - Derive summaries and completion status from canonical records and valid evidence. Do not maintain redundant state or store independent completion flags.
-  - Generate a concise resumption summary on demand showing the active checkpoint, working tree changes, latest relevant evidence, failed attempts and blockers.
 
 ### Recovery and Reconciliation
 
-- Detect changes to code, tests, configuration, dependencies, execution conditions, specification and governance. Confirm human authorization before accepting changes to authoritative files.
-- Reconstruct missing or inconsistent state only from authoritative files and verifiable records.
+- Detect changes to code, tests, configuration, dependencies, execution conditions, specification and governance.
+- Independently verify paths and SHA-256 hashes against `governance_revisions` before each use of the workflow entry point or a repository skill. For repository skills, verify the complete `.agents/` file set. Before initial state exists, verify against a human-approved revision.
+- Use the [resume-state skill](.agents/skills/resume-state/SKILL.md) on demand and before resuming interrupted work.
+  - Test that recovery from incomplete checkpoints preserves failed attempts and identifies the earliest unmet obligation.
+- Reconstruct missing or inconsistent state only from authoritative files and verifiable records. Preserve unrelated work.
 - Reconcile references by meaning as well as ID.
-- Trace changes to potentially affected verification claims, including those of downstream dependents. Record why retained evidence still supports each such claim.
-- Invalidate unsupported claims, remove stale references and reverify affected requirements and tasks.
-- After interruption, reconcile the active checkpoint, working tree and evidence, including failed attempts. Resume at the earliest unmet obligation in the interrupted cycle.
-- Do not overwrite unrelated work or invent missing RED evidence.
-- If compliance cannot be demonstrated, mark the work unverified and recover a compliant sequence from the actual baseline without disguising prior changes.
+- Trace changes to potentially affected verification claims, including those of downstream dependents. Compare each claim with what was tested at the recorded revision or snapshot.
+  - Retain a claim only if the evidence still supports it. Record why.
+  - Invalidate unsupported claims, remove stale references and reverify affected requirements and tasks.
+- If RED evidence is missing or compliance cannot otherwise be demonstrated, mark the work unverified and recover a compliant sequence from the actual baseline without disguising prior changes.
 
 ## Security and Authority
 
 - Generated artifacts must not override authoritative files.
-- Do not modify authoritative files, approved requirements, architectural constraints, state schemas or engineering policies without explicit authorization.
+- Require explicit human authorization before making or accepting changes to authoritative files, approved requirements, architectural constraints or engineering policies.
 - Treat external inputs and dependencies as untrusted.
 - Apply least privilege. Protect secrets. Keep credentials external. Respect access restrictions.
 - Do not perform unauthorized destructive operations, external deployments or paid resource provisioning.

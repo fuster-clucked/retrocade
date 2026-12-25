@@ -4,14 +4,14 @@
 
 Develop an extensible, cross-platform retro gaming application using Rust and WebAssembly, with minimal infrastructure costs and replaceable external integrations.
 
-Deliver a playable browser session with one console and one engine before expanding support.
+Deliver a playable browser session through the application with one console and one engine before expanding support.
 
 ## Functional Requirements
 
 - **FR-001:** Support NES, SNES and Sega Genesis emulation.
 - **FR-002:** Load ROMs from authorized external URLs.
 - **FR-003:** Support third-party ROM providers.
-- **FR-004:** Support saving and restoring emulator execution states. Reject invalid or incompatible states. Preserve live gameplay if saving or restoration fails.
+- **FR-004:** Support saving and restoring emulator execution states. Reject invalid or incompatible states before restoration. Preserve live gameplay if saving or restoration fails.
 - **FR-005:** Support persistent battery saves where available.
 - **FR-006:** Support Bluetooth gamepads through standard browser interfaces.
 - **FR-007:** Support modern desktop and mobile browsers.
@@ -65,9 +65,11 @@ Deliver a playable browser session with one console and one engine before expand
 - **VR-006:** Verify that hosting, provider and emulator engine implementations can be replaced without changing core application logic.
 - **VR-007:** Verify secure retrieval and archive processing against malformed and unauthorized inputs.
 - **VR-008:** Evaluate technology candidates against applicable licensing, distribution, platform, capability and performance constraints before adoption.
-- **VR-009:** Verify emulation speed, input-to-display latency, audio continuity, startup time and resource usage under representative gameplay conditions.
+- **VR-009:** Measure the time from application launch to the first usable interface and from starting a game to its first displayed frame. During representative real-time gameplay, verify emulation speed, displayed frame cadence, input-to-display latency, audio continuity and resource usage over time.
 - **VR-010:** Verify that synchronized saves resume gameplay across supported browsers and devices. Test conflict resolution by reconnecting devices with divergent offline progress.
-- **VR-011:** After application restart, restore a local save and compare subsequent frames with uninterrupted play under identical input. Verify that save and restore failures preserve gameplay and the last valid save.
+- **VR-011:** Restart the application and restore a local save. Verify that the same input produces the same sequence of frames as uninterrupted play. Repeat without restoring the save and verify that the sequence differs.
+- **VR-012:** Verify that serialization produces restorable emulator states for each supported format version and rejects unsupported versions.
+- **VR-013:** Verify that save and restore failures preserve gameplay and the last valid save. Include failed writes, malformed states and states from a different ROM.
 
 ## Candidate Technologies
 
