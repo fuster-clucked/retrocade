@@ -31,3 +31,10 @@ one nominal NTSC frame per 16.7 ms on average. Five seconds of emulated
 time amortizes timer rounding while keeping the smoke test short.
 This measures throughput on the current host. It excludes audio output,
 display pacing and application overhead. The diagnostic is a light load.
+
+The timed run also counts finite stereo pairs from the engine callback
+within each frame. At 48,000 Hz and nominal 60 fps the target is 800
+pairs per frame. A 1% margin (792–808 inclusive) accommodates NTSC timing
+near 60.1 fps and integer sample boundaries while detecting a missed
+frame even if later callbacks compensate. Silence passes this check.
+No samples reach an audio device, so playback continuity remains untested.
