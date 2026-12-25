@@ -104,6 +104,10 @@ try {
   assert.equal(batch.samples.length, 300)
   console.log("stereo pairs per frame", Math.min(...batch.samples), Math.max(...batch.samples))
   assert(batch.samples.every(n => n >= 792 && n <= 808))
+  const replay = await evaluate("typeof compareReplay === 'function' ? compareReplay() : null")
+  assert(replay, "missing replay")
+  assert.deepEqual(replay, {matched:16, held:true, released:true})
+  console.log("fresh engine replay", replay)
 } finally {
   clearTimeout(watchdog)
   browser.kill()
