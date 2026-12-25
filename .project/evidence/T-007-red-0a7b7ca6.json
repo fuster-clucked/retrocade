@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task": "T-007",
+  "cycle": 1,
+  "phase": "red",
+  "revision": "0a7b7ca663861092ab1c7b97204b2325d5b0bace",
+  "method": "command",
+  "check": "Validate diagnostic input oracle in isolation",
+  "command": "python3 -B -m unittest discover -s tests && python3 fixtures/controller.py | node .project/evidence/controller-trial.txt /tmp/jsnes.cjs",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "Released A should show white at pixel 28739. Earlier exploratory Node extraction attempts blocked by sandbox. Use verified JSNES dist file from shell.",
+  "output_ref": ".project/evidence/T-007-red-0a7b7ca6.log",
+  "recorded_at": "2026-12-25T10:00:55.253016+00:00",
+  "execution": {
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "5b4b8066021e579e40b4db68a124d9317ed1053a64e285a4843698f60151fbb6",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "fixtures/controller.py": "bc747c3ac32c76b5f5a6749316653244c3a339e4cad063cc95dd04b92a49cbac",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_fixture.py": "605ba1b3d82f868f96bf8dac7d9cea0e137ac28331b0074d2ed82e2a725eb6ce",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "b5b03288a00dbecbbd7033df7fa7c8120c903881310906968def2e6b6af335b3",
+      "tools/state.py": "609ea999538ff771197141c3cd27cf5c8ac0f8fd468ecee7216c5566e46814fd",
+      ".project/evidence/controller-trial.txt": "c7dd30c6ddc4e96dbfb25dfe6537a19ff6e6d8ee63a16f482d4b7cdde3ed6143",
+      "/tmp/jsnes.cjs": "00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5"
+    },
+    "elapsed_ms": 3520,
+    "tool_versions": {
+      "node": "v24.22.2",
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}

@@ -26,7 +26,7 @@ def image():
     program += bytes.fromhex("""
         2c 02 20 10 fb
         a9 01 8d 16 40 a9 00 8d 16 40
-        ad 16 40 29 01 a2 40 f0 02 a2 a0
+        a2 40 ad 16 40 29 01 f0 02 a2 a0
     """)  # On vblank latch pad 1, read A, select X coordinate.
     program += bytes.fromhex("""
         a9 00 8d 03 20 a9 6f 8d 04 20
