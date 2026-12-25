@@ -1244,7 +1244,27 @@
       "acceptance": [
         "After Z moves the diamond, blur without keyup returns all canvas pixels to rest within eight frames."
       ]
+    },
+    "T-016": {
+      "title": "Trial NES input during animation callbacks",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-015"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Observe one canvas update per animation callback across eight callbacks each at rest, held and released with Rust running, and none while stopped."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-016",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
