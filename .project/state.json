@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "spec_revision": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+  "governance_revisions": {
+    "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee"
+  },
+  "requirements": {
+    "FR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Boot NES diagnostic and control sprite",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Repeat on SNES",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Repeat on Genesis",
+          "evidence": []
+        }
+      }
+    },
+    "FR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Fetch allowed URL and boot matching bytes",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Reject unapproved URL before sending",
+          "evidence": []
+        }
+      }
+    },
+    "FR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Resolve third-party catalog entry into playable content",
+          "evidence": []
+        }
+      }
+    },
+    "FR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Capture running session",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Resume matching frame sequence",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Reject malformed payload",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Reject incompatible metadata",
+          "evidence": []
+        },
+        "AC-005": {
+          "description": "Continue unchanged after capture failure",
+          "evidence": []
+        },
+        "AC-006": {
+          "description": "Continue unchanged after restore failure",
+          "evidence": []
+        }
+      }
+    },
+    "FR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Recover battery RAM after closing and reopening supported title",
+          "evidence": []
+        }
+      }
+    },
+    "FR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Map paired Bluetooth pad buttons to visible actions via browser",
+          "evidence": []
+        }
+      }
+    },
+    "FR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Complete play loop on current desktop Chrome, Firefox and Safari",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Repeat on Android Chrome and iOS Safari",
+          "evidence": []
+        }
+      }
+    },
+    "FR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Recover library after restart",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Recover settings after restart",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Recover saves after restart",
+          "evidence": []
+        }
+      }
+    },
+    "FR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Export portable library, preferences and saves",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Import on clean profile with matching values",
+          "evidence": []
+        }
+      }
+    },
+    "FR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Restart offline and play cached licensed title",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Exclude content lacking offline rights",
+          "evidence": []
+        }
+      }
+    },
+    "FR-011": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Boot approved CORS-blocked title through authorized relay",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Deny unauthenticated relay request",
+          "evidence": []
+        }
+      }
+    },
+    "FR-012": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Select and boot valid archived ROM",
+          "evidence": []
+        }
+      }
+    },
+    "FR-013": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Replicate new save without manual transfer after consent",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Observe zero sync requests before consent and after revocation",
+          "evidence": []
+        }
+      }
+    },
+    "FR-014": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Flag divergent histories on reconnect",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Keep both versions across restarts until explicit choice",
+          "evidence": []
+        }
+      }
+    },
+    "FR-016": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Move sprite with desktop keyboard",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Move sprite with mobile touch",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Read current bindings without leaving session",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Within 2% of console cadence over 10 minutes to limit timing drift",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Press to visible change p95 below 100 ms over 100 presses to bound delay to six 60 Hz frames",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Zero audio underruns after warmup over same run to avoid gaps",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "After five minute warmup over 30 minutes of repeated play final five minute median process memory within 10% of first five to tolerate GC noise",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "No growth in live session handles across 20 restarts to catch leaks",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Compare prior records bytewise after injected operation failures",
+          "evidence": []
+        }
+      }
+    },
+    "NFR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Network trace contains only explicitly authorized destinations and fields across workflows",
+          "evidence": []
+        }
+      }
+    },
+    "AR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Audit Rust implementation of session transitions",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Audit Rust compatibility checks",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Justify each non-Rust boundary by platform necessity",
+          "evidence": []
+        }
+      }
+    },
+    "AR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Run identical session trace natively and in Wasm with identical outputs",
+          "evidence": []
+        }
+      }
+    },
+    "AR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Trace external calls through injected ports to adapters",
+          "evidence": []
+        }
+      }
+    },
+    "AR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Build core without browser, OS, UI or hosting imports",
+          "evidence": []
+        }
+      }
+    },
+    "AR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Resolve catalog IDs without transport",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Transport accepts resolved locations without provider knowledge",
+          "evidence": []
+        }
+      }
+    },
+    "AR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Swap provider",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Swap transport",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Swap engine",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Swap console definition",
+          "evidence": []
+        },
+        "AC-005": {
+          "description": "Swap bindings",
+          "evidence": []
+        },
+        "AC-006": {
+          "description": "Swap input source",
+          "evidence": []
+        },
+        "AC-007": {
+          "description": "Swap storage",
+          "evidence": []
+        },
+        "AC-008": {
+          "description": "Swap sync",
+          "evidence": []
+        },
+        "AC-009": {
+          "description": "Swap remaining external services",
+          "evidence": []
+        }
+      }
+    },
+    "AR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Confine target-specific calls to platform adapters",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Confine host details to deployment adapters",
+          "evidence": []
+        }
+      }
+    },
+    "AR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Reject incompatible contract versions before use",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Discover optional operations before invocation",
+          "evidence": []
+        }
+      }
+    },
+    "AR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Select adapters through configuration in composition root",
+          "evidence": []
+        }
+      }
+    },
+    "AR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Register separately compiled adapter through published interface without core edits",
+          "evidence": []
+        }
+      }
+    },
+    "AR-011": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Reject missing or invalid console, content, engine and format identifiers before engine restore",
+          "evidence": []
+        }
+      }
+    },
+    "AR-012": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Add platform without unrelated changes",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Repeat for console",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Repeat for provider",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Repeat for input hardware",
+          "evidence": []
+        }
+      }
+    },
+    "DR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Serve browser build from public-compatible static server and play",
+          "evidence": []
+        }
+      }
+    },
+    "DR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Start local session with network disabled",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Play with no account",
+          "evidence": []
+        }
+      }
+    },
+    "DR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Demonstrate local workflow with zero recurring fees",
+          "evidence": []
+        }
+      }
+    },
+    "DR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Move build unchanged between hosts",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Inspect traffic for standard protocols",
+          "evidence": []
+        }
+      }
+    },
+    "DR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Block private targets including redirects and rebinding",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Reject arbitrary proxy destinations",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Enforce caller and content permissions",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Enforce time, size and rate limits",
+          "evidence": []
+        }
+      }
+    },
+    "DR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Inventory dedicated services and demonstrate core works without them",
+          "evidence": []
+        }
+      }
+    },
+    "VR-001": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Pass native core suite",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Pass same suite in Wasm",
+          "evidence": []
+        }
+      }
+    },
+    "VR-002": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Trace fixture bytes to redistributable source and license",
+          "evidence": []
+        }
+      }
+    },
+    "VR-003": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "For NES verify real start, stop and restart",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Check NES frame oracle",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Check NES input through application",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Compare NES restored trace",
+          "evidence": []
+        },
+        "AC-005": {
+          "description": "Repeat lifecycle on SNES",
+          "evidence": []
+        },
+        "AC-006": {
+          "description": "Check SNES frames",
+          "evidence": []
+        },
+        "AC-007": {
+          "description": "Check SNES input",
+          "evidence": []
+        },
+        "AC-008": {
+          "description": "Check SNES restore",
+          "evidence": []
+        },
+        "AC-009": {
+          "description": "Repeat lifecycle on Genesis",
+          "evidence": []
+        },
+        "AC-010": {
+          "description": "Check Genesis frames",
+          "evidence": []
+        },
+        "AC-011": {
+          "description": "Check Genesis input",
+          "evidence": []
+        },
+        "AC-012": {
+          "description": "Check Genesis restore",
+          "evidence": []
+        }
+      }
+    },
+    "VR-004": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Compare expected pixels before, during and after press on desktop matrix",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Repeat on mobile matrix",
+          "evidence": []
+        }
+      }
+    },
+    "VR-005": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Record physical Bluetooth model, pairing and visible response separately from simulation",
+          "evidence": []
+        }
+      }
+    },
+    "VR-006": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Change host with unchanged core hash",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Repeat for provider",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Repeat for engine",
+          "evidence": []
+        }
+      }
+    },
+    "VR-007": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Exercise malformed retrieval responses",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Test forbidden requests",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Reject corrupt, traversal and oversized archives",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Reject unauthorized archive members",
+          "evidence": []
+        }
+      }
+    },
+    "VR-008": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Document license and redistribution before adoption",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Check target and capability fit",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Benchmark applicable performance before selection",
+          "evidence": []
+        }
+      }
+    },
+    "VR-009": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Record actual cadence against target",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Record press to frame distribution",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Count audio gaps",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Report cold start to first frame",
+          "evidence": []
+        },
+        "AC-005": {
+          "description": "Sample CPU and memory on representative devices",
+          "evidence": []
+        }
+      }
+    },
+    "VR-010": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Restore replicated progress on different browser and device",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Reconnect divergent offline saves and verify chosen resolution",
+          "evidence": []
+        }
+      }
+    },
+    "VR-011": {
+      "source": "SPEC.md",
+      "criteria": {
+        "AC-001": {
+          "description": "Compare post-restart frame sequence with uninterrupted reference under same inputs",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Inject save failure and verify continued play and previous save",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Repeat with restore failure",
+          "evidence": []
+        }
+      }
+    },
+    "GOV-001": {
+      "source": "AGENTS.md#state-semantics-and-validation",
+      "criteria": {
+        "AC-001": {
+          "description": "Validate canonical records against Draft 2020-12",
+          "evidence": []
+        },
+        "AC-002": {
+          "description": "Reject duplicate keys",
+          "evidence": []
+        },
+        "AC-003": {
+          "description": "Detect authority drift",
+          "evidence": []
+        },
+        "AC-004": {
+          "description": "Reject dangling or cyclic references",
+          "evidence": []
+        },
+        "AC-005": {
+          "description": "Check evidence consistency and containment",
+          "evidence": []
+        }
+      }
+    }
+  },
+  "milestones": [
+    {
+      "id": "M-001",
+      "outcome": "Play a licensed NES diagnostic with keyboard in a browser",
+      "criteria": [
+        "FR-001/AC-001",
+        "FR-016/AC-001",
+        "FR-016/AC-003",
+        "NFR-004/AC-001",
+        "AR-001/AC-001",
+        "AR-001/AC-003",
+        "AR-002/AC-001",
+        "AR-003/AC-001",
+        "AR-004/AC-001",
+        "AR-007/AC-001",
+        "AR-007/AC-002",
+        "VR-001/AC-001",
+        "VR-001/AC-002",
+        "VR-002/AC-001",
+        "VR-003/AC-001",
+        "VR-003/AC-002",
+        "VR-003/AC-003",
+        "VR-004/AC-001",
+        "VR-008/AC-001",
+        "VR-008/AC-002",
+        "VR-008/AC-003",
+        "GOV-001/AC-001",
+        "GOV-001/AC-002",
+        "GOV-001/AC-003",
+        "GOV-001/AC-004",
+        "GOV-001/AC-005"
+      ]
+    },
+    {
+      "id": "M-002",
+      "outcome": "Restore local gameplay after restart and preserve data on failure",
+      "criteria": [
+        "FR-004/AC-001",
+        "FR-004/AC-002",
+        "FR-004/AC-003",
+        "FR-004/AC-004",
+        "FR-004/AC-005",
+        "FR-004/AC-006",
+        "FR-005/AC-001",
+        "FR-008/AC-001",
+        "FR-008/AC-002",
+        "FR-008/AC-003",
+        "FR-009/AC-001",
+        "FR-009/AC-002",
+        "NFR-003/AC-001",
+        "AR-001/AC-002",
+        "AR-011/AC-001",
+        "VR-003/AC-004",
+        "VR-011/AC-001",
+        "VR-011/AC-002",
+        "VR-011/AC-003"
+      ]
+    },
+    {
+      "id": "M-003",
+      "outcome": "Play offline on desktop and mobile with stable audio and controls",
+      "criteria": [
+        "FR-006/AC-001",
+        "FR-007/AC-001",
+        "FR-007/AC-002",
+        "FR-010/AC-001",
+        "FR-010/AC-002",
+        "FR-016/AC-002",
+        "NFR-001/AC-001",
+        "NFR-001/AC-002",
+        "NFR-001/AC-003",
+        "NFR-002/AC-001",
+        "NFR-002/AC-002",
+        "DR-001/AC-001",
+        "DR-002/AC-001",
+        "DR-002/AC-002",
+        "DR-003/AC-001",
+        "DR-004/AC-001",
+        "DR-004/AC-002",
+        "DR-006/AC-001",
+        "VR-004/AC-002",
+        "VR-005/AC-001",
+        "VR-009/AC-001",
+        "VR-009/AC-002",
+        "VR-009/AC-003",
+        "VR-009/AC-004",
+        "VR-009/AC-005"
+      ]
+    },
+    {
+      "id": "M-004",
+      "outcome": "Load authorized third-party URLs and archives securely",
+      "criteria": [
+        "FR-002/AC-001",
+        "FR-002/AC-002",
+        "FR-003/AC-001",
+        "FR-011/AC-001",
+        "FR-011/AC-002",
+        "FR-012/AC-001",
+        "AR-005/AC-001",
+        "AR-005/AC-002",
+        "DR-005/AC-001",
+        "DR-005/AC-002",
+        "DR-005/AC-003",
+        "DR-005/AC-004",
+        "VR-007/AC-001",
+        "VR-007/AC-002",
+        "VR-007/AC-003",
+        "VR-007/AC-004"
+      ]
+    },
+    {
+      "id": "M-005",
+      "outcome": "Play SNES and Genesis through replaceable integrations",
+      "criteria": [
+        "FR-001/AC-002",
+        "FR-001/AC-003",
+        "AR-006/AC-001",
+        "AR-006/AC-002",
+        "AR-006/AC-003",
+        "AR-006/AC-004",
+        "AR-006/AC-005",
+        "AR-006/AC-006",
+        "AR-006/AC-007",
+        "AR-006/AC-008",
+        "AR-006/AC-009",
+        "AR-008/AC-001",
+        "AR-008/AC-002",
+        "AR-009/AC-001",
+        "AR-010/AC-001",
+        "AR-012/AC-001",
+        "AR-012/AC-002",
+        "AR-012/AC-003",
+        "AR-012/AC-004",
+        "VR-003/AC-005",
+        "VR-003/AC-006",
+        "VR-003/AC-007",
+        "VR-003/AC-008",
+        "VR-003/AC-009",
+        "VR-003/AC-010",
+        "VR-003/AC-011",
+        "VR-003/AC-012",
+        "VR-006/AC-001",
+        "VR-006/AC-002",
+        "VR-006/AC-003"
+      ]
+    },
+    {
+      "id": "M-006",
+      "outcome": "Synchronize opted-in devices and resolve divergent saves",
+      "criteria": [
+        "FR-013/AC-001",
+        "FR-013/AC-002",
+        "FR-014/AC-001",
+        "FR-014/AC-002",
+        "VR-010/AC-001",
+        "VR-010/AC-002"
+      ]
+    }
+  ],
+  "tasks": {
+    "T-001": {
+      "title": "Validate canonical state structure",
+      "criteria": [
+        "GOV-001/AC-001"
+      ],
+      "acceptance": [
+        "Accept initialized state and reject unknown nested keys using root schema"
+      ],
+      "dependencies": [],
+      "blocker": null,
+      "evidence": []
+    }
+  },
+  "active": {
+    "task": "T-001",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
+}

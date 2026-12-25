@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "D-001",
+  "title": "Bootstrap schema checks with host Python and jsonschema",
+  "context": "Rust is absent. A local trial with Python 3.14.2 and jsonschema 4.26.0 accepted initial state with zero errors and rejected an extra key.",
+  "decision": "Use the installed Draft202012Validator for engineering checks only.",
+  "rationale": "This avoids implementing Draft 2020-12 manually or first provisioning a Rust validator. No runtime or browser distribution. A single local validation ran in under two seconds.",
+  "consequences": "Requires host tooling pending isolated setup. Replace if clean provisioning fails or draft support diverges.",
+  "supersedes": []
+}
