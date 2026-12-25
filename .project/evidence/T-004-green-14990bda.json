@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-004",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "14990bdae02de8d31f4c57daf155cfdef3b3d32b",
+  "method": "command",
+  "check": "Validate state reference graph",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Graphlib CycleError derives from ValueError",
+  "output_ref": ".project/evidence/T-004-green-14990bda.log",
+  "recorded_at": "2026-12-25T09:48:08.012250+00:00",
+  "execution": {
+    "elapsed_ms": 2639,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "728c8ed53fb4bcde91669513b7995fac9fddef8db092aa49f045042609c4a605",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "d1d73880f7cd27e54dd8b93f5c15b018157edb57bebe513a09328c359c448bdd",
+      "tools/state.py": "98523307349b5b00190cd2598d7c9bd58704f1808decfbedabcf6e1f4271f8b1"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
