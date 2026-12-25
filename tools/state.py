@@ -19,9 +19,15 @@ def validate(state):
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"revision mismatch for {name}")
     validate_graph(state)
+    records = Draft202012Validator(schema).evolve(schema=schema["$defs"]["EvidenceRecord"])
     for key, task in state["tasks"].items():
         for ref in task["evidence"]:
-            if parse(Path(ref).read_bytes())["task"] != key:
+            record = parse(Path(ref).read_bytes())
+            try:
+                records.validate(record)
+            except ValidationError as error:
+                raise ValueError(error.message) from error
+            if record["task"] != key:
                 raise ValueError(f"wrong evidence owner for {ref}")
 
 

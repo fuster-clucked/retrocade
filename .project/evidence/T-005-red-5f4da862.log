@@ -1,0 +1,14 @@
+....F..
+======================================================================
+FAIL: test_record_schema (test_state.StateTests.test_record_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 74, in test_record_schema
+    with patch.object(Path, "read_bytes", read), self.assertRaisesRegex(ValueError, "unexpected|elapsed_ms|bad"):
+                                                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.864s
+
+FAILED (failures=1)

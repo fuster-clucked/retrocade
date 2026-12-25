@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 2,
+  "phase": "red",
+  "revision": "5f4da862351dc88e2931b40ff754d2670804e79a",
+  "method": "command",
+  "check": "Validate evidence ownership and paths",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 1,
+  "expected_result": "fail",
+  "actual_result": "fail",
+  "detail": "Malformed execution or unknown top-level field ignored",
+  "output_ref": ".project/evidence/T-005-red-5f4da862.log",
+  "recorded_at": "2026-12-25T09:49:16.586786+00:00",
+  "execution": {
+    "elapsed_ms": 2744,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "d11235a7e7268beb206ebc7034fe5dfe8452b1390d697cc3cb16396d22fa2aba",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "35abd480dd49b2c3ee49192cb730d6bffa03d40784d375b6c24950c9fa3a6834",
+      "tools/state.py": "ee8cf22c473ad1ae463b8949060e9e8b5b26352728d9b1e851ea3eca41b01468"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
