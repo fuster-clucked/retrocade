@@ -1368,7 +1368,27 @@
       "acceptance": [
         "Open local HTML without injected session code and match all pixels at rest, Z down and release after eight animation callbacks each in Chromium."
       ]
+    },
+    "T-022": {
+      "title": "Drive scheduled NES frames through a Rust engine port",
+      "criteria": [
+        "AR-003/AC-001"
+      ],
+      "dependencies": [
+        "T-021"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Native callback runs once per running tick and never paused. Chromium scheduled writes must originate in the Wasm frame import and retain exact pixels across pause and resume."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-022",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
