@@ -139,6 +139,6 @@ Slow displays and long stalls can still reduce gameplay speed.
 
 The standalone file sets `default-src 'none'` before loading JSNES. It
 allows inline scripts and styles, data scripts and Wasm compilation.
-Chromium must report enforced connect-src and img-src violations for
-loopback fetch and image probes. Connection failure alone cannot pass.
-These probes do not cover navigation, form submission or other browsers.
+Chromium must report enforced connect-src, img-src and form-action violations for
+loopback fetch, image and empty POST probes. Connection failure alone cannot pass.
+These probes do not cover non-form navigation or other browsers.
