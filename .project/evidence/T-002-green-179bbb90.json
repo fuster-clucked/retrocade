@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-002",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "179bbb90184791126b4b4a81efb4664eb5ef5ae4",
+  "method": "command",
+  "check": "Reject duplicate JSON keys",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Reject identical and conflicting entries at different depths",
+  "output_ref": ".project/evidence/T-002-green-179bbb90.log",
+  "recorded_at": "2026-12-25T09:46:49.729966+00:00",
+  "execution": {
+    "elapsed_ms": 2271,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "9668d0d100df97f612b7e98e697ce05db837f483a20ee3cb8eca1eb49e9c6cee",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "7f3a4e5814b4b269102ad63b5a0fd1b2f1104279a3535ccc576fed26a516c338",
+      "tools/state.py": "51b949260ed8515e9fbedb830e9daee7fcfbf1d777407b45818da46dd57cbc46"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
