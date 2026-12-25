@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task": "T-025",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "10b5ef25b9fc0fc62b6dd860544b49a9f66d5caa",
+  "method": "command",
+  "check": "Pace the NES trial on high refresh displays",
+  "command": "python3 -B -m unittest discover -s tests && python3 fixtures/controller.py | node .project/evidence/controller-trial.txt /tmp/jsnes.cjs && PATH=/tmp/rc-toolchain/bin:$PATH sh experiments/input.sh && python3 fixtures/controller.py | node experiments/browser.mjs",
+  "exit_code": 1,
+  "expected_result": "pass",
+  "actual_result": "fail",
+  "detail": "Recheck trial and governance before timing changes. Previous accepted tasks remain historical trial results.",
+  "output_ref": ".project/evidence/T-025-baseline-10b5ef25.log",
+  "recorded_at": "2026-12-25T11:58:43.756278+00:00",
+  "execution": {
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "5eebf300010ec079269af3934744449257b9d0b87e9c1aca649a25f5978b02cb",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "experiments/README.md": "d09d265686ba3f209b685c8d7e8f43759d70ac32cd1bd20a7d09f34e3f5334fe",
+      "experiments/browser.mjs": "3383b5b7fc30a4c92b1e1d2ba2e8b99be40fe1d3d5928e647309789166432608",
+      "experiments/input.rs": "3231515557d1d3e2aebcc16d0cba5c641cb67ab22b6f617ba13d58c94f1da3c3",
+      "experiments/input.sh": "dd0828d55f45a3359f793df3ad46ba424a603929f824f27d9c047d3ff49cde55",
+      "fixtures/controller.py": "89378f613cca82f442cabc1b5d0d5cd1322b8d1e103efe236aad9827666d1cf1",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_fixture.py": "605ba1b3d82f868f96bf8dac7d9cea0e137ac28331b0074d2ed82e2a725eb6ce",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "93060699708a2b9e8a7db5dcd8711098b74390eefdc50ced8c4ccf079147f1f5",
+      "tools/state.py": "4655c8aedcdcbbc3925c6813122f3fb07e5b815575cc73d17eb6f8afc09ca047",
+      "/tmp/rust-std-1.90.0-wasm32-unknown-unknown.tar.xz": "e6e3964f4a9639688577d5a3609633b983c795ad8de43c9eceb878a84d1aeb78",
+      "/tmp/rustc-1.90.0-x86_64-unknown-linux-gnu.tar.xz": "48c2a42de9e92fcae8c24568f5fe40d5734696a6f80e83cc6d46eef1a78f13c9",
+      "/tmp/rust-std-1.90.0-x86_64-unknown-linux-gnu.tar.xz": "663f4ab7945b392d5e5294dec1b050a66820a20e86f084ec37eeb0f2f7ff5569",
+      ".project/evidence/controller-trial.txt": "c7dd30c6ddc4e96dbfb25dfe6537a19ff6e6d8ee63a16f482d4b7cdde3ed6143",
+      "/tmp/jsnes.cjs": "00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5",
+      "/tmp/chromium": "3b8ba7e7ed7d10820b3c721047ed31c285b7d62f239bd074665bf501903464e6"
+    },
+    "elapsed_ms": 5850,
+    "tool_versions": {
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "node": "v24.22.2",
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
