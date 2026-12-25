@@ -117,8 +117,8 @@ for local evaluation. Audio samples are counted silently. The fresh-tab
 check observes the canvas after eight callbacks per input stage without
 injecting the session. Keep the generated file local pending distribution review.
 
-Each animation callback calls the Rust scheduled_tick export. Rust invokes
-the injected engine.frame function once while running and skips it while
+Each animation callback passes its timestamp to Rust scheduled_tick. Rust invokes
+the injected engine.frame function at most once per callback at a nominal 60 Hz and skips it while
 paused. The harness counts calls at the Wasm import boundary over the same
 eight callbacks used for canvas checks. The unpaced benchmark and replay
 still step JSNES directly, so their rates exclude this dispatch path.
@@ -130,3 +130,9 @@ press, release, a second press and cancellation. This covers one contact
 at a time. The test also overlaps Z with that contact in both orders.
 Releasing either input keeps A down until the other releases. Physical
 mobile devices and multiple simultaneous contacts remain untested.
+
+The injected trial supplies deterministic 120 Hz timestamps, pauses and
+resumes, then drives the eight-callback checks with 60 Hz timestamps.
+The standalone page uses browser time. Native tests simulate ten minutes
+at four refresh rates. These checks do not measure sustained real-time speed.
+Slow displays and long stalls can still reduce gameplay speed.

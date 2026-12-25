@@ -57,28 +57,49 @@ fn tick(frame: impl FnOnce()) {
     }
 }
 
+fn frame_due(next: &std::cell::Cell<Option<f64>>, timestamp_ms: f64, enabled: bool) -> bool {
+    const PERIOD: f64 = 1000.0 / 60.0;
+    if !enabled {
+        next.set(None);
+        return false;
+    }
+    let deadline = next.get().unwrap_or(timestamp_ms);
+    // Allow sub-millisecond browser timestamp rounding.
+    if timestamp_ms + 0.5 < deadline {
+        return false;
+    }
+    // Keep fractional phase, dropping missed frames after a long stall.
+    next.set(Some(if timestamp_ms - deadline >= PERIOD {
+        timestamp_ms + PERIOD
+    } else {
+        deadline + PERIOD
+    }));
+    true
+}
+
+#[test]
+fn pace_at_common_refresh_rates() {
+    for hz in [60, 90, 120, 144] {
+        let next = std::cell::Cell::new(None);
+        let frames = (0..hz * 600)
+            .filter(|&i| frame_due(&next, i as f64 * 1000.0 / hz as f64, true))
+            .count();
+        assert_eq!(frames, 36000, "{hz} Hz");
+        assert!(!frame_due(&next, 600000.0, false));
+        assert!(frame_due(&next, 601000.0, true));
+        assert!(!frame_due(&next, 601001.0, true));
+    }
+}
+
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn scheduled_tick(timestamp_ms: f64) {
     thread_local! {
         static NEXT: std::cell::Cell<Option<f64>> = const { std::cell::Cell::new(None) };
     }
-    const PERIOD: f64 = 1000.0 / 60.0;
-    if !running() {
-        NEXT.set(None);
+    if !NEXT.with(|next| frame_due(next, timestamp_ms, running())) {
         return;
     }
-    let deadline = NEXT.get().unwrap_or(timestamp_ms);
-    // Allow sub-millisecond browser timestamp rounding.
-    if timestamp_ms + 0.5 < deadline {
-        return;
-    }
-    // Keep fractional phase, dropping missed frames after a long stall.
-    NEXT.set(Some(if timestamp_ms - deadline >= PERIOD {
-        timestamp_ms + PERIOD
-    } else {
-        deadline + PERIOD
-    }));
     #[link(wasm_import_module = "engine")]
     extern "C" {
         fn frame();
