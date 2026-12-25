@@ -1294,24 +1294,19 @@
       "dependencies": [
         "T-017"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-018-baseline-02f3fa60.json",
+        ".project/evidence/T-018-baseline-18061f14.json",
+        ".project/evidence/T-018-red-692767c3.json",
+        ".project/evidence/T-018-green-882a7a46.json",
+        ".project/evidence/T-018-refactor-e88a05d8.json",
+        ".project/evidence/T-018-verify-c8084e4d.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Display Z for NES A within the viewport through rest, press, release, pause and resume."
       ]
     }
   },
-  "active": {
-    "task": "T-018",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "18061f14009718f5d7276ca8e3f1f4b17c135d41",
-    "evidence": [
-      ".project/evidence/T-018-baseline-02f3fa60.json",
-      ".project/evidence/T-018-baseline-18061f14.json",
-      ".project/evidence/T-018-red-692767c3.json",
-      ".project/evidence/T-018-green-882a7a46.json",
-      ".project/evidence/T-018-refactor-e88a05d8.json"
-    ]
-  }
+  "active": null
 }
