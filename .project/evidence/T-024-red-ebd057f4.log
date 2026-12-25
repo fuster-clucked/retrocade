@@ -1,0 +1,61 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 2.860s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 2 tests
+test frames_only_while_running ... ok
+test only_z_controls_a ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1225/115519.941803:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+Rust frame gate passed
+animation rest 11111111
+animation keyDown 11111111
+animation keyUp 11111111
+animation stop 00000000
+animation restart 11111111
+animation pauseClick 00000000
+animation resumeClick 11111111
+blur released A
+{ updates: 300, elapsedMs: 552.6000000014901, fps: 542.8881650365382 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }
+standalone rest all pixels match
+standalone keyDown all pixels match
+standalone keyUp all pixels match
+standalone touchStart all pixels match
+standalone touchEnd all pixels match
+standalone touchStart all pixels match
+standalone touchCancel all pixels match
+standalone keyDown all pixels match
+standalone touchStart all pixels match
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: standalone keyUp
+
+28739 !== -1
+
+    at file:///workspaces/retrocade/experiments/browser.mjs:326:14
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 28739,
+  expected: -1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
+[1225/115524.049661:ERROR:devtools_pipe_handler.cc(188)] Connection terminated while reading from pipe

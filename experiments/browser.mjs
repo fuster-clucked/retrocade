@@ -50,6 +50,15 @@ const display = `
     nes.loadROM(cartridge)
 `
 const keyboard = `
+    const heldA = new Set()
+    function updateA() {
+      nes[heldA.size ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
+    }
+    function setA(source, pressed) {
+      if (pressed) heldA.add(source)
+      else heldA.delete(source)
+      updateA()
+    }
     const mapInput = typeof map_key === "function"
       ? map_key
       : (code, pressed) => code === 90 ? Number(pressed) : -1
@@ -57,10 +66,13 @@ const keyboard = `
       window.addEventListener(event, key => {
         if (!/^Key[A-Z]$/.test(key.code)) return
         const state = mapInput(key.code.charCodeAt(3), event === "keydown")
-        if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
+        if (state !== -1) setA("keyboard", state)
       })
     }
-    window.addEventListener("blur", () => nes.buttonUp(1,jsnes.Controller.BUTTON_A))
+    window.addEventListener("blur", () => {
+      heldA.clear()
+      updateA()
+    })
     const canAdvance = typeof running === "function" ? running : () => true
 `
 const play = `
@@ -74,9 +86,9 @@ const play = `
       action.style.cssText = "touch-action:none;user-select:none;padding:1rem;margin-left:1rem"
       action.onpointerdown = event => {
         action.setPointerCapture(event.pointerId)
-        nes.buttonDown(1,jsnes.Controller.BUTTON_A)
+        setA(event.pointerId, true)
       }
-      action.onlostpointercapture = () => nes.buttonUp(1,jsnes.Controller.BUTTON_A)
+      action.onlostpointercapture = event => setA(event.pointerId, false)
       function animate() {
         scheduled_tick()
         requestAnimationFrame(animate)
