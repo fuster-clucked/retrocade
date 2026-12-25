@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_state (unittest.loader._FailedTest.test_state)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_state
+Traceback (most recent call last):
+  File "/home/codespace/.python/current/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/home/codespace/.python/current/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/workspaces/retrocade/tests/test_state.py", line 5, in <module>
+    from tools.state import validate
+ModuleNotFoundError: No module named 'tools.state'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

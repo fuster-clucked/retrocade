@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "task": "T-001",
+  "cycle": 1,
+  "phase": "baseline",
+  "revision": "15782dcd3d5370e72065f0c36094f035fc2cfb22",
+  "method": "command",
+  "check": "Validate canonical state structure",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 1,
+  "expected_result": "pass",
+  "actual_result": "fail",
+  "detail": "Missing tools.state validation interface",
+  "output_ref": ".project/evidence/T-001-baseline-15782dcd.log",
+  "recorded_at": "2026-12-25T09:45:43.149712+00:00",
+  "execution": {
+    "elapsed_ms": 82,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "47bdaa779730b0680d999acc47ab31d2b58bd10104bf55e728cff75f7b3d0c8f",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_state.py": "bd4e0a177c4574d0679cadb2e53dcb3c217a14eeca2054321d4c79e36578c545"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
