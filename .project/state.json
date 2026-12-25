@@ -1098,11 +1098,12 @@
   "active": {
     "task": "T-008",
     "cycle": 1,
-    "phase": "green",
+    "phase": "refactor",
     "baseline_revision": "674785f7ded793ae1f467977902893fe39dd5d8b",
     "evidence": [
       ".project/evidence/T-008-baseline-674785f7.json",
-      ".project/evidence/T-008-red-5ffc1265.json"
+      ".project/evidence/T-008-red-5ffc1265.json",
+      ".project/evidence/T-008-green-a0f429a4.json"
     ]
   }
 }

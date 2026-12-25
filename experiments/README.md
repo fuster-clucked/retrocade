@@ -1,0 +1,25 @@
+# Isolated NES browser trial
+
+On Linux x86_64 with Node 24.22.2, Python 3.14.2 and the system libraries
+required by headless Chromium, extract the following npm package members
+into a disposable environment. Check each tarball with
+`openssl dgst -sha512 -binary package.tgz | openssl base64 -A` before extraction.
+
+| npm package | member | SHA-512 (base64) |
+| --- | --- | --- |
+| jsnes@1.2.1 | package/dist/jsnes.js as /tmp/jsnes.cjs | Gn+lnv5B5c/TVwFSc8vzo7amiSogRyfMI9UL7VjYgKDrlTLf7GKuK2WD+t0gEcLbzh/NfMpkIlopzN/3cq760A== |
+| @sparticuz/chromium@131.0.1 | package/bin/chromium.br | VfmHkQmb/Px0zjwdSQwjRMwFw63Qfj+g4Giumz4jiAGEpXHgIZk6xEwlUz6yiUHVDveK2TEgMR2MR6I3okOE7w== |
+
+Decompress chromium.br with Brotli to /tmp/chromium and make it executable.
+The experiment checks both final SHA-256 digests. Use only the local fixture
+with this historical browser. No remote pages or debugging port are needed.
+
+```sh
+python3 fixtures/controller.py | node experiments/browser.mjs
+```
+
+After eight frames per stage, all 61,440 canvas pixels must match. The
+diamond moves from x=64 to x=160 while Z is down and returns on release.
+The debugging protocol supplies the keyboard events. This checks canvas
+readback in one headless browser. It cannot establish physical input latency,
+compositor presentation, sustained speed or Rust application behavior.
