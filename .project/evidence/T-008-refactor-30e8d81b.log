@@ -1,0 +1,10 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 1.491s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+3b8ba7e7ed7d10820b3c721047ed31c285b7d62f239bd074665bf501903464e6  /tmp/chromium
+00e288a3f888a2f6ac5fb97c111b3abf661ffa6069cde589a1d69e99b9f5f2f5  /tmp/jsnes.cjs
