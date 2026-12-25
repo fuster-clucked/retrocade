@@ -1,0 +1,62 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 3.033s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 3 tests
+test frames_only_while_running ... ok
+test only_z_controls_a ... ok
+test pace_at_common_refresh_rates ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1225/121405.569494:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+HeadlessChrome/131.0.6778.0
+rest 64 all pixels match
+keyDown 160 all pixels match
+keyUp 64 all pixels match
+Rust frame gate passed
+120 Hz pacing and resume passed
+animation rest 11111111
+animation keyDown 11111111
+animation keyUp 11111111
+animation stop 00000000
+animation restart 11111111
+animation pauseClick 00000000
+animation resumeClick 11111111
+blur released A
+{ updates: 300, elapsedMs: 519.9000000003725, fps: 577.0340450082421 }
+stereo pairs per frame 798 799
+fresh engine replay { matched: 16, held: true, released: true }
+standalone policy [ 'connect-src', 'enforce', 'http://127.0.0.1:1/probe' ]
+standalone policy [ 'img-src', 'enforce', 'http://127.0.0.1:1/probe' ]
+[1225/121408.293765:ERROR:interface_endpoint_client.cc(725)] Message 0 rejected by interface blink.mojom.WidgetHost
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: standalone form-action
++ actual - expected
+
++ null
+- [
+-   'form-action',
+-   'enforce',
+-   'http://127.0.0.1:1/probe'
+- ]
+
+    at file:///workspaces/retrocade/experiments/browser.mjs:357:14
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: [ 'form-action', 'enforce', 'http://127.0.0.1:1/probe' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
