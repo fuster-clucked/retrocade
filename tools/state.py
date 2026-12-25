@@ -26,7 +26,10 @@ def validate(state):
     validate_graph(state)
     records = validator.evolve(schema=schema["$defs"]["EvidenceRecord"])
     for key, task in state["tasks"].items():
-        validate_history(key, task["evidence"], records)
+        completed = validate_history(key, task["evidence"], records)
+        active = state["active"]
+        if active and active["task"] == key:
+            validate_history(key, active["evidence"], records, completed, active)
 
 
 def read_record(key, ref, records):
@@ -42,18 +45,28 @@ def read_record(key, ref, records):
     return record
 
 
-def validate_history(key, references, records):
+def validate_history(key, references, records, completed=0, active=None):
     phases = ("baseline", "red", "green", "refactor", "verify")
-    completed = 0
+    baseline = None
     for ref in references:
         record = read_record(key, ref, records)
         cycle, index = divmod(completed, len(phases))
         if (record["cycle"], record["phase"]) != (cycle + 1, phases[index]):
             raise ValueError(f"unexpected phase for {ref}")
         if record["actual_result"] == record["expected_result"]:
+            if index == 0:
+                baseline = record["revision"]
             completed += 1
+    if active:
+        cycle, index = divmod(completed, len(phases))
+        if (active["cycle"], active["phase"], active["baseline_revision"]) != (
+            cycle + 1, phases[index], baseline
+        ):
+            raise ValueError(f"inconsistent checkpoint for {key}")
+        return completed
     if completed % len(phases):
         raise ValueError(f"incomplete phase sequence for {key}")
+    return completed
 
 
 def parse(raw):

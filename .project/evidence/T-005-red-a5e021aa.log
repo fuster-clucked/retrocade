@@ -1,0 +1,41 @@
+..FFFF........
+======================================================================
+FAIL: test_checkpoint (test_state.StateTests.test_checkpoint) (field='phase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 128, in test_checkpoint
+    with self.subTest(field=field), self.assertRaisesRegex(ValueError, "checkpoint"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_checkpoint (test_state.StateTests.test_checkpoint) (field='cycle')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 128, in test_checkpoint
+    with self.subTest(field=field), self.assertRaisesRegex(ValueError, "checkpoint"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_checkpoint (test_state.StateTests.test_checkpoint) (field='baseline_revision')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 128, in test_checkpoint
+    with self.subTest(field=field), self.assertRaisesRegex(ValueError, "checkpoint"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_checkpoint (test_state.StateTests.test_checkpoint) (field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 128, in test_checkpoint
+    with self.subTest(field=field), self.assertRaisesRegex(ValueError, "checkpoint"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.090s
+
+FAILED (failures=4)
