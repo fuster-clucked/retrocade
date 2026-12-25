@@ -1203,7 +1203,27 @@
       "acceptance": [
         "Native and Wasm permit frames only between start and stop. Chromium must halt canvas updates while stopped and resume on restart."
       ]
+    },
+    "T-014": {
+      "title": "Validate decision files against DecisionRecord",
+      "criteria": [
+        "GOV-001/AC-001"
+      ],
+      "dependencies": [
+        "T-001"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Accept the current decision and reject unknown fields in a stored decision."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-014",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
