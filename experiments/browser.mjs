@@ -91,6 +91,10 @@ try {
   const fps = batch.updates * 1000 / batch.elapsedMs
   console.log({...batch, fps})
   assert(fps >= 60, "below real-time throughput")
+  assert(Array.isArray(batch.samples), "missing stereo counts")
+  assert.equal(batch.samples.length, 300)
+  console.log("stereo pairs per frame", Math.min(...batch.samples), Math.max(...batch.samples))
+  assert(batch.samples.every(n => n >= 792 && n <= 808))
 } finally {
   clearTimeout(watchdog)
   browser.kill()
