@@ -1,0 +1,53 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 1.712s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+error[E0425]: cannot find function `running` in this scope
+  --> experiments/input.rs:16:14
+   |
+16 |     assert!(!running());
+   |              ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `set_running` in this scope
+  --> experiments/input.rs:17:5
+   |
+17 |     set_running(true);
+   |     ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `running` in this scope
+  --> experiments/input.rs:18:13
+   |
+18 |     assert!(running());
+   |             ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `set_running` in this scope
+  --> experiments/input.rs:19:5
+   |
+19 |     set_running(false);
+   |     ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `running` in this scope
+  --> experiments/input.rs:20:14
+   |
+20 |     assert!(!running());
+   |              ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `set_running` in this scope
+  --> experiments/input.rs:21:5
+   |
+21 |     set_running(true);
+   |     ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `running` in this scope
+  --> experiments/input.rs:22:13
+   |
+22 |     assert!(running());
+   |             ^^^^^^^ not found in this scope
+
+error: aborting due to 7 previous errors
+
+For more information about this error, try `rustc --explain E0425`.

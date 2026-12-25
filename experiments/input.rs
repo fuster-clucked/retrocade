@@ -21,3 +21,17 @@ fn frames_only_while_running() {
     set_running(true);
     assert!(running());
 }
+
+use std::sync::atomic::{AtomicBool, Ordering};
+
+static RUNNING: AtomicBool = AtomicBool::new(false);
+
+#[no_mangle]
+pub extern "C" fn running() -> bool {
+    RUNNING.load(Ordering::Relaxed)
+}
+
+#[no_mangle]
+pub extern "C" fn set_running(enabled: bool) {
+    RUNNING.store(enabled, Ordering::Relaxed);
+}

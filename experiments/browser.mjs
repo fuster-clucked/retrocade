@@ -48,7 +48,7 @@ try {
     const bytes = readFileSync(process.argv[2]).toString('base64')
     await evaluate(`
       const wasm = Uint8Array.from(atob('${bytes}'), c => c.charCodeAt(0))
-      const {map_key} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
+      const {map_key, running, set_running} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
       void 0
     `)
   }
@@ -115,6 +115,7 @@ try {
       const start = performance.now()
       const samples = []
       for (let i=0;i<count;i++) {
+        if (typeof running === "function" && !running()) break
         pairs = 0
         nes.frame()
         samples.push(pairs)
