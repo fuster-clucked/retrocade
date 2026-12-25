@@ -730,7 +730,9 @@
         },
         "AC-003": {
           "description": "Detect authority drift",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-003-verify-d4111add.json"
+          ]
         },
         "AC-004": {
           "description": "Reject dangling or cyclic references",
@@ -955,20 +957,35 @@
       "dependencies": [
         "T-001"
       ],
+      "evidence": [
+        ".project/evidence/T-003-baseline-6e275ae9.json",
+        ".project/evidence/T-003-red-0204b2e0.json",
+        ".project/evidence/T-003-green-588bcb85.json",
+        ".project/evidence/T-003-refactor-4c589a72.json",
+        ".project/evidence/T-003-verify-d4111add.json"
+      ],
+      "blocker": null
+    },
+    "T-004": {
+      "title": "Validate state reference graph",
+      "criteria": [
+        "GOV-001/AC-004"
+      ],
+      "acceptance": [
+        "Resolve criteria, active task and dependencies, reject cycles and repeated milestone IDs"
+      ],
+      "dependencies": [
+        "T-001"
+      ],
       "evidence": [],
       "blocker": null
     }
   },
   "active": {
-    "task": "T-003",
+    "task": "T-004",
     "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "6e275ae98d0764fc990cf37eb4abf553d1f2e766",
-    "evidence": [
-      ".project/evidence/T-003-baseline-6e275ae9.json",
-      ".project/evidence/T-003-red-0204b2e0.json",
-      ".project/evidence/T-003-green-588bcb85.json",
-      ".project/evidence/T-003-refactor-4c589a72.json"
-    ]
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
   }
 }
