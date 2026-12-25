@@ -1,0 +1,50 @@
+......FFFFF...
+======================================================================
+FAIL: test_phase_order (test_state.StateTests.test_phase_order) (index=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 114, in test_phase_order
+    with self.subTest(index=index), self.assertRaisesRegex(ValueError, "phase"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_phase_order (test_state.StateTests.test_phase_order) (index=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 114, in test_phase_order
+    with self.subTest(index=index), self.assertRaisesRegex(ValueError, "phase"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_phase_order (test_state.StateTests.test_phase_order) (index=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 114, in test_phase_order
+    with self.subTest(index=index), self.assertRaisesRegex(ValueError, "phase"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_phase_order (test_state.StateTests.test_phase_order) (index=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 114, in test_phase_order
+    with self.subTest(index=index), self.assertRaisesRegex(ValueError, "phase"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_phase_order (test_state.StateTests.test_phase_order) (index=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 114, in test_phase_order
+    with self.subTest(index=index), self.assertRaisesRegex(ValueError, "phase"):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.951s
+
+FAILED (failures=5)

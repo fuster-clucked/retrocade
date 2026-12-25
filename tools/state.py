@@ -26,6 +26,8 @@ def validate(state):
     validate_graph(state)
     records = validator.evolve(schema=schema["$defs"]["EvidenceRecord"])
     for key, task in state["tasks"].items():
+        phases = ("baseline", "red", "green", "refactor", "verify")
+        cycle, index = 1, 0
         for ref in task["evidence"]:
             record = parse(evidence_file(ref).read_bytes())
             check_schema(records, record)
@@ -36,6 +38,15 @@ def validate(state):
                 result = "pass" if record["exit_code"] == 0 else "fail"
                 if result != record["actual_result"]:
                     raise ValueError(f"exit code contradicts result for {ref}")
+            if (record["cycle"], record["phase"]) != (cycle, phases[index]):
+                raise ValueError(f"unexpected phase for {ref}")
+            if record["actual_result"] == record["expected_result"]:
+                index += 1
+                if index == len(phases):
+                    cycle += 1
+                    index = 0
+        if index:
+            raise ValueError(f"incomplete phase sequence for {key}")
 
 
 def parse(raw):
