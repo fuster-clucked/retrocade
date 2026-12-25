@@ -19,6 +19,10 @@ def validate(state):
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"revision mismatch for {name}")
     validate_graph(state)
+    for key, task in state["tasks"].items():
+        for ref in task["evidence"]:
+            if parse(Path(ref).read_bytes())["task"] != key:
+                raise ValueError(f"wrong evidence owner for {ref}")
 
 
 def parse(raw):
