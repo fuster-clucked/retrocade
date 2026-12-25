@@ -1161,7 +1161,27 @@
       "acceptance": [
         "After JSON round trip compare every pixel of 16 frames including held A and release against uninterrupted execution."
       ]
+    },
+    "T-012": {
+      "title": "Trial shared Rust input mapping with JSNES in Chromium",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-011"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Native and Wasm map Z press and release to A, ignore X and confirm all three canvas states in Chromium."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-012",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
