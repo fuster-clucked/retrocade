@@ -334,26 +334,22 @@ try {
       if (await evaluate('!!document.querySelector("canvas")')) break
     }
     assert(await evaluate('!!document.querySelector("canvas")'), 'standalone canvas missing')
-    const blocked = await evaluate(`new Promise(resolve => {
-      const url = 'http://127.0.0.1:1/probe'
-      document.addEventListener('securitypolicyviolation', event => {
-        resolve([event.effectiveDirective, event.disposition, event.blockedURI])
-      }, {once:true})
-      fetch(url).catch(() => {})
-      setTimeout(() => resolve(null), 1000)
-    })`)
-    assert.deepEqual(blocked,['connect-src','enforce','http://127.0.0.1:1/probe'],'standalone fetch policy')
-    console.log('standalone fetch policy',blocked)
-    const imagePolicy = await evaluate(`new Promise(resolve => {
-      const url = 'http://127.0.0.1:1/probe'
-      document.addEventListener('securitypolicyviolation', event => {
-        resolve([event.effectiveDirective, event.disposition, event.blockedURI])
-      }, {once:true})
-      new Image().src = url
-      setTimeout(() => resolve(null), 1000)
-    })`)
-    assert.deepEqual(imagePolicy,['img-src','enforce','http://127.0.0.1:1/probe'],'standalone image policy')
-    console.log('standalone image policy',imagePolicy)
+    const probe = 'http://127.0.0.1:1/probe'
+    for (const [directive, request] of [
+      ['connect-src', 'fetch(url).catch(() => {})'],
+      ['img-src', 'new Image().src = url']
+    ]) {
+      const blocked = await evaluate(`new Promise(resolve => {
+        const url = ${JSON.stringify(probe)}
+        document.addEventListener('securitypolicyviolation', event => {
+          resolve([event.effectiveDirective, event.disposition, event.blockedURI])
+        }, {once:true})
+        ${request}
+        setTimeout(() => resolve(null), 1000)
+      })`)
+      assert.deepEqual(blocked, [directive, 'enforce', probe], 'standalone ' + directive)
+      console.log('standalone policy', blocked)
+    }
     await call('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId)
     for (const [type,x] of [
       ['rest',64], ['keyDown',160], ['keyUp',64],
