@@ -89,11 +89,14 @@ const play = `
         setA(event.pointerId, true)
       }
       action.onlostpointercapture = event => setA(event.pointerId, false)
-      function animate(timestamp) {
+      function pollGamepads() {
         const pressed = navigator.getGamepads?.().some(pad =>
           pad?.connected && pad.mapping === "standard" && pad.buttons[0]?.pressed
         ) ?? false
         if (pressed !== heldA.has("gamepad")) setA("gamepad", pressed)
+      }
+      function animate(timestamp) {
+        pollGamepads()
         scheduled_tick(timestamp)
         requestAnimationFrame(animate)
       }

@@ -142,3 +142,9 @@ allows inline scripts and styles, data scripts and Wasm compilation.
 Chromium must report enforced connect-src, img-src and form-action violations for
 loopback fetch, image and empty POST probes. Connection failure alone cannot pass.
 These probes do not cover non-form navigation or other browsers.
+
+For a standard browser gamepad, press the lower face button (button 0)
+to hold NES A. Any connected standard pad can hold it. The standalone
+test substitutes a sparse gamepad list in Chromium and checks the canvas
+on press, release, disconnect and overlap with Z. This simulation bypasses
+browser device discovery and cannot verify Bluetooth pairing or hardware.
