@@ -1,0 +1,23 @@
+.......FF........
+======================================================================
+FAIL: test_decision_identity (test_state.StateTests.test_decision_identity) (paths=[PosixPath('.project/decisions/D-999.json')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 196, in test_decision_identity
+    self.assertRaisesRegex(ValueError, "D-001.*D-999"):
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_decision_identity (test_state.StateTests.test_decision_identity) (paths=[PosixPath('.project/decisions/D-001.json'), PosixPath('.project/decisions/D-999.json')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 196, in test_decision_identity
+    self.assertRaisesRegex(ValueError, "D-001.*D-999"):
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.873s
+
+FAILED (failures=2)

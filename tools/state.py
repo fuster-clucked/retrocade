@@ -26,7 +26,10 @@ def validate(state):
     validate_graph(state)
     decisions = validator.evolve(schema=schema["$defs"]["DecisionRecord"])
     for path in Path(".project/decisions").glob("*.json"):
-        check_schema(decisions, parse(path.read_bytes()))
+        decision = parse(path.read_bytes())
+        check_schema(decisions, decision)
+        if decision["id"] != path.stem:
+            raise ValueError(f"decision {decision['id']} does not match {path.name}")
     records = validator.evolve(schema=schema["$defs"]["EvidenceRecord"])
     verified = {}
     for key, task in state["tasks"].items():
