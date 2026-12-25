@@ -98,7 +98,7 @@ const play = `
 
 if (bytes) {
   const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NES controller trial</title>
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src data: 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'">
 <body><script src="data:text/javascript;base64,${source.toString('base64')}"></script>
 <script>${bindings}${display}${keyboard}set_running(true)
 ${play}</script>`
