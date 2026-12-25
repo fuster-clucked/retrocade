@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 3,
+  "phase": "verify",
+  "revision": "cb4b9dacc226412d91ba3666b8936065858d32c0",
+  "method": "command",
+  "check": "Validate evidence ownership and paths",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "All historical evidence files resolve inside the repository. Both record and output escape mutations fail. Graph, hash and duplicate regressions remain covered",
+  "output_ref": ".project/evidence/T-005-verify-cb4b9dac.log",
+  "recorded_at": "2026-12-25T09:51:37.393685+00:00",
+  "execution": {
+    "elapsed_ms": 2187,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "6d448310ddec6f9d51759a1a16bc6b3bdc4aa401bae710bb25878a0bd9bd7ffe",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "d47e95359b6cc64d60a092c7e042b8bdec6c437eea3b3883a8180e5cffcd3794",
+      "tools/state.py": "2265ddf7318c046620dc1835b2d0748a8a6230610768e2b9df0ca4e9ebcaccb4"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}

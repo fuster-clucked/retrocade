@@ -1009,21 +1009,21 @@
         ".project/evidence/T-005-red-5f4da862.json",
         ".project/evidence/T-005-green-a3bdd7d8.json",
         ".project/evidence/T-005-refactor-18cd9045.json",
-        ".project/evidence/T-005-verify-cc4d7125.json"
+        ".project/evidence/T-005-verify-cc4d7125.json",
+        ".project/evidence/T-005-baseline-33ee07ad.json",
+        ".project/evidence/T-005-red-bc9eba0c.json",
+        ".project/evidence/T-005-green-ad360930.json",
+        ".project/evidence/T-005-refactor-259a251c.json",
+        ".project/evidence/T-005-verify-cb4b9dac.json"
       ],
       "blocker": null
     }
   },
   "active": {
     "task": "T-005",
-    "cycle": 3,
-    "phase": "verify",
-    "baseline_revision": "33ee07ad144519fa11b93655aba00fe45f7ab7a2",
-    "evidence": [
-      ".project/evidence/T-005-baseline-33ee07ad.json",
-      ".project/evidence/T-005-red-bc9eba0c.json",
-      ".project/evidence/T-005-green-ad360930.json",
-      ".project/evidence/T-005-refactor-259a251c.json"
-    ]
+    "cycle": 4,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
   }
 }
