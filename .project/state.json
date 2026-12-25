@@ -1129,23 +1129,18 @@
       "dependencies": [
         "T-009"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-010-baseline-21dfaad7.json",
+        ".project/evidence/T-010-red-8d0c0108.json",
+        ".project/evidence/T-010-green-26d7385a.json",
+        ".project/evidence/T-010-refactor-13d5565b.json",
+        ".project/evidence/T-010-verify-4ed3f253.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Each of 300 timed frames supplies 792 to 808 finite stereo pairs at 48 kHz while sustaining 60 fps."
       ]
     }
   },
-  "active": {
-    "task": "T-010",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "21dfaad7c343398bf3a2a1f67a10948d9dd6be7a",
-    "evidence": [
-      ".project/evidence/T-010-baseline-21dfaad7.json",
-      ".project/evidence/T-010-red-8d0c0108.json",
-      ".project/evidence/T-010-green-26d7385a.json",
-      ".project/evidence/T-010-refactor-13d5565b.json"
-    ]
-  }
+  "active": null
 }
