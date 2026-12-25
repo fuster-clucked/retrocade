@@ -918,11 +918,12 @@
   "active": {
     "task": "T-001",
     "cycle": 1,
-    "phase": "baseline",
-    "baseline_revision": "15782dcd3d5370e72065f0c36094f035fc2cfb22",
+    "phase": "red",
+    "baseline_revision": "81ec2a8b0a79f6e2cb8da7dd9a323dd260cfb9b4",
     "evidence": [
       ".project/evidence/T-001-baseline-3d0acded.json",
-      ".project/evidence/T-001-baseline-15782dcd.json"
+      ".project/evidence/T-001-baseline-15782dcd.json",
+      ".project/evidence/T-001-baseline-81ec2a8b.json"
     ]
   }
 }
