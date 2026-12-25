@@ -106,3 +106,10 @@ class StateTests(unittest.TestCase):
             with self.subTest(ref=ref), patch.object(Path, "read_bytes", read):
                 with self.assertRaisesRegex(ValueError, "exit code"):
                     validate(state)
+
+    def test_phase_order(self):
+        for index in range(2, 7):
+            state = parse(Path(".project/state.json").read_bytes())
+            state["tasks"]["T-001"]["evidence"].pop(index)
+            with self.subTest(index=index), self.assertRaisesRegex(ValueError, "phase"):
+                validate(state)
