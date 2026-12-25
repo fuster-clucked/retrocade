@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 7,
+  "phase": "refactor",
+  "revision": "2531e3efc1d9c61f0b3770f5e9d379c9484f892a",
+  "method": "command",
+  "check": "Validate evidence ownership and paths",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Isolate criterion validation from evidence indexing",
+  "output_ref": ".project/evidence/T-005-refactor-2531e3ef.log",
+  "recorded_at": "2026-12-25T09:54:34.665285+00:00",
+  "execution": {
+    "elapsed_ms": 2755,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "13b7e0c66aa9978f88256275313e9ab9e6ab3ac8b1eef1b6be3ce2148b61dc17",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "be9e12fbd0cabd02b6d22be40bf2434dfec43e2660d8698ac6f162c853a78825",
+      "tools/state.py": "609ea999538ff771197141c3cd27cf5c8ac0f8fd468ecee7216c5566e46814fd"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}

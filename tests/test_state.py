@@ -121,6 +121,7 @@ class StateTests(unittest.TestCase):
                                baseline_revision=parse(Path(history[5]).read_bytes())["revision"],
                                evidence=history[5:7])
         del history[5:]
+        state["requirements"]["GOV-001"]["criteria"]["AC-005"]["evidence"] = []
         validate(state)
         for field, value in (("phase", "verify"), ("cycle", 3),
                              ("baseline_revision", "0" * 40), ("evidence", [])):
