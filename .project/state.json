@@ -1326,7 +1326,27 @@
       "acceptance": [
         "Click Pause and Resume in Chromium and check labels, pixels and zero then one write per callback over eight callbacks each."
       ]
+    },
+    "T-020": {
+      "title": "Decide pause and resume transitions in Rust",
+      "criteria": [
+        "AR-001/AC-001"
+      ],
+      "dependencies": [
+        "T-019"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Rust toggle returns and persists stopped then running from running on native and Wasm. Chromium clicks use this export and retain frame counts and pixels."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-020",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
