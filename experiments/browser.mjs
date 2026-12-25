@@ -157,6 +157,14 @@ try {
     ]`), [0,1,0,1])
     assert.equal(await evaluate("updates"), before + 2)
     console.log("Rust frame gate passed")
+    await evaluate(`
+      function animate() {
+        if (!canAdvance()) return
+        nes.frame()
+        requestAnimationFrame(animate)
+      }
+      requestAnimationFrame(animate)
+    `)
     for (const [type,x] of [["rest",64],["keyDown",160],["keyUp",64],["stop",64]]) {
       if (type === "stop") await evaluate("set_running(false)")
       if (type.startsWith("key")) {
