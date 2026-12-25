@@ -288,8 +288,23 @@ try {
       if (await evaluate('!!document.querySelector("canvas")')) break
     }
     assert(await evaluate('!!document.querySelector("canvas")'), 'standalone canvas missing')
-    for (const [type,x] of [['rest',64],['keyDown',160],['keyUp',64]]) {
-      if (type !== 'rest') await call('Input.dispatchKeyEvent',{type,key:'z',code:'KeyZ'},sessionId)
+    await call('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId)
+    for (const [type,x] of [
+      ['rest',64], ['keyDown',160], ['keyUp',64],
+      ['touchStart',160], ['touchEnd',64], ['touchStart',160], ['touchCancel',64]
+    ]) {
+      if (type.startsWith('key')) {
+        await call('Input.dispatchKeyEvent',{type,key:'z',code:'KeyZ'},sessionId)
+      } else if (type.startsWith('touch')) {
+        const point = await evaluate(`(() => {
+          const button = [...document.querySelectorAll('button')].find(b => b.innerText === 'NES A')
+          if (!button?.checkVisibility() || button.disabled) return null
+          const {x,y,width,height} = button.getBoundingClientRect()
+          return {x:x+width/2,y:y+height/2}
+        })()`)
+        assert(point,'missing touch control')
+        await call('Input.dispatchTouchEvent',{type,touchPoints:type === 'touchStart' ? [point] : []},sessionId)
+      }
       const mismatch = await evaluate(`new Promise(resolve => {
         let ticks = 0
         requestAnimationFrame(function observe() {
