@@ -1099,7 +1099,27 @@
       "acceptance": [
         "Compare every canvas pixel before, during and after Chromium dispatches KeyZ."
       ]
+    },
+    "T-009": {
+      "title": "Measure JSNES canvas throughput in Chromium",
+      "criteria": [
+        "VR-008/AC-003"
+      ],
+      "dependencies": [
+        "T-008"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Time 300 additional canvas updates after keyboard checks and report at least 60 frames per second."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-009",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
