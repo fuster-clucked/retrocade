@@ -1,0 +1,32 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 1.993s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+
+running 1 test
+test only_z_controls_a ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1225/105219.231501:FATAL:sandbox_host_linux.cc(41)] Check failed: . shutdown: Operation not permitted (1)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Chromium disconnected during Browser.getVersion
+    at call (file:///workspaces/retrocade/experiments/browser.mjs:26:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///workspaces/retrocade/experiments/browser.mjs:38:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
