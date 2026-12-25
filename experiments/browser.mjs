@@ -184,7 +184,6 @@ try {
       assert.equal(pixel, -1, type+" animation pixels")
       console.log("animation",type,counts.join(""))
     }
-    await evaluate("set_running(true)")
   }
   await call("Input.dispatchKeyEvent",{type:"keyDown",key:"z",code:"KeyZ"},sessionId)
   assert.equal(await evaluate("mismatch(160)"),-1,"pre-blur held pixels")
