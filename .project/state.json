@@ -1253,24 +1253,19 @@
       "dependencies": [
         "T-015"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-016-baseline-ddf39cd8.json",
+        ".project/evidence/T-016-baseline-d49f72c1.json",
+        ".project/evidence/T-016-red-b2d532c8.json",
+        ".project/evidence/T-016-green-37bb4e2a.json",
+        ".project/evidence/T-016-refactor-03161a7f.json",
+        ".project/evidence/T-016-verify-ffef9bbe.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Observe one canvas update per animation callback across eight callbacks each at rest, held and released with Rust running, and none while stopped."
       ]
     }
   },
-  "active": {
-    "task": "T-016",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "d49f72c1978ff895b4f0fa152f422ead26e5d85d",
-    "evidence": [
-      ".project/evidence/T-016-baseline-ddf39cd8.json",
-      ".project/evidence/T-016-baseline-d49f72c1.json",
-      ".project/evidence/T-016-red-b2d532c8.json",
-      ".project/evidence/T-016-green-37bb4e2a.json",
-      ".project/evidence/T-016-refactor-03161a7f.json"
-    ]
-  }
+  "active": null
 }
