@@ -1265,7 +1265,27 @@
       "acceptance": [
         "Observe one canvas update per animation callback across eight callbacks each at rest, held and released with Rust running, and none while stopped."
       ]
+    },
+    "T-017": {
+      "title": "Resume NES animation after a Rust pause",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-016"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "After eight stopped callbacks, restarting twice must yield exactly one canvas update per callback for eight callbacks with correct pixels."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-017",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
