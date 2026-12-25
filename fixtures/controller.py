@@ -36,7 +36,8 @@ def image():
     vectors = b"\x00\xc0" * 3
     tiles = bytes(16) + bytes.fromhex("18 3c 7e ff ff 7e 3c 18")
     header = b"NES\x1a\x01\x01" + bytes(10)
-    return header + program.ljust(16384 - len(vectors), b"\0") + vectors + tiles.ljust(8192, b"\0")
+    prg = program.ljust(16384 - len(vectors), b"\0") + vectors
+    return header + prg + tiles.ljust(8192, b"\0")
 
 
 if __name__ == "__main__":

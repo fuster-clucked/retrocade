@@ -1,0 +1,31 @@
+5308b15c9c31b4bd02f4a43d562e3c6d4ea51262
+v24.22.2
+sha512-Gn+lnv5B5c/TVwFSc8vzo7amiSogRyfMI9UL7VjYgKDrlTLf7GKuK2WD+t0gEcLbzh/NfMpkIlopzN/3cq760A==
+const {NES,Controller}=require('/tmp/jsnes.cjs')
+let frame
+const nes=new NES({onFrame:f=>frame=f.slice()})
+nes.loadROM(require('fs').readFileSync(0).toString('latin1'))
+for(let action of ['buttonUp','buttonDown','buttonUp']){
+ nes[action](1,Controller.BUTTON_A)
+ for(let i=0;i<8;i++)nes.frame()
+ let pixels=frame.map((c,i)=>c!==frame[30000]?i:-1).filter(i=>i>=0)
+ console.log(action,pixels.length,pixels.slice(0,8),frame[115*256+67],frame[115*256+163])
+}
+buttonUp 40 [
+  28835, 28836,
+  29090, 29091,
+  29092, 29093,
+  29345, 29346
+] 0 16777215
+buttonDown 40 [
+  28835, 28836,
+  29090, 29091,
+  29092, 29093,
+  29345, 29346
+] 0 16777215
+buttonUp 40 [
+  28835, 28836,
+  29090, 29091,
+  29092, 29093,
+  29345, 29346
+] 0 16777215

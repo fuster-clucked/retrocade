@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "task": "T-006",
+  "cycle": 1,
+  "phase": "green",
+  "revision": "5308b15c9c31b4bd02f4a43d562e3c6d4ea51262",
+  "method": "command",
+  "check": "Provide original MIT NES controller diagnostic",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Check fixture layout and all bootstrap regressions",
+  "output_ref": ".project/evidence/T-006-green-5308b15c.log",
+  "recorded_at": "2026-12-25T09:58:56.218864+00:00",
+  "execution": {
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "2a56a1f2d81c371daf7894760a4008623b9cadf6537aa4f953d7e4284c11ed99",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "fixtures/controller.py": "1fa71e6bff698a88f7134dbad2189c57b85865881fd0ee65190a132203edc068",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_fixture.py": "605ba1b3d82f868f96bf8dac7d9cea0e137ac28331b0074d2ed82e2a725eb6ce",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "b5b03288a00dbecbbd7033df7fa7c8120c903881310906968def2e6b6af335b3",
+      "tools/state.py": "609ea999538ff771197141c3cd27cf5c8ac0f8fd468ecee7216c5566e46814fd"
+    },
+    "elapsed_ms": 2845,
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
