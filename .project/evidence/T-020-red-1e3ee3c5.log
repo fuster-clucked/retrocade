@@ -1,0 +1,23 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 2.610s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+error[E0425]: cannot find function `toggle_running` in this scope
+  --> experiments/input.rs:23:14
+   |
+23 |     assert!(!toggle_running());
+   |              ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `toggle_running` in this scope
+  --> experiments/input.rs:25:13
+   |
+25 |     assert!(toggle_running());
+   |             ^^^^^^^^^^^^^^ not found in this scope
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0425`.

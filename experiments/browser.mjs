@@ -48,7 +48,7 @@ try {
     const bytes = readFileSync(process.argv[2]).toString('base64')
     await evaluate(`
       const wasm = Uint8Array.from(atob('${bytes}'), c => c.charCodeAt(0))
-      const {map_key, running, set_running} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
+      const {map_key, running, set_running, toggle_running} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
       void 0
     `)
   }
@@ -163,8 +163,7 @@ try {
       const control = document.body.appendChild(document.createElement("button"))
       control.textContent = "Pause"
       control.onclick = () => {
-        set_running(!running())
-        control.textContent = running() ? "Pause" : "Resume"
+        control.textContent = toggle_running() ? "Pause" : "Resume"
       }
       function animate() {
         if (canAdvance()) nes.frame()

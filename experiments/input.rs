@@ -39,3 +39,8 @@ pub extern "C" fn running() -> bool {
 pub extern "C" fn set_running(enabled: bool) {
     RUNNING.store(enabled, Ordering::Relaxed);
 }
+
+#[no_mangle]
+pub extern "C" fn toggle_running() -> bool {
+    !RUNNING.fetch_xor(true, Ordering::Relaxed)
+}
