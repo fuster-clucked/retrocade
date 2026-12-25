@@ -69,6 +69,14 @@ const play = `
       control.onclick = () => {
         control.textContent = toggle_running() ? "Pause" : "Resume"
       }
+      const action = document.body.appendChild(document.createElement("button"))
+      action.textContent = "NES A"
+      action.style.cssText = "touch-action:none;user-select:none;padding:1rem;margin-left:1rem"
+      action.onpointerdown = event => {
+        action.setPointerCapture(event.pointerId)
+        nes.buttonDown(1,jsnes.Controller.BUTTON_A)
+      }
+      action.onlostpointercapture = () => nes.buttonUp(1,jsnes.Controller.BUTTON_A)
       function animate() {
         scheduled_tick()
         requestAnimationFrame(animate)
@@ -77,7 +85,7 @@ const play = `
 `
 
 if (bytes) {
-  const page = `<!doctype html><meta charset="utf-8"><title>NES controller trial</title>
+  const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NES controller trial</title>
 <body><script src="data:text/javascript;base64,${source.toString('base64')}"></script>
 <script>${bindings}${display}${keyboard}set_running(true)
 ${play}</script>`

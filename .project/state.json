@@ -1408,11 +1408,12 @@
   "active": {
     "task": "T-023",
     "cycle": 1,
-    "phase": "red",
+    "phase": "green",
     "baseline_revision": "3242735b9d20e30d1d2f47b11b9199e0e7af6807",
     "evidence": [
       ".project/evidence/T-023-baseline-b1600678.json",
-      ".project/evidence/T-023-baseline-3242735b.json"
+      ".project/evidence/T-023-baseline-3242735b.json",
+      ".project/evidence/T-023-red-830e2a05.json"
     ]
   }
 }
