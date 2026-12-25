@@ -8,25 +8,27 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, ValidationError
 
 
-def validate(state):
-    schema = parse(Path("state.schema.json").read_bytes())
+def check_schema(validator, data):
     try:
-        Draft202012Validator(schema).validate(state)
+        validator.validate(data)
     except ValidationError as error:
         raise ValueError(error.message) from error
+
+
+def validate(state):
+    schema = parse(Path("state.schema.json").read_bytes())
+    validator = Draft202012Validator(schema)
+    check_schema(validator, state)
     revisions = {"SPEC.md": state["spec_revision"], **state["governance_revisions"]}
     for name, expected in revisions.items():
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"revision mismatch for {name}")
     validate_graph(state)
-    records = Draft202012Validator(schema).evolve(schema=schema["$defs"]["EvidenceRecord"])
+    records = validator.evolve(schema=schema["$defs"]["EvidenceRecord"])
     for key, task in state["tasks"].items():
         for ref in task["evidence"]:
             record = parse(Path(ref).read_bytes())
-            try:
-                records.validate(record)
-            except ValidationError as error:
-                raise ValueError(error.message) from error
+            check_schema(records, record)
             if record["task"] != key:
                 raise ValueError(f"wrong evidence owner for {ref}")
 

@@ -1012,11 +1012,12 @@
   "active": {
     "task": "T-005",
     "cycle": 2,
-    "phase": "green",
+    "phase": "refactor",
     "baseline_revision": "ad2a223f8c7f93ef8231f0c8726808814634814e",
     "evidence": [
       ".project/evidence/T-005-baseline-ad2a223f.json",
-      ".project/evidence/T-005-red-5f4da862.json"
+      ".project/evidence/T-005-red-5f4da862.json",
+      ".project/evidence/T-005-green-a3bdd7d8.json"
     ]
   }
 }

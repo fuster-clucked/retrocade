@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T-005",
+  "cycle": 2,
+  "phase": "green",
+  "revision": "a3bdd7d85f2b353d6dd8aac7b581434a19f8e09d",
+  "method": "command",
+  "check": "Validate evidence ownership and paths",
+  "command": "python3 -B -m unittest discover -s tests",
+  "exit_code": 0,
+  "expected_result": "pass",
+  "actual_result": "pass",
+  "detail": "Validate real records and both mocked invalid shapes",
+  "output_ref": ".project/evidence/T-005-green-a3bdd7d8.log",
+  "recorded_at": "2026-12-25T09:49:26.446770+00:00",
+  "execution": {
+    "elapsed_ms": 2333,
+    "input_hashes": {
+      ".project/decisions/D-001.json": "39d298be62be490f879e31fdd4ba82afe263cd22beaaa8f36d3116c96436923f",
+      ".project/state.json": "eb38df9d81859eb69ec5e071eee5e8e8d7bffe0d87fa99368c5105aadb04c3a6",
+      "AGENTS.md": "d48dbb1093d751437fa18a8f0e9b2e513d9d4a4f9597db53cc9e752da1fbb2a3",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "LICENSE": "331ab88986ed5aeeb3b820bee9f6aba3bf3ddea144968101f7b2f0af9e95c4ac",
+      "SPEC.md": "3baef27e5e7382124b93cfe94a2bef4788d6a17a421d738b7b7bdca0fb35b845",
+      "state.schema.json": "08482060095f01fdd3e478b265a912019c94e0a305a28fdab7e8217941d672ee",
+      "tests/test_schema.py": "427d190007c081bf6aec521567f8c8b8d0cdbc7aa183ad79a2d3d32e8dca27dd",
+      "tests/test_state.py": "35abd480dd49b2c3ee49192cb730d6bffa03d40784d375b6c24950c9fa3a6834",
+      "tools/state.py": "c13e2f24cc86ad2a591a672947603149e4c20086cf33b591802048524cacfe7d"
+    },
+    "tool_versions": {
+      "python": "3.14.2",
+      "jsonschema": "4.26.0",
+      "system": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39"
+    }
+  }
+}
