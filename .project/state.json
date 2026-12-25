@@ -1521,23 +1521,18 @@
       "dependencies": [
         "T-028"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-029-baseline-90de4ecf.json",
+        ".project/evidence/T-029-red-e2d20d6c.json",
+        ".project/evidence/T-029-green-1568e100.json",
+        ".project/evidence/T-029-refactor-8efb949c.json",
+        ".project/evidence/T-029-verify-9773cfab.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Reject mismatched decision IDs including duplicate IDs under different filenames and accept matching IDs."
       ]
     }
   },
-  "active": {
-    "task": "T-029",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "90de4ecfe07d3a756371e0e363d8a4455d022b3d",
-    "evidence": [
-      ".project/evidence/T-029-baseline-90de4ecf.json",
-      ".project/evidence/T-029-red-e2d20d6c.json",
-      ".project/evidence/T-029-green-1568e100.json",
-      ".project/evidence/T-029-refactor-8efb949c.json"
-    ]
-  }
+  "active": null
 }
