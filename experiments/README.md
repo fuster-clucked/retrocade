@@ -127,4 +127,6 @@ Hold the NES A button beside Pause to move the diamond without a keyboard.
 The standalone test enables Chromium touch emulation and sends a touch at
 the button center. It checks all pixels after eight callbacks each for
 press, release, a second press and cancellation. This covers one contact
-at a time. Simultaneous inputs and physical mobile devices remain untested.
+at a time. The test also overlaps Z with that contact in both orders.
+Releasing either input keeps A down until the other releases. Physical
+mobile devices and multiple simultaneous contacts remain untested.
