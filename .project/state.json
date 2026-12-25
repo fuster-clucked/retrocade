@@ -1492,7 +1492,27 @@
       "acceptance": [
         "Chromium reports enforced img-src violation for a loopback image while standalone pixels and controls still pass."
       ]
+    },
+    "T-028": {
+      "title": "Block form submissions in the standalone NES trial",
+      "criteria": [
+        "NFR-004/AC-001"
+      ],
+      "dependencies": [
+        "T-027"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Chromium reports enforced form-action violation for a loopback form while standalone pixels and controls still pass."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-028",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
