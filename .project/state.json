@@ -962,12 +962,13 @@
   "active": {
     "task": "T-003",
     "cycle": 1,
-    "phase": "refactor",
+    "phase": "verify",
     "baseline_revision": "6e275ae98d0764fc990cf37eb4abf553d1f2e766",
     "evidence": [
       ".project/evidence/T-003-baseline-6e275ae9.json",
       ".project/evidence/T-003-red-0204b2e0.json",
-      ".project/evidence/T-003-green-588bcb85.json"
+      ".project/evidence/T-003-green-588bcb85.json",
+      ".project/evidence/T-003-refactor-4c589a72.json"
     ]
   }
 }
