@@ -1480,24 +1480,19 @@
       "dependencies": [
         "T-026"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-027-baseline-4f534f1b.json",
+        ".project/evidence/T-027-baseline-0a4a6214.json",
+        ".project/evidence/T-027-red-194fdcf0.json",
+        ".project/evidence/T-027-green-07941cbe.json",
+        ".project/evidence/T-027-refactor-31b3c293.json",
+        ".project/evidence/T-027-verify-9ab5a8f1.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Chromium reports enforced img-src violation for a loopback image while standalone pixels and controls still pass."
       ]
     }
   },
-  "active": {
-    "task": "T-027",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "0a4a62140ec44417e5fe0e788e2c5731f59845a7",
-    "evidence": [
-      ".project/evidence/T-027-baseline-4f534f1b.json",
-      ".project/evidence/T-027-baseline-0a4a6214.json",
-      ".project/evidence/T-027-red-194fdcf0.json",
-      ".project/evidence/T-027-green-07941cbe.json",
-      ".project/evidence/T-027-refactor-31b3c293.json"
-    ]
-  }
+  "active": null
 }
