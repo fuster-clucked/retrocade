@@ -136,3 +136,8 @@ resumes, then drives the eight-callback checks with 60 Hz timestamps.
 The standalone page uses browser time. Native tests simulate ten minutes
 at four refresh rates. These checks do not measure sustained real-time speed.
 Slow displays and long stalls can still reduce gameplay speed.
+
+The standalone file sets a Content Security Policy with `connect-src 'none'`
+before loading JSNES. The Chromium check requires an enforced violation
+for a synthetic loopback fetch. A failed connection alone cannot pass.
+This check does not cover subresource loads, navigation or other browsers.
