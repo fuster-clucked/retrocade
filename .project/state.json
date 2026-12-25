@@ -1460,23 +1460,18 @@
       "dependencies": [
         "T-025"
       ],
-      "evidence": [],
+      "evidence": [
+        ".project/evidence/T-026-baseline-6a5fa5a2.json",
+        ".project/evidence/T-026-red-811d7f4f.json",
+        ".project/evidence/T-026-green-40ed5556.json",
+        ".project/evidence/T-026-refactor-a39a1b9c.json",
+        ".project/evidence/T-026-verify-fef9430c.json"
+      ],
       "blocker": null,
       "acceptance": [
         "Chromium reports enforced connect-src violation for a loopback fetch while standalone pixels and controls still pass."
       ]
     }
   },
-  "active": {
-    "task": "T-026",
-    "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "6a5fa5a2f465443f4451fba63db1cd492897f3bd",
-    "evidence": [
-      ".project/evidence/T-026-baseline-6a5fa5a2.json",
-      ".project/evidence/T-026-red-811d7f4f.json",
-      ".project/evidence/T-026-green-40ed5556.json",
-      ".project/evidence/T-026-refactor-a39a1b9c.json"
-    ]
-  }
+  "active": null
 }
