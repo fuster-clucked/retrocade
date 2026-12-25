@@ -110,6 +110,7 @@ try {
         if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
       })
     }
+    window.addEventListener("blur", () => nes.buttonUp(1,jsnes.Controller.BUTTON_A))
     const canAdvance = typeof running === "function" ? running : () => true
     function measureFrames(count) {
       const before = updates

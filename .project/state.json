@@ -1242,11 +1242,12 @@
   "active": {
     "task": "T-015",
     "cycle": 1,
-    "phase": "red",
+    "phase": "green",
     "baseline_revision": "b503c8e25fbcfc6da1aca6c78edbcfcbe4e0be9d",
     "evidence": [
       ".project/evidence/T-015-baseline-ea1eb824.json",
-      ".project/evidence/T-015-baseline-b503c8e2.json"
+      ".project/evidence/T-015-baseline-b503c8e2.json",
+      ".project/evidence/T-015-red-e1a80760.json"
     ]
   }
 }
