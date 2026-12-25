@@ -1140,7 +1140,27 @@
       "acceptance": [
         "Each of 300 timed frames supplies 792 to 808 finite stereo pairs at 48 kHz while sustaining 60 fps."
       ]
+    },
+    "T-011": {
+      "title": "Compare fresh JSNES restoration with uninterrupted Chromium output",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-010"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "After JSON round trip compare every pixel of 16 frames including held A and release against uninterrupted execution."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-011",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
