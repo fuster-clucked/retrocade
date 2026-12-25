@@ -165,8 +165,9 @@ try {
       }
       requestAnimationFrame(animate)
     `)
-    for (const [type,x] of [["rest",64],["keyDown",160],["keyUp",64],["stop",64]]) {
+    for (const [type,x] of [["rest",64],["keyDown",160],["keyUp",64],["stop",64],["restart",64]]) {
       if (type === "stop") await evaluate("set_running(false)")
+      if (type === "restart") await evaluate("set_running(true); set_running(true)")
       if (type.startsWith("key")) {
         await call("Input.dispatchKeyEvent",{type,key:"z",code:"KeyZ"},sessionId)
       }
