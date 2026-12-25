@@ -736,7 +736,9 @@
         },
         "AC-004": {
           "description": "Reject dangling or cyclic references",
-          "evidence": []
+          "evidence": [
+            ".project/evidence/T-004-verify-f5dc7350.json"
+          ]
         },
         "AC-005": {
           "description": "Check evidence consistency and containment",
@@ -977,20 +979,35 @@
       "dependencies": [
         "T-001"
       ],
+      "evidence": [
+        ".project/evidence/T-004-baseline-5ec94b74.json",
+        ".project/evidence/T-004-red-59e77847.json",
+        ".project/evidence/T-004-green-14990bda.json",
+        ".project/evidence/T-004-refactor-21748fd9.json",
+        ".project/evidence/T-004-verify-f5dc7350.json"
+      ],
+      "blocker": null
+    },
+    "T-005": {
+      "title": "Validate evidence ownership and paths",
+      "criteria": [
+        "GOV-001/AC-005"
+      ],
+      "acceptance": [
+        "Check referenced evidence schema, owner, exit status, phase sequence, verification links and contained outputs"
+      ],
+      "dependencies": [
+        "T-001"
+      ],
       "evidence": [],
       "blocker": null
     }
   },
   "active": {
-    "task": "T-004",
+    "task": "T-005",
     "cycle": 1,
-    "phase": "verify",
-    "baseline_revision": "5ec94b74a8a87e02ff8921a3b6de62545c8b37a7",
-    "evidence": [
-      ".project/evidence/T-004-baseline-5ec94b74.json",
-      ".project/evidence/T-004-red-59e77847.json",
-      ".project/evidence/T-004-green-14990bda.json",
-      ".project/evidence/T-004-refactor-21748fd9.json"
-    ]
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
   }
 }
