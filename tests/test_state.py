@@ -88,3 +88,21 @@ class StateTests(unittest.TestCase):
             with self.subTest(target=target), patch.object(Path, "resolve", resolve):
                 with self.assertRaisesRegex(ValueError, "outside evidence"):
                     validate(state)
+
+    def test_command_result(self):
+        import json
+        from unittest.mock import patch
+
+        state = parse(Path(".project/state.json").read_bytes())
+        original = Path.read_bytes
+        for ref in state["tasks"]["T-001"]["evidence"][:3]:
+            target = Path(ref).resolve()
+            record = parse(target.read_bytes())
+            record["actual_result"] = "pass" if record["exit_code"] else "fail"
+
+            def read(path):
+                return json.dumps(record) if path == target else original(path)
+
+            with self.subTest(ref=ref), patch.object(Path, "read_bytes", read):
+                with self.assertRaisesRegex(ValueError, "exit code"):
+                    validate(state)
