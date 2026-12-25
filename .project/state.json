@@ -1014,5 +1014,11 @@
       "blocker": null
     }
   },
-  "active": null
+  "active": {
+    "task": "T-005",
+    "cycle": 3,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
