@@ -1223,7 +1223,27 @@
       "acceptance": [
         "Accept the current decision and reject unknown fields in a stored decision."
       ]
+    },
+    "T-015": {
+      "title": "Check NES release on browser focus loss",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-013"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "After Z moves the diamond, blur without keyup returns all canvas pixels to rest within eight frames."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-015",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
