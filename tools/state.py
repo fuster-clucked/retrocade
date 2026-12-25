@@ -25,11 +25,19 @@ def validate(state):
             raise ValueError(f"revision mismatch for {name}")
     validate_graph(state)
     records = validator.evolve(schema=schema["$defs"]["EvidenceRecord"])
+    verified = {}
     for key, task in state["tasks"].items():
-        completed = validate_history(key, task["evidence"], records)
+        completed, refs = validate_history(key, task["evidence"], records)
+        for ref in refs:
+            verified[ref] = task["criteria"]
         active = state["active"]
         if active and active["task"] == key:
             validate_history(key, active["evidence"], records, completed, active)
+    for name, requirement in state["requirements"].items():
+        for code, criterion in requirement["criteria"].items():
+            for ref in criterion["evidence"]:
+                if f"{name}/{code}" not in verified.get(ref, ()):
+                    raise ValueError(f"invalid verification link: {ref}")
 
 
 def read_record(key, ref, records):
@@ -48,6 +56,7 @@ def read_record(key, ref, records):
 def validate_history(key, references, records, completed=0, active=None):
     phases = ("baseline", "red", "green", "refactor", "verify")
     baseline = None
+    verified = []
     for ref in references:
         record = read_record(key, ref, records)
         cycle, index = divmod(completed, len(phases))
@@ -56,6 +65,8 @@ def validate_history(key, references, records, completed=0, active=None):
         if record["actual_result"] == record["expected_result"]:
             if index == 0:
                 baseline = record["revision"]
+            if record["phase"] == "verify":
+                verified.append(ref)
             completed += 1
     cycle, index = divmod(completed, len(phases))
     if active:
@@ -65,7 +76,7 @@ def validate_history(key, references, records, completed=0, active=None):
             raise ValueError(f"inconsistent checkpoint for {key}")
     elif index:
         raise ValueError(f"incomplete phase sequence for {key}")
-    return completed
+    return completed, verified
 
 
 def parse(raw):

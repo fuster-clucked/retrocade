@@ -1,0 +1,32 @@
+...FFF........
+======================================================================
+FAIL: test_claim_requires_relevant_verification (test_state.StateTests.test_claim_requires_relevant_verification) (ref='.project/evidence/T-002-green-179bbb90.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 138, in test_claim_requires_relevant_verification
+    with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "verification"):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_claim_requires_relevant_verification (test_state.StateTests.test_claim_requires_relevant_verification) (ref='.project/evidence/T-003-verify-d4111add.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 138, in test_claim_requires_relevant_verification
+    with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "verification"):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_claim_requires_relevant_verification (test_state.StateTests.test_claim_requires_relevant_verification) (ref='.project/evidence/absent.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 138, in test_claim_requires_relevant_verification
+    with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "verification"):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.217s
+
+FAILED (failures=3)
