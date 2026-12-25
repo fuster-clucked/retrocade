@@ -51,15 +51,23 @@ try {
     const ctx = canvas.getContext('2d')
     const image = ctx.createImageData(256,240)
     const rgba = new Uint32Array(image.data.buffer)
+    let updates = 0
     const nes = new jsnes.NES({onFrame(pixels) {
       for (let i=0;i<rgba.length;i++) rgba[i] = pixels[i] | 0xff000000
       ctx.putImageData(image,0,0)
+      updates++
     }})
     nes.loadROM(atob('${rom}'))
     for (const [event,action] of [["keydown","buttonDown"],["keyup","buttonUp"]]) {
       window.addEventListener(event, key => {
         if (key.code === "KeyZ") nes[action](1,jsnes.Controller.BUTTON_A)
       })
+    }
+    function measureFrames(count) {
+      const before = updates
+      const start = performance.now()
+      for (let i=0;i<count;i++) nes.frame()
+      return {updates: updates-before, elapsedMs: performance.now()-start}
     }
     function mismatch(x) {
       for (let i=0;i<8;i++) nes.frame()
