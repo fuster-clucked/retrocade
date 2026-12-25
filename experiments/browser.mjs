@@ -360,11 +360,21 @@ try {
     await call('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId)
     for (const [type,x] of [
       ['rest',64], ['keyDown',160], ['keyUp',64],
+      ['padUnknown',64], ['padDown',160], ['padUp',64],
+      ['padDown',160], ['padDisconnect',64],
+      ['padDown',160], ['keyDown',160], ['padDisconnect',160], ['keyUp',64],
       ['touchStart',160], ['touchEnd',64], ['touchStart',160], ['touchCancel',64],
       ['keyDown',160], ['touchStart',160], ['keyUp',160], ['touchEnd',64],
       ['touchStart',160], ['keyDown',160], ['touchEnd',160], ['keyUp',64]
     ]) {
-      if (type.startsWith('key')) {
+      if (type.startsWith('pad')) {
+        // Simulate a sparse browser gamepad list, without physical hardware.
+        const pad = type === 'padDisconnect' ? null : {
+          connected:true, mapping:type === 'padUnknown' ? '' : 'standard',
+          buttons:[{pressed:type !== 'padUp'}]
+        }
+        await evaluate(`navigator.getGamepads = () => [null, ${JSON.stringify(pad)}]; true`)
+      } else if (type.startsWith('key')) {
         await call('Input.dispatchKeyEvent',{type,key:'z',code:'KeyZ'},sessionId)
       } else if (type.startsWith('touch')) {
         const point = await evaluate(`(() => {
