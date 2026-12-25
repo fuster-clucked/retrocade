@@ -155,3 +155,25 @@ class StateTests(unittest.TestCase):
 
         with patch.object(Path, "read_bytes", read), self.assertRaisesRegex(ValueError, "unexpected"):
             validate(state)
+
+    def test_additional_decision_missing_title(self):
+        from unittest.mock import patch
+
+        state = parse(Path(".project/state.json").read_bytes())
+        existing = Path(".project/decisions/D-001.json")
+        extra = existing.with_name("D-999.json")
+        original = Path.read_bytes
+
+        def read(path):
+            if path == extra:
+                import json
+                decision = parse(original(existing))
+                del decision["title"]
+                decision["id"] = "D-999"
+                return json.dumps(decision).encode()
+            return original(path)
+
+        with patch.object(Path, "glob", return_value=[existing, extra]), \
+                patch.object(Path, "read_bytes", read), \
+                self.assertRaisesRegex(ValueError, "title.*required"):
+            validate(state)
