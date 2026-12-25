@@ -5,3 +5,8 @@ fn only_z_controls_a() {
     assert_eq!(map_key(b'X', true), -1);
     assert_eq!(map_key(b'X', false), -1);
 }
+
+#[no_mangle]
+pub extern "C" fn map_key(code: u8, pressed: bool) -> i32 {
+    if code == b'Z' { i32::from(pressed) } else { -1 }
+}

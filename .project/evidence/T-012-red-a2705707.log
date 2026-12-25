@@ -1,0 +1,35 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 1.646s
+
+OK
+buttonUp 64 all pixels match
+buttonDown 160 all pixels match
+buttonUp 64 all pixels match
+error[E0425]: cannot find function `map_key` in this scope
+ --> experiments/input.rs:3:16
+  |
+3 |     assert_eq!(map_key(b'Z', true), 1);
+  |                ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `map_key` in this scope
+ --> experiments/input.rs:4:16
+  |
+4 |     assert_eq!(map_key(b'Z', false), 0);
+  |                ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `map_key` in this scope
+ --> experiments/input.rs:5:16
+  |
+5 |     assert_eq!(map_key(b'X', true), -1);
+  |                ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `map_key` in this scope
+ --> experiments/input.rs:6:16
+  |
+6 |     assert_eq!(map_key(b'X', false), -1);
+  |                ^^^^^^^ not found in this scope
+
+error: aborting due to 4 previous errors
+
+For more information about this error, try `rustc --explain E0425`.

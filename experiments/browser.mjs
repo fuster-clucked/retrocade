@@ -44,6 +44,14 @@ try {
     return response.result.value
   }
   await evaluate(source.toString())
+  if (process.argv[2]) {
+    const bytes = readFileSync(process.argv[2]).toString('base64')
+    await evaluate(`
+      const wasm = Uint8Array.from(atob('${bytes}'), c => c.charCodeAt(0))
+      const {map_key} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
+      void 0
+    `)
+  }
   await evaluate(`
     const canvas = document.body.appendChild(document.createElement('canvas'))
     canvas.width = 256
@@ -94,7 +102,11 @@ try {
     }
     for (const [event,action] of [["keydown","buttonDown"],["keyup","buttonUp"]]) {
       window.addEventListener(event, key => {
-        if (key.code === "KeyZ") nes[action](1,jsnes.Controller.BUTTON_A)
+        if (typeof map_key === "function") {
+          if (!/^Key[A-Z]$/.test(key.code)) return
+          const state = map_key(key.code.charCodeAt(3), event === "keydown")
+          if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
+        } else if (key.code === "KeyZ") nes[action](1,jsnes.Controller.BUTTON_A)
       })
     }
     function measureFrames(count) {
