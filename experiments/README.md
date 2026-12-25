@@ -92,3 +92,9 @@ the same settling interval as the stepped test. Stopping must leave the
 released image intact with zero writes for eight callbacks. This checks
 scheduling and keyboard delivery only. Display refresh rates vary, so this
 loop does not establish correct emulation speed or audio synchronization.
+
+The Wasm trial adds a Pause button below the binding hint. After the
+direct restart check, Chromium clicks the button twice. The label must
+change to Resume and back to Pause. Eight callbacks per click must show
+zero and then one canvas write per callback with the resting image intact.
+The harness closes the page automatically after its checks.

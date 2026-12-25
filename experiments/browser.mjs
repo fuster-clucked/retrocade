@@ -171,7 +171,11 @@ try {
       }
       requestAnimationFrame(animate)
     `)
-    for (const [type,x] of [["rest",64],["keyDown",160],["keyUp",64],["stop",64],["restart",64],["pauseClick",64],["resumeClick",64]]) {
+    const stages = [
+      ["rest",64], ["keyDown",160], ["keyUp",64], ["stop",64],
+      ["restart",64], ["pauseClick",64], ["resumeClick",64]
+    ]
+    for (const [type,x] of stages) {
       if (type === "stop") await evaluate("set_running(false)")
       if (type === "restart") await evaluate("set_running(true); set_running(true)")
       if (type.endsWith("Click")) {
