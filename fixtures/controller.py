@@ -23,6 +23,7 @@ def image():
         a9 10 8d 01 20
     """)  # Clear OAM. Black backdrop, white sprite ink. Enable sprites.
     loop = 0xC000 + len(program)
+    # LDX changes Z. Set default X before AND so BEQ tests only the A bit.
     program += bytes.fromhex("""
         2c 02 20 10 fb
         a9 01 8d 16 40 a9 00 8d 16 40
