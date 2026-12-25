@@ -137,6 +137,7 @@ try {
     console.log(type,x,'all pixels match')
   }
   if (process.argv[2]) {
+    assert.equal(await evaluate("mapInput === map_key"), true, "keyboard must use Rust export")
     assert.deepEqual(await evaluate("[map_key(90,1),map_key(90,0),map_key(88,1),map_key(88,0)]"), [1,0,-1,-1])
   }
   const batch = await evaluate("measureFrames(300)")

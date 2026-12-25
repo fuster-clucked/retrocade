@@ -70,4 +70,4 @@ SHA-256 pins for the trial archives from
 e6e3964f4a9639688577d5a3609633b983c795ad8de43c9eceb878a84d1aeb78  rust-std-1.90.0-wasm32-unknown-unknown.tar.xz
 663f4ab7945b392d5e5294dec1b050a66820a20e86f084ec37eeb0f2f7ff5569  rust-std-1.90.0-x86_64-unknown-linux-gnu.tar.xz
 48c2a42de9e92fcae8c24568f5fe40d5734696a6f80e83cc6d46eef1a78f13c9  rustc-1.90.0-x86_64-unknown-linux-gnu.tar.xz
- ```
+```
