@@ -1285,7 +1285,27 @@
       "acceptance": [
         "After eight stopped callbacks, restarting twice must yield exactly one canvas update per callback for eight callbacks with correct pixels."
       ]
+    },
+    "T-018": {
+      "title": "Show keyboard mapping during the NES trial",
+      "criteria": [
+        "FR-016/AC-003"
+      ],
+      "dependencies": [
+        "T-017"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Display Z for NES A within the viewport through rest, press, release, pause and resume."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-018",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
