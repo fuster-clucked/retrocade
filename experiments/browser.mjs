@@ -157,6 +157,7 @@ try {
       (set_running(true), measureFrames(1).updates)
     ]`), [0,1,0,1])
     assert.equal(await evaluate("updates"), before + 2)
+    assert.deepEqual(await evaluate("[toggle_running(), running(), toggle_running(), running()]"), [0,0,1,1])
     console.log("Rust frame gate passed")
     await evaluate(`
       const control = document.body.appendChild(document.createElement("button"))

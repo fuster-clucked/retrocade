@@ -20,6 +20,10 @@ fn frames_only_while_running() {
     assert!(!running());
     set_running(true);
     assert!(running());
+    assert!(!toggle_running());
+    assert!(!running());
+    assert!(toggle_running());
+    assert!(running());
 }
 
 use std::sync::atomic::{AtomicBool, Ordering};
