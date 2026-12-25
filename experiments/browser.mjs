@@ -165,9 +165,21 @@ try {
       }
       requestAnimationFrame(animate)
     `)
-    for (const [type,x] of [["rest",64],["keyDown",160],["keyUp",64],["stop",64],["restart",64]]) {
+    for (const [type,x] of [["rest",64],["keyDown",160],["keyUp",64],["stop",64],["restart",64],["pauseClick",64],["resumeClick",64]]) {
       if (type === "stop") await evaluate("set_running(false)")
       if (type === "restart") await evaluate("set_running(true); set_running(true)")
+      if (type.endsWith("Click")) {
+        const point = await evaluate(`(() => {
+          const button = document.querySelector("button")
+          if (!button?.checkVisibility() || button.disabled) return null
+          const box = button.getBoundingClientRect()
+          return {x:box.x + box.width/2, y:box.y + box.height/2}
+        })()`)
+        assert(point, "visible session control")
+        for (const event of ["mousePressed","mouseReleased"]) {
+          await call("Input.dispatchMouseEvent",{type:event,...point,button:"left",clickCount:1},sessionId)
+        }
+      }
       if (type.startsWith("key")) {
         await call("Input.dispatchKeyEvent",{type,key:"z",code:"KeyZ"},sessionId)
       }
@@ -181,7 +193,7 @@ try {
           else requestAnimationFrame(observe)
         })
       })`)
-      assert.deepEqual(counts, Array(8).fill(type === "stop" ? 0 : 1), "animation update count")
+      assert.deepEqual(counts, Array(8).fill(type === "stop" || type === "pauseClick" ? 0 : 1), "animation update count")
       assert.equal(pixel, -1, type+" animation pixels")
       assert(await evaluate(`(() => {
         const hint = document.querySelector("p")
@@ -190,6 +202,10 @@ try {
         return hint.innerText === "Z = NES A" && box.top >= canvas.getBoundingClientRect().bottom
           && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth
       })()`), type+" visible keyboard mapping")
+      if (["restart","pauseClick","resumeClick"].includes(type)) {
+        assert.equal(await evaluate('document.querySelector("button")?.innerText'),
+          type === "pauseClick" ? "Resume" : "Pause", "visible session control")
+      }
       console.log("animation",type,counts.join(""))
     }
   }
