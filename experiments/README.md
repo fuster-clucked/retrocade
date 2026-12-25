@@ -78,3 +78,9 @@ start, two after stop and one after resuming the same engine. Canvas
 update counts must be 0, 1, 0 and 1 respectively. Keyboard warmup and
 snapshot comparisons step the engine directly. This trial does not
 test a cold restart or a user-facing application lifecycle.
+
+After the keyboard and lifecycle checks, the trial presses Z again and
+checks every held pixel. It dispatches a synthetic window blur without
+keyup and expects the resting image after eight frames. This exercises
+the release handler in both input variants. Real OS focus changes and
+keyboard repeat across windows remain untested.
