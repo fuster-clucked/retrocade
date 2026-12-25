@@ -50,3 +50,21 @@ pub extern "C" fn toggle_running() -> bool {
     // fetch_xor returns the previous flag. The button needs the new state.
     !RUNNING.fetch_xor(true, Ordering::Relaxed)
 }
+
+fn tick(frame: impl FnOnce()) {
+    if running() {
+        frame();
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+#[no_mangle]
+pub extern "C" fn scheduled_tick() {
+    #[link(wasm_import_module = "engine")]
+    extern "C" {
+        fn frame();
+    }
+
+    // The host binds a synchronous, zero-argument engine step at instantiation.
+    tick(|| unsafe { frame() });
+}

@@ -24,7 +24,7 @@ const rom = readFileSync(0).toString('base64')
 const bytes = process.argv[2] && readFileSync(process.argv[2]).toString('base64')
 const bindings = `
       const wasm = Uint8Array.from(atob('${bytes}'), c => c.charCodeAt(0))
-      const {map_key, running, set_running, toggle_running} = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports
+      const {map_key, running, set_running, toggle_running, scheduled_tick} = new WebAssembly.Instance(new WebAssembly.Module(wasm), {engine:{frame: () => nes.frame()}}).exports
 `
 const display = `
     const canvas = document.body.appendChild(document.createElement('canvas'))
@@ -68,7 +68,7 @@ const play = `
         control.textContent = toggle_running() ? "Pause" : "Resume"
       }
       function animate() {
-        if (canAdvance()) nes.frame()
+        scheduled_tick()
         requestAnimationFrame(animate)
       }
       requestAnimationFrame(animate)
