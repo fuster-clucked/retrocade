@@ -1531,8 +1531,10 @@
   "active": {
     "task": "T-029",
     "cycle": 1,
-    "phase": "baseline",
-    "baseline_revision": null,
-    "evidence": []
+    "phase": "red",
+    "baseline_revision": "90de4ecfe07d3a756371e0e363d8a4455d022b3d",
+    "evidence": [
+      ".project/evidence/T-029-baseline-90de4ecf.json"
+    ]
   }
 }

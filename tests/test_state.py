@@ -177,3 +177,21 @@ class StateTests(unittest.TestCase):
                 patch.object(Path, "read_bytes", read), \
                 self.assertRaisesRegex(ValueError, "title.*required"):
             validate(state)
+
+    def test_decision_identity(self):
+        from unittest.mock import patch
+
+        state = parse(Path(".project/state.json").read_bytes())
+        existing = Path(".project/decisions/D-001.json")
+        extra = existing.with_name("D-999.json")
+        original = Path.read_bytes
+
+        def read(path):
+            return original(existing if path == extra else path)
+
+        for paths in ([extra], [existing, extra]):
+            with self.subTest(paths=paths), \
+                    patch.object(Path, "glob", return_value=paths), \
+                    patch.object(Path, "read_bytes", read), \
+                    self.assertRaisesRegex(ValueError, "D-001.*D-999"):
+                validate(state)
