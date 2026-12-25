@@ -1182,7 +1182,27 @@
       "acceptance": [
         "Native and Wasm map Z press and release to A, ignore X and confirm all three canvas states in Chromium."
       ]
+    },
+    "T-013": {
+      "title": "Trial Rust control of JSNES frame delivery in Chromium",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-012"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Native and Wasm permit frames only between start and stop. Chromium must halt canvas updates while stopped and resume on restart."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-013",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
