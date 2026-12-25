@@ -1120,7 +1120,27 @@
       "acceptance": [
         "Time 300 additional canvas updates after keyboard checks and report at least 60 frames per second."
       ]
+    },
+    "T-010": {
+      "title": "Check JSNES stereo delivery during Chromium rendering",
+      "criteria": [
+        "VR-008/AC-002"
+      ],
+      "dependencies": [
+        "T-009"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Each of 300 timed frames supplies 792 to 808 finite stereo pairs at 48 kHz while sustaining 60 fps."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-010",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
