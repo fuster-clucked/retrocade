@@ -1,0 +1,13 @@
+..E
+======================================================================
+ERROR: test_strict_json (test_state.StateTests.test_strict_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 17, in test_strict_json
+    from tools.state import parse
+ImportError: cannot import name 'parse' from 'tools.state' (/workspaces/retrocade/tools/state.py)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.117s
+
+FAILED (errors=1)
