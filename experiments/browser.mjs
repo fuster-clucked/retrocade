@@ -56,6 +56,11 @@ try {
       ctx.putImageData(image,0,0)
     }})
     nes.loadROM(atob('${rom}'))
+    for (const [event,action] of [["keydown","buttonDown"],["keyup","buttonUp"]]) {
+      window.addEventListener(event, key => {
+        if (key.code === "KeyZ") nes[action](1,jsnes.Controller.BUTTON_A)
+      })
+    }
     function mismatch(x) {
       for (let i=0;i<8;i++) nes.frame()
       const screen = new Uint32Array(ctx.getImageData(0,0,256,240).data.buffer)
