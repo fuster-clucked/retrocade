@@ -32,6 +32,10 @@ def validate(state):
             evidence_file(record["output_ref"])
             if record["task"] != key:
                 raise ValueError(f"wrong evidence owner for {ref}")
+            if record["method"] == "command":
+                result = "pass" if record["exit_code"] == 0 else "fail"
+                if result != record["actual_result"]:
+                    raise ValueError(f"exit code contradicts result for {ref}")
 
 
 def parse(raw):

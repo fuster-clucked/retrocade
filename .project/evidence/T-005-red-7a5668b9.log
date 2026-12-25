@@ -1,0 +1,32 @@
+..FFF......
+======================================================================
+FAIL: test_command_result (test_state.StateTests.test_command_result) (ref='.project/evidence/T-001-baseline-3d0acded.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 107, in test_command_result
+    with self.assertRaisesRegex(ValueError, "exit code"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_command_result (test_state.StateTests.test_command_result) (ref='.project/evidence/T-001-baseline-15782dcd.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 107, in test_command_result
+    with self.assertRaisesRegex(ValueError, "exit code"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_command_result (test_state.StateTests.test_command_result) (ref='.project/evidence/T-001-baseline-81ec2a8b.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/retrocade/tests/test_state.py", line 107, in test_command_result
+    with self.assertRaisesRegex(ValueError, "exit code"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.690s
+
+FAILED (failures=3)
