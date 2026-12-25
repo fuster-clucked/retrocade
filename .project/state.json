@@ -1471,7 +1471,27 @@
       "acceptance": [
         "Chromium reports enforced connect-src violation for a loopback fetch while standalone pixels and controls still pass."
       ]
+    },
+    "T-027": {
+      "title": "Block implicit subresource requests in the standalone NES trial",
+      "criteria": [
+        "NFR-004/AC-001"
+      ],
+      "dependencies": [
+        "T-026"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "acceptance": [
+        "Chromium reports enforced img-src violation for a loopback image while standalone pixels and controls still pass."
+      ]
     }
   },
-  "active": null
+  "active": {
+    "task": "T-027",
+    "cycle": 1,
+    "phase": "baseline",
+    "baseline_revision": null,
+    "evidence": []
+  }
 }
