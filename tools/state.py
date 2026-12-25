@@ -72,8 +72,8 @@ def validate_graph(state):
 
 
 def evidence_file(ref):
-    path = Path(ref)
-    if not path.resolve().is_relative_to(Path.cwd() / ".project/evidence"):
+    path = Path(ref).resolve()
+    if not path.is_relative_to(Path.cwd() / ".project/evidence"):
         raise ValueError(f"outside evidence directory: {ref}")
     if not path.is_file():
         raise ValueError(f"missing evidence file: {ref}")

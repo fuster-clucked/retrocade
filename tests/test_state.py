@@ -67,7 +67,7 @@ class StateTests(unittest.TestCase):
         original = Path.read_bytes
         for field in ("execution", "unexpected"):
             def read(path):
-                if path == target:
+                if path == target.resolve():
                     return original(path).rstrip()[:-1] + b', "unexpected": true}' if field == "unexpected" else original(path).replace(b'"elapsed_ms":', b'"bad":')
                 return original(path)
 
