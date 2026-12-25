@@ -62,6 +62,35 @@ try {
       updates++
     }})
     nes.loadROM(atob('${rom}'))
+    function compareReplay() {
+      const button = jsnes.Controller.BUTTON_A
+      nes.buttonDown(1,button)
+      for (let i=0;i<8;i++) nes.frame()
+      const snapshot = JSON.stringify(nes.toJSON())
+      let output
+      const restored = new jsnes.NES({sampleRate:48000, onFrame(pixels) { output = pixels }})
+      restored.loadROM(atob('${rom}'))
+      restored.fromJSON(JSON.parse(snapshot))
+      restored.buttonDown(1,button)
+      let matched = 0, held = false
+      for (let i=0;i<16;i++) {
+        if (i === 8) {
+          nes.buttonUp(1,button)
+          restored.buttonUp(1,button)
+        }
+        const before = updates
+        output = null
+        nes.frame()
+        restored.frame()
+        if (updates !== before+1 || output?.length !== rgba.length) throw Error("missing frame")
+        for (let j=0;j<rgba.length;j++) {
+          if ((output[j] | 0xff000000) >>> 0 !== rgba[j]) throw Error("replay frame "+i+" pixel "+j)
+        }
+        matched++
+        if (i === 7) held = rgba[115*256+163] === 0xffffffff
+      }
+      return {matched, held, released:rgba[115*256+67] === 0xffffffff}
+    }
     for (const [event,action] of [["keydown","buttonDown"],["keyup","buttonUp"]]) {
       window.addEventListener(event, key => {
         if (key.code === "KeyZ") nes[action](1,jsnes.Controller.BUTTON_A)
