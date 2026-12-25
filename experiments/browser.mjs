@@ -1,3 +1,11 @@
+import {pathToFileURL} from 'node:url'
+    function readPixels(ctx,x) {
+      const screen = new Uint32Array(ctx.getImageData(0,0,256,240).data.buffer)
+      return screen.findIndex((pixel,i) => {
+        const distance = Math.abs(i%256-x-3.5) + Math.abs(Math.floor(i/256)-115.5)
+        return pixel !== (distance <= 4 ? 0xffffffff : 0xff000000)
+      })
+    }
 // Isolated capability trial. Run with controller.py bytes on stdin.
 import {spawn} from 'node:child_process'
 import {readFileSync} from 'node:fs'
@@ -37,7 +45,7 @@ async function call(method, params = {}, sessionId) {
 try {
   console.log((await call('Browser.getVersion')).product)
   const {targetId} = await call('Target.createTarget',{url:'about:blank'})
-  const {sessionId} = await call('Target.attachToTarget',{targetId,flatten:true})
+  let {sessionId} = await call('Target.attachToTarget',{targetId,flatten:true})
   async function evaluate(expression) {
     const response = await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId)
     assert(!response.exceptionDetails, response.result.description)
@@ -129,13 +137,7 @@ try {
       for (let i=0;i<8;i++) nes.frame()
       return readMismatch(x)
     }
-    function readMismatch(x) {
-      const screen = new Uint32Array(ctx.getImageData(0,0,256,240).data.buffer)
-      return screen.findIndex((pixel,i) => {
-        const distance = Math.abs(i%256-x-3.5) + Math.abs(Math.floor(i/256)-115.5)
-        return pixel !== (distance <= 4 ? 0xffffffff : 0xff000000)
-      })
-    }
+    function readMismatch(x) { return (${readPixels})(ctx,x) }
     void 0
   `)
   for (const [type,x] of [['rest',64],['keyDown',160],['keyUp',64]]) {
@@ -239,6 +241,30 @@ try {
   assert(replay, "missing replay")
   assert.deepEqual(replay, {matched:16, held:true, released:true})
   console.log("fresh engine replay", replay)
+  if (process.argv[2]) {
+    const page = process.argv[2]+'.html'
+    const tab = await call('Target.createTarget',{url:'about:blank'})
+    ;({sessionId} = await call('Target.attachToTarget',{targetId:tab.targetId,flatten:true}))
+    await call('Page.navigate',{url:pathToFileURL(page).href},sessionId)
+    for (let i=0;i<100;i++) {
+      await new Promise(resolve => setTimeout(resolve,20))
+      if (await evaluate('!!document.querySelector("canvas")')) break
+    }
+    assert(await evaluate('!!document.querySelector("canvas")'), 'standalone canvas missing')
+    for (const [type,x] of [['rest',64],['keyDown',160],['keyUp',64]]) {
+      if (type !== 'rest') await call('Input.dispatchKeyEvent',{type,key:'z',code:'KeyZ'},sessionId)
+      const mismatch = await evaluate(`new Promise(resolve => {
+        let ticks = 0
+        requestAnimationFrame(function observe() {
+          if (++ticks < 8) return requestAnimationFrame(observe)
+          const ctx = document.querySelector('canvas').getContext('2d')
+          resolve((${readPixels})(ctx,${x}))
+        })
+      })`)
+      assert.equal(mismatch,-1,'standalone '+type)
+      console.log('standalone',type,'all pixels match')
+    }
+  }
 } finally {
   clearTimeout(watchdog)
   browser.kill()
