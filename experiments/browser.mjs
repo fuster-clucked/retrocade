@@ -56,6 +56,7 @@ try {
     const canvas = document.body.appendChild(document.createElement('canvas'))
     canvas.width = 256
     canvas.height = 240
+    document.body.appendChild(document.createElement("p")).textContent = "Z = NES A"
     const ctx = canvas.getContext('2d')
     const image = ctx.createImageData(256,240)
     const rgba = new Uint32Array(image.data.buffer)
