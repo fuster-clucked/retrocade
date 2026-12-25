@@ -76,6 +76,13 @@ try {
     assert.equal(await evaluate(`mismatch(${x})`),-1,type+' first mismatched pixel')
     console.log(type,x,'all pixels match')
   }
+  const batch = await evaluate("globalThis.measureFrames?.(300)")
+  assert(batch, "missing timed frame batch")
+  assert.equal(batch.updates, 300)
+  assert(batch.elapsedMs > 0)
+  const fps = batch.updates * 1000 / batch.elapsedMs
+  console.log({...batch, fps})
+  assert(fps >= 60, "below real-time throughput")
 } finally {
   clearTimeout(watchdog)
   browser.kill()
