@@ -113,3 +113,17 @@ class StateTests(unittest.TestCase):
             state["tasks"]["T-001"]["evidence"].pop(index)
             with self.subTest(index=index), self.assertRaisesRegex(ValueError, "phase"):
                 validate(state)
+
+    def test_checkpoint(self):
+        state = parse(Path(".project/state.json").read_bytes())
+        history = state["tasks"]["T-005"]["evidence"]
+        state["active"] = dict(task="T-005", cycle=2, phase="green",
+                               baseline_revision=parse(Path(history[5]).read_bytes())["revision"],
+                               evidence=history[5:7])
+        del history[5:]
+        validate(state)
+        for field, value in (("phase", "verify"), ("cycle", 3),
+                             ("baseline_revision", "0" * 40), ("evidence", [])):
+            invalid = dict(state, active={**state["active"], field: value})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "checkpoint"):
+                validate(invalid)
