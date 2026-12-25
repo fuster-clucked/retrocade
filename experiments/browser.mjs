@@ -1,16 +1,17 @@
-import {pathToFileURL} from 'node:url'
-    function readPixels(ctx,x) {
-      const screen = new Uint32Array(ctx.getImageData(0,0,256,240).data.buffer)
-      return screen.findIndex((pixel,i) => {
-        const distance = Math.abs(i%256-x-3.5) + Math.abs(Math.floor(i/256)-115.5)
-        return pixel !== (distance <= 4 ? 0xffffffff : 0xff000000)
-      })
-    }
 // Isolated capability trial. Run with controller.py bytes on stdin.
 import {spawn} from 'node:child_process'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+
+function readPixels(ctx,x) {
+  const screen = new Uint32Array(ctx.getImageData(0,0,256,240).data.buffer)
+  return screen.findIndex((pixel,i) => {
+    const distance = Math.abs(i%256-x-3.5) + Math.abs(Math.floor(i/256)-115.5)
+    return pixel !== (distance <= 4 ? 0xffffffff : 0xff000000)
+  })
+}
 
 function verified(path, digest) {
   const bytes = readFileSync(path)

@@ -98,3 +98,21 @@ direct restart check, Chromium clicks the button twice. The label must
 change to Resume and back to Pause. Eight callbacks per click must show
 zero and then one canvas write per callback with the resting image intact.
 The harness closes the page automatically after its checks.
+
+### Open the isolated trial locally
+
+With the same verified dependencies and Rust toolchain, run from the
+repository root to retain the HTML after the checks finish.
+
+```sh
+trial=$(mktemp -d)
+rustc --edition=2021 --target wasm32-unknown-unknown --crate-type cdylib -O experiments/input.rs -o "$trial/input.wasm" &&
+python3 fixtures/controller.py | node experiments/browser.mjs "$trial/input.wasm" &&
+printf '%s\n' "$trial/input.wasm.html"
+```
+
+Open the printed path in a browser. Hold Z to move the diamond right,
+then release it to return left. The file embeds the engine, Wasm and ROM
+for local evaluation. Audio samples are counted silently. The fresh-tab
+check observes the canvas after eight callbacks per input stage without
+injecting the session. Keep the generated file local pending distribution review.
