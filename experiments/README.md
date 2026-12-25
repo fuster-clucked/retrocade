@@ -50,3 +50,24 @@ The fixture responds directly to input. A matching picture alone cannot
 prove that all hidden state survived. This checks engine API interoperability
 within one page. Application restart, durable storage, audio restoration and
 compatibility checks remain outside this experiment.
+
+### Rust keyboard trial
+
+With the same prerequisites, use Rust 1.90.0 on x86_64 Linux with the
+native and wasm32-unknown-unknown standard libraries and a native linker.
+Run `sh experiments/input.sh` from the repository root with rustc on PATH.
+The script compiles a native contract test and a temporary Wasm module
+from the same source. Chromium runs the module synchronously and passes
+physical letter key codes as uppercase ASCII and press flags as 0 or 1.
+Rust returns 1 for A down, 0 for A up and -1 to ignore the event.
+The original command without a module retains the JS-only comparison.
+This experiment covers mapping only. Session lifecycle remains untested.
+
+SHA-256 pins for the trial archives from
+`https://static.rust-lang.org/dist/2025-09-18/` follow.
+
+```text
+e6e3964f4a9639688577d5a3609633b983c795ad8de43c9eceb878a84d1aeb78  rust-std-1.90.0-wasm32-unknown-unknown.tar.xz
+663f4ab7945b392d5e5294dec1b050a66820a20e86f084ec37eeb0f2f7ff5569  rust-std-1.90.0-x86_64-unknown-linux-gnu.tar.xz
+48c2a42de9e92fcae8c24568f5fe40d5734696a6f80e83cc6d46eef1a78f13c9  rustc-1.90.0-x86_64-unknown-linux-gnu.tar.xz
+ ```

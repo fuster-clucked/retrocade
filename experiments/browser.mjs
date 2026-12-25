@@ -100,13 +100,14 @@ try {
       }
       return {matched, held, released:rgba[115*256+67] === 0xffffffff}
     }
-    for (const [event,action] of [["keydown","buttonDown"],["keyup","buttonUp"]]) {
+    const mapInput = typeof map_key === "function"
+      ? map_key
+      : (code, pressed) => code === 90 ? Number(pressed) : -1
+    for (const event of ["keydown","keyup"]) {
       window.addEventListener(event, key => {
-        if (typeof map_key === "function") {
-          if (!/^Key[A-Z]$/.test(key.code)) return
-          const state = map_key(key.code.charCodeAt(3), event === "keydown")
-          if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
-        } else if (key.code === "KeyZ") nes[action](1,jsnes.Controller.BUTTON_A)
+        if (!/^Key[A-Z]$/.test(key.code)) return
+        const state = mapInput(key.code.charCodeAt(3), event === "keydown")
+        if (state !== -1) nes[state ? "buttonDown" : "buttonUp"](1,jsnes.Controller.BUTTON_A)
       })
     }
     function measureFrames(count) {
